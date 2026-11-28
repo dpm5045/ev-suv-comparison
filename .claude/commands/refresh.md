@@ -189,6 +189,10 @@ Some manufacturer sites refuse every automated request (tesla.com, from cloud ru
 - **A new trim** on Car and Driver (one with no row) goes under "For a person" in the changelog; adding trims stays a person's decision for these vehicles.
 - Everywhere else Car and Driver remains a tip only.
 
+### Kia's press site (kiamedia.com)
+
+kiamedia.com is a Kia domain for every field, prices included. Its per-year pricing pages (`https://www.kiamedia.com/us/en/models/ev9/<year>/pricing`) and pricing releases keep each model year's MSRPs and destination fee, so they can source used model years that kia.com no longer shows. It returns HTTP 403 to `fetch-page.mjs` (checked 2026-11-28, from a home connection), so the data agent cannot read it: an item that needs it is `needs_local` and a person copies the quote from a browser. `source_url` is the kiamedia.com page; `evidence` is the quote as the page prints it.
+
 ---
 
 ## Post-Phase Wrap-Up
