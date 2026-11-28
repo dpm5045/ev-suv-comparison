@@ -1666,6 +1666,22 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 EQS 400 4matic (SUV): 312 mi",
         "legacy": "name_keyed"
+      },
+      "msrp": {
+        "source_url": "https://media.mbusa.com/news/2026-mercedes-benz-model-line-updates",
+        "verified_on": "2026-11-28",
+        "evidence": "EQS SUV · EQS 400 4MATIC · $89,950 … Above pricing excludes $1,250 destination and delivery charge",
+        "value": 89950,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://media.mbusa.com/news/2026-mercedes-benz-model-line-updates",
+        "verified_on": "2026-11-28",
+        "evidence": "Above pricing excludes $1,250 destination and delivery charge",
+        "value": 1250,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "mercedes-benz-eqs-suv-2026-eqs-550-4matic": {
@@ -1674,6 +1690,22 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 EQS 550 4matic (SUV): 317 mi",
         "legacy": "name_keyed"
+      },
+      "msrp": {
+        "source_url": "https://media.mbusa.com/news/2026-mercedes-benz-model-line-updates",
+        "verified_on": "2026-11-28",
+        "evidence": "EQS SUV · EQS 550 4MATIC · $112,450 … Above pricing excludes $1,250 destination and delivery charge",
+        "value": 112450,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://media.mbusa.com/news/2026-mercedes-benz-model-line-updates",
+        "verified_on": "2026-11-28",
+        "evidence": "Above pricing excludes $1,250 destination and delivery charge",
+        "value": 1250,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "cadillac-vistiq-2026-sport": {
@@ -2138,6 +2170,22 @@
         "verified_on": "2026-11-19",
         "evidence": "Interior Dimensions: Passenger capacity 5 (4 optional)",
         "value": 5,
+        "method": "observed",
+        "method_version": 1
+      },
+      "msrp": {
+        "source_url": "https://media.mbusa.com/news/2026-mercedes-benz-model-line-updates",
+        "verified_on": "2026-11-28",
+        "evidence": "Maybach EQS SUV · Maybach EQS 680 · $180,000 … Above pricing excludes $1,250 destination and delivery charge",
+        "value": 180000,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://media.mbusa.com/news/2026-mercedes-benz-model-line-updates",
+        "verified_on": "2026-11-28",
+        "evidence": "Above pricing excludes $1,250 destination and delivery charge",
+        "value": 1250,
         "method": "observed",
         "method_version": 1
       }
