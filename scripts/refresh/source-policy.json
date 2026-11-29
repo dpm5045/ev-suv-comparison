@@ -1,7 +1,7 @@
 {
   "_about": "Which websites may source which fields (WP-F, docs/plans/wp-f-data-contract.md §5). Trusted configuration: validate-diff reads it from the BASE revision, and it cannot change in a PR that changes data. A domain matches itself and its subdomains.",
   "manufacturer": {
-    "Kia EV9": ["kia.com"],
+    "Kia EV9": ["kia.com", "kiamedia.com"],
     "Hyundai IONIQ 9": ["hyundaiusa.com", "hyundainews.com"],
     "Lucid Gravity": ["lucidmotors.com"],
     "Rivian R1S": ["rivian.com"],
