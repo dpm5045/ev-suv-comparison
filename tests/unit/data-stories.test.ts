@@ -10,6 +10,8 @@ import {
   inComparisonSet,
   keepsData,
   keepsHeadline,
+  keepsReady,
+  KEEPS_MIN_PANELS,
   MIN_THIRD_ROW_LEGROOM_IN,
   priceDek,
   priceHeadline,
@@ -162,6 +164,20 @@ describe('used: best new vs best used cost per mile', () => {
     expect(usedHeadline(rows)).toContain(usedHighlight(rows)!.vehicle)
     expect(usedHighlight(rows.slice(3, 4))).toBeNull()
   })
+})
+
+describe('keepsReady: the Keeps story waits for enough data', () => {
+  const panel = (vehicle: string) => ({ vehicle, points: [{ year: 2023, pct: 50, n: 1 }, { year: 2024, pct: 60, n: 1 }] })
+  const k = (panels: number, covered: number, total: number) => ({
+    panels: Array.from({ length: panels }, (_, i) => panel(`Model ${i}`)), strip: [], axisMax: 100, covered, total,
+  })
+  it('holds back with no data', () => expect(keepsReady(null)).toBe(false))
+  it('holds back with too few models', () => expect(keepsReady(k(KEEPS_MIN_PANELS - 1, 50, 100))).toBe(false))
+  it('holds back with thin coverage (today: 1 model, 8 of 77 trims)', () => {
+    expect(keepsReady(k(1, 8, 77))).toBe(false)
+    expect(keepsReady(k(KEEPS_MIN_PANELS, 24, 100))).toBe(false)
+  })
+  it('shows once both thresholds are met', () => expect(keepsReady(k(KEEPS_MIN_PANELS, 25, 100))).toBe(true))
 })
 
 describe('keeps: used price as a share of a sourced original MSRP', () => {

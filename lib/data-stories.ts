@@ -380,6 +380,19 @@ export function keepsData(rows: Rows, hasSourcedMsrp: (r: DetailRow) => boolean)
   return { panels, strip, axisMax: Math.max(100, Math.ceil(top / 25) * 25), covered: eligible.length, total: usedTrims.size }
 }
 
+/**
+ * The Keeps story waits for enough data (owner decision, 2026-11-29). With sourced MSRPs
+ * for only a few trims, one model's median would carry the headline, so the story shows
+ * only once at least KEEPS_MIN_PANELS models each have two or more model years, and at
+ * least KEEPS_MIN_COVERAGE of used trims (with a third row) have a sourced MSRP. It comes
+ * back by itself as MSRP sources are added.
+ */
+export const KEEPS_MIN_PANELS = 3
+export const KEEPS_MIN_COVERAGE = 0.25
+export function keepsReady(k: KeepsData | null): k is KeepsData {
+  return k !== null && k.panels.length >= KEEPS_MIN_PANELS && k.total > 0 && k.covered / k.total >= KEEPS_MIN_COVERAGE
+}
+
 export function keepsHeadline(k: KeepsData): string {
   const m = k.panels[0]
   const p = m.points[0]
