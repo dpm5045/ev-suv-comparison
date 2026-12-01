@@ -32,10 +32,10 @@
       "years": {
         "2026": {
           "basis": "model_year",
-          "avg_price": 48585,
-          "as_of": "2026-11-15",
-          "last_repriced": null,
-          "last_move_pct": null
+          "avg_price": 50204,
+          "as_of": "2026-12-01",
+          "last_repriced": "2026-12-01",
+          "last_move_pct": 3.33
         }
       }
     },
@@ -424,6 +424,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 AWD Performance: 311 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$56,000 - $60,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "hyundai-ioniq-9-2026-performance-calligraphy-design": {
@@ -432,6 +446,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 AWD Performance: 311 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$58,000 - $64,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "hyundai-ioniq-9-2026-performance-limited": {
@@ -440,6 +468,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 AWD Performance: 311 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$50,000 - $54,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "hyundai-ioniq-9-2026-se": {
@@ -448,6 +490,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 AWD: 320 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$44,000 - $55,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "hyundai-ioniq-9-2026-sel": {
@@ -456,6 +512,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 AWD: 320 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$49,000 - $57,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "hyundai-ioniq-9-2026-s-rwd": {
@@ -464,6 +534,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 RWD: 335 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$49,000 - $53,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "volvo-ex90-2025-twin-motor-performance-plus-6s": {
