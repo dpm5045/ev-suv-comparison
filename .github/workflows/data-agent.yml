@@ -73,16 +73,17 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then mode="${{ inputs.mode }}"
           else case "${{ github.event.schedule }}" in *' 1 * *'|*' 2 * *') mode=monthly ;; *) mode=inbox ;; esac; fi
           # Backup schedules (Tuesday; the 2nd) run only if the first never succeeded.
-          backup_since=""
+          # Weekly: the shared gate (scripts/refresh/backup-gate.sh); monthly: any monthly run this month.
+          backup_done=no
           case "${{ github.event.schedule }}" in
-            *' * * 2') backup_since=monday ;;  # not "yesterday": the backup can start a day late
-            *' 2 * *') backup_since=$(date -u +%Y-%m-01) ;;
+            *' 2 * *') [ "$(bash scripts/refresh/ran-since.sh data-agent.yml "$(date -u +%Y-%m-01)" "($mode)")" = yes ] && backup_done=yes ;;
+            *) [ "$(bash scripts/refresh/backup-gate.sh data-agent.yml "${{ github.event.schedule }}" "($mode)")" = skip ] && backup_done=yes ;;
           esac
           issue=$(gh issue list --label data-inbox --state open --json number --jq '.[0].number // empty')
           agent_pr=$(gh pr list --state open --json headRefName,url --jq '[.[] | select(.headRefName | startswith("data-refresh/agent-"))][0].url // empty')
           run=yes
-          if [ -n "$backup_since" ] && [ "$(bash scripts/refresh/ran-since.sh data-agent.yml "$backup_since" "($mode)")" = yes ]; then
-            run=no; echo "The $mode run since $backup_since succeeded; this backup run has nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$backup_done" = yes ]; then
+            run=no; echo "The $mode run this period succeeded; this backup run has nothing to do." >> "$GITHUB_STEP_SUMMARY"
           elif [ -n "$agent_pr" ]; then
             run=no; echo "An agent PR is waiting for review: $agent_pr. Merge or close it first." >> "$GITHUB_STEP_SUMMARY"
           elif [ "$mode" = inbox ] && [ -z "$issue" ]; then
