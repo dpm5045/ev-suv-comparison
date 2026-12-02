@@ -42,9 +42,11 @@ jobs:
       - id: gate
         run: |
           run=yes
-          # Keyed on the cron line, not today's weekday: GitHub can start the Tuesday backup a day late.
-          # "Since Monday" (UTC), so a Monday run that itself started late still counts.
-          if [ "${{ github.event.schedule }}" = '17 13 * * 2' ]; then
+          # Keyed on the cron that fired (its weekday field, so retiming the trigger keeps this working),
+          # not today's weekday: GitHub can start the Tuesday backup a day late. ran-since.sh counts
+          # runs since Monday (UTC), so a Monday run that itself started late still counts.
+          case "${{ github.event.schedule }}" in *' * * 2') backup=yes ;; *) backup=no ;; esac
+          if [ "$backup" = yes ]; then
             if [ "$(bash scripts/refresh/ran-since.sh preowned-refresh.yml monday)" = yes ]; then
               run=no; echo "Monday's run succeeded; this backup run has nothing to do." >> "$GITHUB_STEP_SUMMARY"
             fi

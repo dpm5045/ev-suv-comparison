@@ -71,12 +71,12 @@ jobs:
         id: plan
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then mode="${{ inputs.mode }}"
-          else case "${{ github.event.schedule }}" in '23 15 '*) mode=monthly ;; *) mode=inbox ;; esac; fi
+          else case "${{ github.event.schedule }}" in *' 1 * *'|*' 2 * *') mode=monthly ;; *) mode=inbox ;; esac; fi
           # Backup schedules (Tuesday; the 2nd) run only if the first never succeeded.
           backup_since=""
           case "${{ github.event.schedule }}" in
-            '47 14 * * 2') backup_since=monday ;;  # not "yesterday": the backup can start a day late
-            '23 15 2 * *') backup_since=$(date -u +%Y-%m-01) ;;
+            *' * * 2') backup_since=monday ;;  # not "yesterday": the backup can start a day late
+            *' 2 * *') backup_since=$(date -u +%Y-%m-01) ;;
           esac
           issue=$(gh issue list --label data-inbox --state open --json number --jq '.[0].number // empty')
           agent_pr=$(gh pr list --state open --json headRefName,url --jq '[.[] | select(.headRefName | startswith("data-refresh/agent-"))][0].url // empty')
