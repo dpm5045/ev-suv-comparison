@@ -24,7 +24,7 @@ name: Data Agent
 
 # The mode is in the run's title so the monthly backup can tell whether the
 # monthly pass already ran.
-run-name: "Data Agent (${{ github.event_name == 'workflow_dispatch' && inputs.mode || (startsWith(github.event.schedule, '23 15') && 'monthly' || 'inbox') }})"
+run-name: "Data Agent (${{ github.event_name == 'workflow_dispatch' && inputs.mode || ((endsWith(github.event.schedule, ' 1 * *') || endsWith(github.event.schedule, ' 2 * *')) && 'monthly' || 'inbox') }})"
 
 on:
   schedule:
