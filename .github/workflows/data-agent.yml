@@ -75,7 +75,7 @@ jobs:
           # Backup schedules (Tuesday; the 2nd) run only if the first never succeeded.
           backup_since=""
           case "${{ github.event.schedule }}" in
-            '47 14 * * 2') backup_since=$(date -u -d yesterday +%F) ;;
+            '47 14 * * 2') backup_since=$(date -u -d "$(( $(date -u +%u) - 1 )) days ago" +%F) ;;  # not "yesterday": the backup can start a day late
             '23 15 2 * *') backup_since=$(date -u +%Y-%m-01) ;;
           esac
           issue=$(gh issue list --label data-inbox --state open --json number --jq '.[0].number // empty')

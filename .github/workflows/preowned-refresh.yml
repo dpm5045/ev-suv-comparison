@@ -42,8 +42,10 @@ jobs:
       - id: gate
         run: |
           run=yes
-          if [ "${{ github.event_name }}" = schedule ] && [ "$(date -u +%u)" = 2 ]; then
-            if [ "$(bash scripts/refresh/ran-since.sh preowned-refresh.yml "$(date -u -d yesterday +%F)")" = yes ]; then
+          # Keyed on the cron line, not today's weekday: GitHub can start the Tuesday backup a day late.
+          # "Since Monday" (UTC), so a Monday run that itself started late still counts.
+          if [ "${{ github.event.schedule }}" = '17 13 * * 2' ]; then
+            if [ "$(bash scripts/refresh/ran-since.sh preowned-refresh.yml "$(date -u -d "$(( $(date -u +%u) - 1 )) days ago" +%F)")" = yes ]; then
               run=no; echo "Monday's run succeeded; this backup run has nothing to do." >> "$GITHUB_STEP_SUMMARY"
             fi
           fi
