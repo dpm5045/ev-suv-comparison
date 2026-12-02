@@ -1,4 +1,6 @@
 name: Data Watch
+# Rehearsals get their own title so ran-since.sh never counts one as a completed watch
+run-name: ${{ inputs.rehearsal && 'Data Watch (rehearsal)' || 'Data Watch' }}
 
 # Runs scripts/refresh/watch.mjs: checks stored ranges against the EPA vehicle
 # file, watches manufacturer and Car and Driver pages for price changes, and
@@ -60,7 +62,7 @@ jobs:
           # Keyed on the cron line, not today's weekday: GitHub can start the Tuesday backup a day late.
           # "Since Monday" (UTC), so a Monday run that itself started late still counts.
           if [ "${{ github.event.schedule }}" = '47 13 * * 2' ]; then
-            if [ "$(bash scripts/refresh/ran-since.sh data-watch.yml "$(date -u -d "$(( $(date -u +%u) - 1 )) days ago" +%F)")" = yes ]; then
+            if [ "$(bash scripts/refresh/ran-since.sh data-watch.yml monday)" = yes ]; then
               run=no; echo "Monday's run succeeded; this backup run has nothing to do." >> "$GITHUB_STEP_SUMMARY"
             fi
           fi
