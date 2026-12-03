@@ -8,14 +8,14 @@
     },
     {
       "item": "Mercedes-Benz EQS SUV: Car and Driver lists 2027 prices ($91,400–$120,900, including destination) but no 2027 rows have prices",
-      "until": "2026-11-30",
-      "reason": "mbusa.com EQS SUV page now carries MY2027 data (EQS 400 4MATIC $89,950, EQS 550 4MATIC $112,450; same as 2026) but publishes no 2027 destination charge, and no 2027 Maybach price, so rows were not added.",
+      "until": "2026-12-15",
+      "reason": "media.mbusa.com/news/2027-mercedes-benz-usa-model-line-updates now publishes 2027 EQS SUV prices (EQS 400 4MATIC $89,950, EQS 550 4MATIC $112,450; same as 2026) but gives destination only as '$1,450 or $1,550 depending on the model', and mbusa.com model pages show none; no 2027 Maybach EQS 680 SUV price. Rows not added without a per-model destination.",
       "needs_local": false
     },
     {
       "item": "Mercedes-Benz GLB Electric: Car and Driver lists 2027 prices ($51,350–$69,000, including destination) but no 2027 rows have prices",
       "until": "2026-12-14",
-      "reason": "mbusa.com lists the 2027 Electric GLB under Future Vehicles with no price; the GLB class page shows only the 2026 gas GLB 250. No official US price yet.",
+      "reason": "2026-12-01: msrp filled from media.mbusa.com 2027 pricing (GLB 250+ Electric $49,900, GLB 350 4MATIC Electric $52,600); destination is stated only as '$1,450 or $1,550 depending on the model', so destination stays null.",
       "needs_local": false
     },
     {
