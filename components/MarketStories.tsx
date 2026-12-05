@@ -1,9 +1,9 @@
 /**
  * The Market Insights stories, in page order. A story whose builder has too little
  * data to say something is skipped, and the stories that remain are numbered in
- * order. Server-only (Keeps reads provenance).
+ * order. Keeps also waits for enough sourced MSRPs (keepsReady). Server-only (Keeps reads provenance).
  */
-import { choiceHeadline, costPerMileHeadline, priceHeadline, rangeHeadline, thirdRowData, usedHeadline } from '@/lib/data-stories'
+import { choiceHeadline, costPerMileHeadline, keepsReady, priceHeadline, rangeHeadline, thirdRowData, usedHeadline } from '@/lib/data-stories'
 import { ChoiceStory, PriceStory, RangeStory, ThirdRowStory, UsedStory, ValueStory, type StoryNumber } from './DataStories'
 import KeepsStory, { liveKeepsData } from './KeepsStory'
 
@@ -13,7 +13,7 @@ const STORIES: { key: string; shown: () => boolean; Component: (p: StoryNumber) 
   { key: 'range', shown: () => rangeHeadline() !== null, Component: RangeStory },
   { key: 'value', shown: () => costPerMileHeadline() !== null, Component: ValueStory },
   { key: 'used', shown: () => usedHeadline() !== null, Component: UsedStory },
-  { key: 'keeps', shown: () => liveKeepsData() !== null, Component: KeepsStory },
+  { key: 'keeps', shown: () => keepsReady(liveKeepsData()), Component: KeepsStory },
   { key: 'third-row', shown: () => thirdRowData() !== null, Component: ThirdRowStory },
 ]
 
