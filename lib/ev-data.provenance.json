@@ -2561,6 +2561,14 @@
       }
     },
     "mercedes-benz-glb-electric-2027-glb-250-plus-expected": {
+      "notes": {
+        "source_url": "https://media.mbusa.com/news/the-all-new-mercedes-benz-glb",
+        "verified_on": "2026-12-07",
+        "evidence": "standard seating for five and optional seating for seven … designed to comfortably accommodate occupants up to 5'6\" tall",
+        "value": "Standard seating for five, optional seating for seven. Mercedes-Benz says the optional third row fits occupants up to 5'6\" tall.",
+        "method": "observed",
+        "method_version": 1
+      },
       "msrp": {
         "source_url": "https://media.mbusa.com/news/2027-mercedes-benz-usa-model-line-updates",
         "verified_on": "2026-12-01",
