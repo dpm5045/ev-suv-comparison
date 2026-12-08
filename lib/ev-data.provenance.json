@@ -2545,9 +2545,35 @@
       },
       "notes": {
         "source_url": "https://www.mbusa.com/en/future-vehicles/2027-electric-mercedes-benz-glb-suv",
-        "verified_on": "2026-11-28",
+        "verified_on": "2026-12-01",
         "evidence": "The all-new electric 2027 Mercedes-Benz GLB SUV will arrive next fall. And look for hybrid powertrain variants set to launch early 2027. … the GLB’s first electric model puts a spotlight on comfort and versatility. It’s designed to adapt to your lifestyle with available seating for up to seven … the new 800-volt electric architecture and new-generation battery … up to 320 kW DC fast charging and 85 kWh battery capacity",
-        "value": "MY2027 electric GLB, the first electric GLB. 85 kWh battery and 800-volt electric architecture. Available seating for up to seven (optional third row). Hybrid variants follow in early 2027. No official US pricing yet.",
+        "value": "MY2027 electric GLB, the first electric GLB. 85 kWh battery and 800-volt electric architecture. Available seating for up to seven (optional third row). Hybrid variants follow in early 2027.",
+        "method": "observed",
+        "method_version": 1
+      },
+      "msrp": {
+        "source_url": "https://media.mbusa.com/news/2027-mercedes-benz-usa-model-line-updates",
+        "verified_on": "2026-12-01",
+        "evidence": "2027 Pricing Overview … GLB SUV · GLB 350 4MATIC Electric $52,600 … Above pricing excludes $1,450 or $1,550 destination and delivery charge depending on the model",
+        "value": 52600,
+        "method": "observed",
+        "method_version": 1
+      }
+    },
+    "mercedes-benz-glb-electric-2027-glb-250-plus-expected": {
+      "notes": {
+        "source_url": "https://media.mbusa.com/news/the-all-new-mercedes-benz-glb",
+        "verified_on": "2026-12-07",
+        "evidence": "standard seating for five and optional seating for seven … designed to comfortably accommodate occupants up to 5'6\" tall",
+        "value": "Standard seating for five, optional seating for seven. Mercedes-Benz says the optional third row fits occupants up to 5'6\" tall.",
+        "method": "observed",
+        "method_version": 1
+      },
+      "msrp": {
+        "source_url": "https://media.mbusa.com/news/2027-mercedes-benz-usa-model-line-updates",
+        "verified_on": "2026-12-01",
+        "evidence": "2027 Pricing Overview … GLB SUV · GLB 250+ Electric $49,900 … Above pricing excludes $1,450 or $1,550 destination and delivery charge depending on the model",
+        "value": 49900,
         "method": "observed",
         "method_version": 1
       }
