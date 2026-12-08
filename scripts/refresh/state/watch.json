@@ -1716,7 +1716,9 @@
       "found": [
         54990
       ],
-      "other_in_band": []
+      "other_in_band": [
+        53890
+      ]
     },
     "Hyundai IONIQ 9": {
       "url": "https://www.hyundaiusa.com/us/en/vehicles/ioniq-9",
@@ -1763,7 +1765,6 @@
         125900
       ],
       "other_in_band": [
-        81750,
         114900
       ]
     },
@@ -1771,7 +1772,6 @@
       "url": "https://www.cadillac.com/electric/escalade-iq",
       "found": [
         127405,
-        127700,
         127905,
         147700,
         147705,
@@ -1844,9 +1844,9 @@
     "Volvo EX90": {
       "url": "https://www.caranddriver.com/volvo/ex90",
       "model_year": 2027,
-      "low": 79000,
-      "high": 91000,
-      "estimated": true
+      "low": 81390,
+      "high": 91240,
+      "estimated": false
     },
     "Rivian R1S": {
       "url": "https://www.caranddriver.com/rivian/r1s",
