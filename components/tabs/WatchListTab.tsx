@@ -43,9 +43,15 @@ function arrivalCard(vehicle: string) {
     windowLabel: 'Timing not announced',
     blurb: rows[0]?.notes?.split('. ').slice(0, 2).join('. ') ?? '',
   }
-  const priced = rows
-    .map((r) => (typeof r.msrp === 'number' ? r.msrp + (typeof r.destination === 'number' ? r.destination : 0) : null))
-    .filter((v): v is number => v !== null)
+  const priced = rows.flatMap(({ msrp, destination }) =>
+    typeof msrp === 'number' ? [{ msrp, destination }] : [],
+  )
+  // Compare prices on the same basis. An unknown destination fee isn't zero.
+  const delivered = priced.flatMap(({ msrp, destination }) =>
+    typeof destination === 'number' ? [msrp + destination] : [],
+  )
+  const includesDelivery = priced.length > 0 && delivered.length === priced.length
+  const prices = includesDelivery ? delivered : priced.map(({ msrp }) => msrp)
   return {
     vehicle,
     meta,
@@ -53,7 +59,8 @@ function arrivalCard(vehicle: string) {
     range: spanText(nums(rows.map((r) => r.range_mi))),
     hp: spanText(nums(rows.map((r) => r.hp))),
     battery: batteryText(nums(rows.map((r) => r.battery_kwh))),
-    price: priced.length ? money(Math.min(...priced)) : null,
+    price: prices.length ? money(Math.min(...prices)) : null,
+    priceLabel: includesDelivery ? 'From, with delivery' : 'From, before delivery',
   }
 }
 
@@ -179,7 +186,7 @@ export default function WatchListTab() {
               <div className="wl-price-row">
                 {a.price ? (
                   <>
-                    <span className="wl-price-label">From, with delivery</span>
+                    <span className="wl-price-label">{a.priceLabel}</span>
                     <span className={`wl-price ${a.cls}`}>{a.price}</span>
                   </>
                 ) : (
