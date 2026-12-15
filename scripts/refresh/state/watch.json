@@ -1771,20 +1771,23 @@
     "Cadillac Escalade IQ": {
       "url": "https://www.cadillac.com/electric/escalade-iq",
       "found": [
-        127405,
-        127905,
-        147700,
-        147705,
-        148205
+        127405
       ],
       "other_in_band": [
         125925,
-        128905,
+        129700,
+        130300,
         130405,
-        130730,
-        148430,
+        131725,
+        132700,
+        148600,
+        149200,
         149530,
-        157130
+        150525,
+        151725,
+        155400,
+        156225,
+        159225
       ]
     },
     "Cadillac VISTIQ": {
@@ -1866,14 +1869,14 @@
       "url": "https://www.caranddriver.com/tesla/model-y",
       "model_year": 2027,
       "low": 41630,
-      "high": 63630,
+      "high": 65630,
       "estimated": false
     },
     "Tesla Model Y L": {
       "url": "https://www.caranddriver.com/tesla/model-y",
       "model_year": 2027,
       "low": 41630,
-      "high": 63630,
+      "high": 65630,
       "estimated": false
     },
     "Lucid Gravity": {
@@ -1953,5 +1956,8 @@
       "high": 80550,
       "estimated": false
     }
+  },
+  "unavailable": {
+    "epa": "2026-12-15"
   }
 }
