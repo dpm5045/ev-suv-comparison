@@ -459,7 +459,7 @@
       },
       "msrp": {
         "source_url": "https://www.kia.com/us/en/ev9",
-        "verified_on": "2026-11-21",
+        "verified_on": "2026-12-15",
         "evidence": "2027 EV9 trims: \"name\":\"Light\",\"code\":\"Light\",\"baseMsrp\":54990",
         "value": 54990,
         "method": "observed",
@@ -2307,15 +2307,21 @@
       },
       "msrp": {
         "source_url": "https://www.volvocars.com/us/cars/ex90-electric/",
-        "verified_on": "2026-11-16",
-        "evidence": "EX90 Plus Starting at $78,090 MSRP† † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395. So MSRP = $78,090 - $1,395.",
-        "legacy": "name_keyed"
+        "verified_on": "2026-12-15",
+        "evidence": "EX90 Plus Starting at $78,090 MSRP† … † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
+        "value": 76695,
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "quoted_total_minus_destination",
+        "quoted_total": 78090
       },
       "destination": {
         "source_url": "https://www.volvocars.com/us/cars/ex90-electric/",
-        "verified_on": "2026-11-16",
-        "evidence": "† Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
-        "legacy": "name_keyed"
+        "verified_on": "2026-12-15",
+        "evidence": "2026 / Model Year … † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
+        "value": 1395,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "volvo-ex90-2026-twin-motor-plus": {
@@ -2359,15 +2365,21 @@
       },
       "msrp": {
         "source_url": "https://www.volvocars.com/us/cars/ex90-electric/",
-        "verified_on": "2026-11-16",
-        "evidence": "EX90 Ultra Starting at $85,740 MSRP† † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395. So MSRP = $85,740 - $1,395.",
-        "legacy": "name_keyed"
+        "verified_on": "2026-12-15",
+        "evidence": "EX90 Ultra Starting at $85,740 MSRP† … † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
+        "value": 84345,
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "quoted_total_minus_destination",
+        "quoted_total": 85740
       },
       "destination": {
         "source_url": "https://www.volvocars.com/us/cars/ex90-electric/",
-        "verified_on": "2026-11-16",
-        "evidence": "† Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
-        "legacy": "name_keyed"
+        "verified_on": "2026-12-15",
+        "evidence": "2026 / Model Year … † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
+        "value": 1395,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "volvo-ex90-2026-twin-motor-performance-plus": {
@@ -2893,9 +2905,19 @@
       },
       "msrp": {
         "source_url": "https://media.mbusa.com/news/2027-mercedes-benz-usa-model-line-updates",
-        "verified_on": "2026-12-01",
+        "verified_on": "2026-12-15",
         "evidence": "2027 Pricing Overview … GLB SUV · GLB 250+ Electric $49,900 … Above pricing excludes $1,450 or $1,550 destination and delivery charge depending on the model",
         "value": 49900,
+        "method": "observed",
+        "method_version": 1
+      }
+    },
+    "cadillac-escalade-iq-2026-luxury": {
+      "msrp": {
+        "source_url": "https://www.cadillac.com/electric/escalade-iq",
+        "verified_on": "2026-12-15",
+        "evidence": "Vehicles menu, 2026 tab: 2027 2026 ESCALADE IQ From: $127,405 (the model page itself now shows the 2027 lineup)",
+        "value": 127405,
         "method": "observed",
         "method_version": 1
       }
