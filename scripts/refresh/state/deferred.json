@@ -1,24 +1,6 @@
 {
   "items": [
     {
-      "item": "Cadillac Escalade IQ: Car and Driver lists 2027 prices ($132,695–$210,190, including destination) but no 2027 rows have prices",
-      "until": "2026-12-14",
-      "reason": "cadillac.com/electric/escalade-iq still shows only the 2026 Escalade IQ (from $127,405); no official 2027 US prices yet.",
-      "needs_local": false
-    },
-    {
-      "item": "Mercedes-Benz EQS SUV: Car and Driver lists 2027 prices ($91,400–$120,900, including destination) but no 2027 rows have prices",
-      "until": "2026-12-15",
-      "reason": "media.mbusa.com/news/2027-mercedes-benz-usa-model-line-updates now publishes 2027 EQS SUV prices (EQS 400 4MATIC $89,950, EQS 550 4MATIC $112,450; same as 2026) but gives destination only as '$1,450 or $1,550 depending on the model', and mbusa.com model pages show none; no 2027 Maybach EQS 680 SUV price. Rows not added without a per-model destination.",
-      "needs_local": false
-    },
-    {
-      "item": "Mercedes-Benz GLB Electric: Car and Driver lists 2027 prices ($51,350–$69,000, including destination) but no 2027 rows have prices",
-      "until": "2026-12-14",
-      "reason": "2026-12-01: msrp filled from media.mbusa.com 2027 pricing (GLB 250+ Electric $49,900, GLB 350 4MATIC Electric $52,600); destination is stated only as '$1,450 or $1,550 depending on the model', so destination stays null.",
-      "needs_local": false
-    },
-    {
       "item": "EPA added 2027 GLB 250 Plus electric (286 mi) — Mercedes-Benz GLB Electric",
       "until": "2026-12-22",
       "reason": "EPA rates two 2027 GLB 250+ variants: GLB 250 Plus electric 286 mi (fueleconomy.gov id 51204) and GLB 250 Plus electric (83R) 328 mi (id 51205). Neither EPA nor mbusa.com says which one the 7-seat GLB 250+ is, so the row stays TBD until Mercedes publishes US range by configuration.",
@@ -28,6 +10,78 @@
       "item": "EPA added 2027 GLB 250 Plus electric (83R) (328 mi) — Mercedes-Benz GLB Electric",
       "until": "2026-12-22",
       "reason": "EPA rates two 2027 GLB 250+ variants: GLB 250 Plus electric 286 mi (fueleconomy.gov id 51204) and GLB 250 Plus electric (83R) 328 mi (id 51205). Neither EPA nor mbusa.com says which one the 7-seat GLB 250+ is, so the row stays TBD until Mercedes publishes US range by configuration.",
+      "needs_local": false
+    },
+    {
+      "item": "Volvo EX90 on Car and Driver: estimated pricing became actual pricing: $81,390–$90,740",
+      "until": "2027-01-12",
+      "reason": "volvocars.com/us/cars/ex90-electric (2026-12-15) shows only the 2026 EX90 (Plus $78,090, Ultra $85,740 incl. $1,395 destination; both match the stored 2026 rows); Volvo Car USA press releases list no 2027 EX90 pricing. Only Electrek reports 2027 prices.",
+      "needs_local": false
+    },
+    {
+      "item": "Volvo EX90: Car and Driver lists 2027 prices ($81,390–$90,740, including destination) but no 2027 rows have prices",
+      "until": "2027-01-12",
+      "reason": "volvocars.com/us/cars/ex90-electric (2026-12-15) shows only the 2026 EX90 (Plus $78,090, Ultra $85,740 incl. $1,395 destination; both match the stored 2026 rows); Volvo Car USA press releases list no 2027 EX90 pricing. Only Electrek reports 2027 prices.",
+      "needs_local": false
+    },
+    {
+      "item": "Volvo EX90 on Car and Driver: estimated pricing became actual pricing: $81,390–$91,240",
+      "until": "2027-01-12",
+      "reason": "volvocars.com/us/cars/ex90-electric (2026-12-15) shows only the 2026 EX90 (Plus $78,090, Ultra $85,740 incl. $1,395 destination; both match the stored 2026 rows); Volvo Car USA press releases list no 2027 EX90 pricing. Only Electrek reports 2027 prices.",
+      "needs_local": false
+    },
+    {
+      "item": "Volvo EX90: Car and Driver lists 2027 prices ($81,390–$91,240, including destination) but no 2027 rows have prices",
+      "until": "2027-01-12",
+      "reason": "volvocars.com/us/cars/ex90-electric (2026-12-15) shows only the 2026 EX90 (Plus $78,090, Ultra $85,740 incl. $1,395 destination; both match the stored 2026 rows); Volvo Car USA press releases list no 2027 EX90 pricing. Only Electrek reports 2027 prices.",
+      "needs_local": false
+    },
+    {
+      "item": "Mercedes-Benz EQS SUV: Car and Driver lists 2027 prices ($91,400–$120,900, including destination) but no 2027 rows have prices",
+      "until": "2026-12-29",
+      "reason": "2026-12-15: official 2027 prices now complete for two trims: media.mbusa.com 2027 model-line release (EQS 400 4MATIC $89,950, EQS 550 4MATIC $112,450) and mbusa.com model data (\"name\":\"EQS 400 4MATIC SUV\",\"year\":2027,\"msrp\":89950; EQS class SUV \"destinationChargeOverride\":1450). No 2027 Maybach EQS 680 SUV price. Rows not added: a new row needs a fetched source for every published spec (validate-diff), which copied specs do not have. Left for a person (see PR).",
+      "needs_local": false
+    },
+    {
+      "item": "Cadillac Escalade IQ: Car and Driver lists 2027 prices ($132,695–$210,190, including destination) but no 2027 rows have prices",
+      "until": "2026-12-29",
+      "reason": "cadillac.com/electric/escalade-iq (2026-12-15) now shows the 2027 lineup: Luxury From $129,700, Sport $130,300, Premium Luxury $148,600, Premium Sport $149,200, Signature Sport $155,400 (new trim). The price disclosure (destination included or not, and the fee) is loaded by script and is not in the page HTML; Car and Driver's $132,695 low end implies a $2,995 gap that no Cadillac page confirms. Rows not added: destination unsourced, and a new row needs a fetched source for every published spec. Left for a person (see PR).",
+      "needs_local": false
+    },
+    {
+      "item": "Cadillac Escalade IQ page: new amount(s) in the price band: $129,700, $130,300, $131,725, $132,700, $148,600, $149,200, $150,525, $151,725, $155,400, $156,225, $159,225",
+      "until": "2026-12-29",
+      "reason": "All are 2027 prices (Escalade IQ trims, \"As shown\" totals, the Escalade IQL from $132,700 and IQL as shown $159,225). cadillac.com/electric/escalade-iq (2026-12-15) now shows the 2027 lineup: Luxury From $129,700, Sport $130,300, Premium Luxury $148,600, Premium Sport $149,200, Signature Sport $155,400 (new trim). The price disclosure (destination included or not, and the fee) is loaded by script and is not in the page HTML; Car and Driver's $132,695 low end implies a $2,995 gap that no Cadillac page confirms. Rows not added: destination unsourced, and a new row needs a fetched source for every published spec. Left for a person (see PR).",
+      "needs_local": false
+    },
+    {
+      "item": "Cadillac Escalade IQ page: stored MSRP no longer on the page: $127,905, $147,700, $147,705, $148,205",
+      "until": "2027-01-12",
+      "reason": "The page rolled to MY2027; its 2026 tab shows only the Luxury ($127,405, confirmed and recorded). 2026 Sport/Premium Luxury/Premium Sport ($127,905/$147,705/$148,205) cannot be re-checked there; $147,700 is the historical MY2025 Luxury 2 price. Stored values unchanged.",
+      "needs_local": false
+    },
+    {
+      "item": "Cadillac Escalade IQ page: stored MSRP no longer on the page: $127,700",
+      "until": "2027-03-15",
+      "reason": "$127,700 is the historical MY2025 Luxury 1 price; cadillac.com now lists only 2026 and 2027, so its absence is expected. Stored value unchanged.",
+      "needs_local": false
+    },
+    {
+      "item": "Tesla Model Y (3-Row) on Car and Driver: MSRP line changed from $41,630–$63,630 to $41,630–$65,630",
+      "until": "2027-01-12",
+      "reason": "Car and Driver now lists the Model Y L only as a 2027 trim: \"TRIM * Model Y L Premium Launch Series AWD MSRP $65,630\" (style 488787), up from the $63,630 that matched our 2026 Launch Series row ($61,990 + $1,640). Its 2027 Model Y trims are all 5-seat. refresh.md lets Car and Driver source a Tesla msrp only when its model year equals the row's (2026), so nothing changed; tesla.com blocks automated requests.",
+      "needs_local": true
+    },
+    {
+      "item": "Tesla Model Y L on Car and Driver: MSRP line changed from $41,630–$63,630 to $41,630–$65,630",
+      "until": "2027-01-12",
+      "reason": "Car and Driver now lists the Model Y L only as a 2027 trim: \"TRIM * Model Y L Premium Launch Series AWD MSRP $65,630\" (style 488787), up from the $63,630 that matched our 2026 Launch Series row ($61,990 + $1,640). Its 2027 Model Y trims are all 5-seat. refresh.md lets Car and Driver source a Tesla msrp only when its model year equals the row's (2026), so nothing changed; tesla.com blocks automated requests.",
+      "needs_local": true
+    },
+    {
+      "item": "Mercedes-Benz GLB Electric 2027: stored starting price $49,900 (MSRP + destination) differs from Car and Driver's $51,350",
+      "until": "2027-01-12",
+      "reason": "Stored msrp $49,900 re-confirmed on media.mbusa.com 2027 pricing (provenance refreshed). Car and Driver's $51,350 = $49,900 + $1,450 destination; the gap is our null destination. Mercedes states destination only as \"$1,450 or $1,550 depending on the model\", and mbusa.com has no GLB Electric model data yet.",
       "needs_local": false
     }
   ]
