@@ -20,10 +20,10 @@
         },
         "2026": {
           "basis": "model_year",
-          "avg_price": 46418,
-          "as_of": "2026-11-15",
-          "last_repriced": null,
-          "last_move_pct": null
+          "avg_price": 44890,
+          "as_of": "2026-12-15",
+          "last_repriced": "2026-12-15",
+          "last_move_pct": -3.29
         }
       }
     },
@@ -32,10 +32,10 @@
       "years": {
         "2026": {
           "basis": "model_year",
-          "avg_price": 48585,
-          "as_of": "2026-11-15",
-          "last_repriced": null,
-          "last_move_pct": null
+          "avg_price": 50204,
+          "as_of": "2026-12-01",
+          "last_repriced": "2026-12-01",
+          "last_move_pct": 3.33
         }
       }
     },
@@ -56,17 +56,17 @@
       "years": {
         "2022": {
           "basis": "model_year",
-          "avg_price": 56569,
-          "as_of": "2026-11-15",
-          "last_repriced": null,
-          "last_move_pct": null
+          "avg_price": 54175,
+          "as_of": "2026-12-15",
+          "last_repriced": "2026-12-15",
+          "last_move_pct": -4.23
         },
         "2023": {
           "basis": "model_year",
-          "avg_price": 59409,
-          "as_of": "2026-11-15",
-          "last_repriced": null,
-          "last_move_pct": null
+          "avg_price": 57196,
+          "as_of": "2026-12-15",
+          "last_repriced": "2026-12-15",
+          "last_move_pct": -3.73
         },
         "2024": {
           "basis": "model_year",
@@ -103,10 +103,10 @@
         },
         "2022": {
           "basis": "model_year",
-          "avg_price": 53421,
-          "as_of": "2026-11-15",
-          "last_repriced": null,
-          "last_move_pct": null
+          "avg_price": 51788,
+          "as_of": "2026-12-15",
+          "last_repriced": "2026-12-15",
+          "last_move_pct": -3.06
         },
         "2023": {
           "basis": "model_year",
@@ -124,10 +124,10 @@
         },
         "2025": {
           "basis": "model",
-          "avg_price": 45240,
-          "as_of": "2026-11-15",
-          "last_repriced": null,
-          "last_move_pct": null
+          "avg_price": 42907,
+          "as_of": "2026-12-15",
+          "last_repriced": "2026-12-15",
+          "last_move_pct": -5.16
         },
         "2026": {
           "basis": "model_year",
@@ -184,6 +184,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 EV9 Long Range AWD GT-Line: 280 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-15",
+        "evidence": "2026 EV9: $44,890",
+        "value": "$45,000 - $56,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 46418,
+        "new_avg": 44890
       }
     },
     "kia-ev9-2026-gt-line-plus-2nd-row-relaxation-package": {
@@ -192,6 +206,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 EV9 Long Range AWD GT-Line: 280 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-15",
+        "evidence": "2026 EV9: $44,890",
+        "value": "$47,000 - $58,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 46418,
+        "new_avg": 44890
       }
     },
     "kia-ev9-2026-land": {
@@ -200,6 +228,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 EV9 Long Range AWD: 283 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-15",
+        "evidence": "2026 EV9: $44,890",
+        "value": "$46,000 - $48,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 46418,
+        "new_avg": 44890
       }
     },
     "kia-ev9-2026-land-nightfall-edition-6-pass": {
@@ -208,6 +250,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 EV9 Long Range AWD: 283 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-15",
+        "evidence": "2026 EV9: $44,890",
+        "value": "$46,000 - $50,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 46418,
+        "new_avg": 44890
       }
     },
     "kia-ev9-2026-land-nightfall-edition-7-pass": {
@@ -216,6 +272,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 EV9 Long Range AWD: 283 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-15",
+        "evidence": "2026 EV9: $44,890",
+        "value": "$46,000 - $50,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 46418,
+        "new_avg": 44890
       }
     },
     "kia-ev9-2026-wind": {
@@ -224,6 +294,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 EV9 Long Range AWD: 283 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-15",
+        "evidence": "2026 EV9: $44,890",
+        "value": "$41,000 - $46,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 46418,
+        "new_avg": 44890
       }
     },
     "kia-ev9-2025-gt-line": {
@@ -328,6 +412,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 EV9 Standard Range RWD: 230 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-15",
+        "evidence": "2026 EV9: $44,890",
+        "value": "$38,000 - $42,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 46418,
+        "new_avg": 44890
       }
     },
     "kia-ev9-2026-light-long-range-rwd": {
@@ -336,6 +434,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 EV9 Long Range RWD: 305 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-15",
+        "evidence": "2026 EV9: $44,890",
+        "value": "$39,000 - $44,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 46418,
+        "new_avg": 44890
       }
     },
     "kia-ev9-2027-light": {
@@ -347,7 +459,7 @@
       },
       "msrp": {
         "source_url": "https://www.kia.com/us/en/ev9",
-        "verified_on": "2026-11-21",
+        "verified_on": "2026-12-15",
         "evidence": "2027 EV9 trims: \"name\":\"Light\",\"code\":\"Light\",\"baseMsrp\":54990",
         "value": 54990,
         "method": "observed",
@@ -424,6 +536,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 AWD Performance: 311 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$56,000 - $60,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "hyundai-ioniq-9-2026-performance-calligraphy-design": {
@@ -432,6 +558,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 AWD Performance: 311 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$58,000 - $64,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "hyundai-ioniq-9-2026-performance-limited": {
@@ -440,6 +580,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 AWD Performance: 311 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$50,000 - $54,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "hyundai-ioniq-9-2026-se": {
@@ -448,6 +602,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 AWD: 320 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$44,000 - $55,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "hyundai-ioniq-9-2026-sel": {
@@ -456,6 +624,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 AWD: 320 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$49,000 - $57,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "hyundai-ioniq-9-2026-s-rwd": {
@@ -464,6 +646,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2026 Ioniq 9 RWD: 335 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Hyundai-IONIQ-9-d3437",
+        "verified_on": "2026-12-01",
+        "evidence": "2026 IONIQ 9: $50,204",
+        "value": "$49,000 - $53,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Hyundai IONIQ 9",
+        "year": 2026,
+        "basis": "model_year",
+        "prev_avg": 48585,
+        "new_avg": 50204
       }
     },
     "volvo-ex90-2025-twin-motor-performance-plus-6s": {
@@ -654,6 +850,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Driver+ is the suite of assisted driving features that comes standard with our Gen 1 (model year 2022–2024) vehicles.",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Rivian-R1S-d2839",
+        "verified_on": "2026-12-15",
+        "evidence": "2022 R1S: $54,175",
+        "value": "$36,000 - $50,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Rivian R1S",
+        "year": 2022,
+        "basis": "model_year",
+        "prev_avg": 56569,
+        "new_avg": 54175
       }
     },
     "rivian-r1s-2022-adventure-quad-motor-large": {
@@ -668,6 +878,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Driver+ is the suite of assisted driving features that comes standard with our Gen 1 (model year 2022–2024) vehicles.",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Rivian-R1S-d2839",
+        "verified_on": "2026-12-15",
+        "evidence": "2022 R1S: $54,175",
+        "value": "$34,000 - $46,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Rivian R1S",
+        "year": 2022,
+        "basis": "model_year",
+        "prev_avg": 56569,
+        "new_avg": 54175
       }
     },
     "rivian-r1s-2023-explore-dual-motor-large": {
@@ -682,6 +906,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Driver+ is the suite of assisted driving features that comes standard with our Gen 1 (model year 2022–2024) vehicles.",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Rivian-R1S-d2839",
+        "verified_on": "2026-12-15",
+        "evidence": "2023 R1S: $57,196",
+        "value": "$39,000 - $53,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Rivian R1S",
+        "year": 2023,
+        "basis": "model_year",
+        "prev_avg": 59409,
+        "new_avg": 57196
       }
     },
     "rivian-r1s-2023-adventure-dual-motor-large": {
@@ -696,6 +934,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Driver+ is the suite of assisted driving features that comes standard with our Gen 1 (model year 2022–2024) vehicles.",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Rivian-R1S-d2839",
+        "verified_on": "2026-12-15",
+        "evidence": "2023 R1S: $57,196",
+        "value": "$40,000 - $56,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Rivian R1S",
+        "year": 2023,
+        "basis": "model_year",
+        "prev_avg": 59409,
+        "new_avg": 57196
       }
     },
     "rivian-r1s-2023-adventure-quad-motor-large": {
@@ -710,6 +962,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Driver+ is the suite of assisted driving features that comes standard with our Gen 1 (model year 2022–2024) vehicles.",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Rivian-R1S-d2839",
+        "verified_on": "2026-12-15",
+        "evidence": "2023 R1S: $57,196",
+        "value": "$46,000 - $60,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Rivian R1S",
+        "year": 2023,
+        "basis": "model_year",
+        "prev_avg": 59409,
+        "new_avg": 57196
       }
     },
     "rivian-r1s-2024-adventure-dual-motor-standard": {
@@ -976,6 +1242,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Derived: HW4 first appeared on Model S/X in Feb 2023 (https://electrek.co/2023/02/22/tesla-model-s-x-spotted-new-hardware-4-0-suite-cameras/), so MY2022 was built with HW3. Musk: HW3 vehicles \"simply do not have the capability to achieve unsupervised FSD\" ... \"a hardware upgrade path that requires replacing both the computer and all cameras\"",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Tesla-Model-X-d2132",
+        "verified_on": "2026-12-15",
+        "evidence": "2022 Model X: $51,788",
+        "value": "$29,000 - $53,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Tesla Model X",
+        "year": 2022,
+        "basis": "model_year",
+        "prev_avg": 53421,
+        "new_avg": 51788
       }
     },
     "tesla-model-x-2022-base-6s": {
@@ -990,6 +1270,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Derived: HW4 first appeared on Model S/X in Feb 2023 (https://electrek.co/2023/02/22/tesla-model-s-x-spotted-new-hardware-4-0-suite-cameras/), so MY2022 was built with HW3. Musk: HW3 vehicles \"simply do not have the capability to achieve unsupervised FSD\" ... \"a hardware upgrade path that requires replacing both the computer and all cameras\"",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Tesla-Model-X-d2132",
+        "verified_on": "2026-12-15",
+        "evidence": "2022 Model X: $51,788",
+        "value": "$29,000 - $53,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Tesla Model X",
+        "year": 2022,
+        "basis": "model_year",
+        "prev_avg": 53421,
+        "new_avg": 51788
       }
     },
     "tesla-model-x-2022-base-7s": {
@@ -1004,6 +1298,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Derived: HW4 first appeared on Model S/X in Feb 2023 (https://electrek.co/2023/02/22/tesla-model-s-x-spotted-new-hardware-4-0-suite-cameras/), so MY2022 was built with HW3. Musk: HW3 vehicles \"simply do not have the capability to achieve unsupervised FSD\" ... \"a hardware upgrade path that requires replacing both the computer and all cameras\"",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Tesla-Model-X-d2132",
+        "verified_on": "2026-12-15",
+        "evidence": "2022 Model X: $51,788",
+        "value": "$29,000 - $53,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Tesla Model X",
+        "year": 2022,
+        "basis": "model_year",
+        "prev_avg": 53421,
+        "new_avg": 51788
       }
     },
     "tesla-model-x-2022-plaid": {
@@ -1018,6 +1326,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Derived: HW4 first appeared on Model S/X in Feb 2023 (https://electrek.co/2023/02/22/tesla-model-s-x-spotted-new-hardware-4-0-suite-cameras/), so MY2022 was built with HW3. Musk: HW3 vehicles \"simply do not have the capability to achieve unsupervised FSD\" ... \"a hardware upgrade path that requires replacing both the computer and all cameras\"",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Tesla-Model-X-d2132",
+        "verified_on": "2026-12-15",
+        "evidence": "2022 Model X: $51,788",
+        "value": "$44,000 - $73,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Tesla Model X",
+        "year": 2022,
+        "basis": "model_year",
+        "prev_avg": 53421,
+        "new_avg": 51788
       }
     },
     "tesla-model-x-2026-base-5s": {
@@ -1158,6 +1480,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Musk (Apr 1, 2026): \"Custom orders of the Tesla Model S & X have come to an end. All that's left are some in inventory.\" Remaining new inventory reported sold out by the site owner, Nov 2026.",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Tesla-Model-X-d2132",
+        "verified_on": "2026-12-15",
+        "evidence": "Model X: $42,907",
+        "value": "$66,000 - $81,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Tesla Model X",
+        "year": 2025,
+        "basis": "model",
+        "prev_avg": 45240,
+        "new_avg": 42907
       }
     },
     "tesla-model-x-2025-base-6s": {
@@ -1178,6 +1514,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Musk (Apr 1, 2026): \"Custom orders of the Tesla Model S & X have come to an end. All that's left are some in inventory.\" Remaining new inventory reported sold out by the site owner, Nov 2026.",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Tesla-Model-X-d2132",
+        "verified_on": "2026-12-15",
+        "evidence": "Model X: $42,907",
+        "value": "$66,000 - $81,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Tesla Model X",
+        "year": 2025,
+        "basis": "model",
+        "prev_avg": 45240,
+        "new_avg": 42907
       }
     },
     "tesla-model-x-2025-base-7s": {
@@ -1198,6 +1548,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Musk (Apr 1, 2026): \"Custom orders of the Tesla Model S & X have come to an end. All that's left are some in inventory.\" Remaining new inventory reported sold out by the site owner, Nov 2026.",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Tesla-Model-X-d2132",
+        "verified_on": "2026-12-15",
+        "evidence": "Model X: $42,907",
+        "value": "$66,000 - $81,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Tesla Model X",
+        "year": 2025,
+        "basis": "model",
+        "prev_avg": 45240,
+        "new_avg": 42907
       }
     },
     "tesla-model-x-2025-plaid-5s": {
@@ -1218,6 +1582,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Musk (Apr 1, 2026): \"Custom orders of the Tesla Model S & X have come to an end. All that's left are some in inventory.\" Remaining new inventory reported sold out by the site owner, Nov 2026.",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Tesla-Model-X-d2132",
+        "verified_on": "2026-12-15",
+        "evidence": "Model X: $42,907",
+        "value": "$82,000 - $93,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Tesla Model X",
+        "year": 2025,
+        "basis": "model",
+        "prev_avg": 45240,
+        "new_avg": 42907
       }
     },
     "tesla-model-x-2025-plaid-6s": {
@@ -1238,6 +1616,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Musk (Apr 1, 2026): \"Custom orders of the Tesla Model S & X have come to an end. All that's left are some in inventory.\" Remaining new inventory reported sold out by the site owner, Nov 2026.",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Tesla-Model-X-d2132",
+        "verified_on": "2026-12-15",
+        "evidence": "Model X: $42,907",
+        "value": "$78,000 - $90,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Tesla Model X",
+        "year": 2025,
+        "basis": "model",
+        "prev_avg": 45240,
+        "new_avg": 42907
       }
     },
     "tesla-model-x-2025-plaid-7s": {
@@ -1258,6 +1650,20 @@
         "verified_on": "2026-11-16",
         "evidence": "Musk (Apr 1, 2026): \"Custom orders of the Tesla Model S & X have come to an end. All that's left are some in inventory.\" Remaining new inventory reported sold out by the site owner, Nov 2026.",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Tesla-Model-X-d2132",
+        "verified_on": "2026-12-15",
+        "evidence": "Model X: $42,907",
+        "value": "$78,000 - $90,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Tesla Model X",
+        "year": 2025,
+        "basis": "model",
+        "prev_avg": 45240,
+        "new_avg": 42907
       }
     },
     "tesla-model-x-2023-base-5s": {
@@ -1901,15 +2307,21 @@
       },
       "msrp": {
         "source_url": "https://www.volvocars.com/us/cars/ex90-electric/",
-        "verified_on": "2026-11-16",
-        "evidence": "EX90 Plus Starting at $78,090 MSRP† † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395. So MSRP = $78,090 - $1,395.",
-        "legacy": "name_keyed"
+        "verified_on": "2026-12-15",
+        "evidence": "EX90 Plus Starting at $78,090 MSRP† … † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
+        "value": 76695,
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "quoted_total_minus_destination",
+        "quoted_total": 78090
       },
       "destination": {
         "source_url": "https://www.volvocars.com/us/cars/ex90-electric/",
-        "verified_on": "2026-11-16",
-        "evidence": "† Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
-        "legacy": "name_keyed"
+        "verified_on": "2026-12-15",
+        "evidence": "2026 / Model Year … † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
+        "value": 1395,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "volvo-ex90-2026-twin-motor-plus": {
@@ -1953,15 +2365,21 @@
       },
       "msrp": {
         "source_url": "https://www.volvocars.com/us/cars/ex90-electric/",
-        "verified_on": "2026-11-16",
-        "evidence": "EX90 Ultra Starting at $85,740 MSRP† † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395. So MSRP = $85,740 - $1,395.",
-        "legacy": "name_keyed"
+        "verified_on": "2026-12-15",
+        "evidence": "EX90 Ultra Starting at $85,740 MSRP† … † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
+        "value": 84345,
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "quoted_total_minus_destination",
+        "quoted_total": 85740
       },
       "destination": {
         "source_url": "https://www.volvocars.com/us/cars/ex90-electric/",
-        "verified_on": "2026-11-16",
-        "evidence": "† Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
-        "legacy": "name_keyed"
+        "verified_on": "2026-12-15",
+        "evidence": "2026 / Model Year … † Starting Manufacturer’s Suggested Retail Price (MSRP) includes destination fee of $1,395.",
+        "value": 1395,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "volvo-ex90-2026-twin-motor-performance-plus": {
@@ -2461,9 +2879,45 @@
       },
       "notes": {
         "source_url": "https://www.mbusa.com/en/future-vehicles/2027-electric-mercedes-benz-glb-suv",
-        "verified_on": "2026-11-28",
+        "verified_on": "2026-12-01",
         "evidence": "The all-new electric 2027 Mercedes-Benz GLB SUV will arrive next fall. And look for hybrid powertrain variants set to launch early 2027. … the GLB’s first electric model puts a spotlight on comfort and versatility. It’s designed to adapt to your lifestyle with available seating for up to seven … the new 800-volt electric architecture and new-generation battery … up to 320 kW DC fast charging and 85 kWh battery capacity",
-        "value": "MY2027 electric GLB, the first electric GLB. 85 kWh battery and 800-volt electric architecture. Available seating for up to seven (optional third row). Hybrid variants follow in early 2027. No official US pricing yet.",
+        "value": "MY2027 electric GLB, the first electric GLB. 85 kWh battery and 800-volt electric architecture. Available seating for up to seven (optional third row). Hybrid variants follow in early 2027.",
+        "method": "observed",
+        "method_version": 1
+      },
+      "msrp": {
+        "source_url": "https://media.mbusa.com/news/2027-mercedes-benz-usa-model-line-updates",
+        "verified_on": "2026-12-01",
+        "evidence": "2027 Pricing Overview … GLB SUV · GLB 350 4MATIC Electric $52,600 … Above pricing excludes $1,450 or $1,550 destination and delivery charge depending on the model",
+        "value": 52600,
+        "method": "observed",
+        "method_version": 1
+      }
+    },
+    "mercedes-benz-glb-electric-2027-glb-250-plus-expected": {
+      "notes": {
+        "source_url": "https://media.mbusa.com/news/the-all-new-mercedes-benz-glb",
+        "verified_on": "2026-12-07",
+        "evidence": "standard seating for five and optional seating for seven … designed to comfortably accommodate occupants up to 5'6\" tall",
+        "value": "Standard seating for five, optional seating for seven. Mercedes-Benz says the optional third row fits occupants up to 5'6\" tall.",
+        "method": "observed",
+        "method_version": 1
+      },
+      "msrp": {
+        "source_url": "https://media.mbusa.com/news/2027-mercedes-benz-usa-model-line-updates",
+        "verified_on": "2026-12-15",
+        "evidence": "2027 Pricing Overview … GLB SUV · GLB 250+ Electric $49,900 … Above pricing excludes $1,450 or $1,550 destination and delivery charge depending on the model",
+        "value": 49900,
+        "method": "observed",
+        "method_version": 1
+      }
+    },
+    "cadillac-escalade-iq-2026-luxury": {
+      "msrp": {
+        "source_url": "https://www.cadillac.com/electric/escalade-iq",
+        "verified_on": "2026-12-15",
+        "evidence": "Vehicles menu, 2026 tab: 2027 2026 ESCALADE IQ From: $127,405 (the model page itself now shows the 2027 lineup)",
+        "value": 127405,
         "method": "observed",
         "method_version": 1
       }

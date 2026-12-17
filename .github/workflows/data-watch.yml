@@ -1,4 +1,6 @@
 name: Data Watch
+# Rehearsals get their own title so ran-since.sh never counts one as a completed watch
+run-name: ${{ inputs.rehearsal && 'Data Watch (rehearsal)' || 'Data Watch' }}
 
 # Runs scripts/refresh/watch.mjs: checks stored ranges against the EPA vehicle
 # file, watches manufacturer and Car and Driver pages for price changes, and
@@ -57,10 +59,9 @@ jobs:
       - id: gate
         run: |
           run=yes
-          if [ "${{ github.event_name }}" = schedule ] && [ "$(date -u +%u)" = 2 ]; then
-            if [ "$(bash scripts/refresh/ran-since.sh data-watch.yml "$(date -u -d yesterday +%F)")" = yes ]; then
-              run=no; echo "Monday's run succeeded; this backup run has nothing to do." >> "$GITHUB_STEP_SUMMARY"
-            fi
+          # The Tuesday backup skips when a run since Monday succeeded (scripts/refresh/backup-gate.sh)
+          if [ "$(bash scripts/refresh/backup-gate.sh data-watch.yml "${{ github.event.schedule }}")" = skip ]; then
+            run=no; echo "Monday's run succeeded; this backup run has nothing to do." >> "$GITHUB_STEP_SUMMARY"
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
 

@@ -69,7 +69,13 @@ jobs:
           echo "$BASE" | grep -Eq '^[0-9a-f]{40}$' || { echo "bad base sha" >&2; exit 1; }
           echo "$HEAD" | grep -Eq '^[0-9a-f]{40}$' || { echo "bad head sha" >&2; exit 1; }
           # Fetch the PR's commits as objects only (no checkout, nothing executed)
-          if [ -n "$PR" ]; then git fetch -q --no-tags origin "+refs/pull/$PR/head:refs/remotes/pr/head"; fi
+          # A PR opened seconds ago may not have refs/pull/N/head yet: retry, then fall back to fetching HEAD by sha below.
+          if [ -n "$PR" ]; then
+            for i in 1 2 3 4 5; do
+              git fetch -q --no-tags origin "+refs/pull/$PR/head:refs/remotes/pr/head" && break
+              echo "refs/pull/$PR/head not available yet (try $i of 5)" >&2; sleep $((i * 3))
+            done || true
+          fi
           git cat-file -e "$HEAD^{commit}" 2>/dev/null || git fetch -q --no-tags origin "$HEAD"
           git cat-file -e "$BASE^{commit}" 2>/dev/null || git fetch -q --no-tags origin "$BASE"
           # The rules come from the base revision, which must be on the default branch (a trusted revision)
