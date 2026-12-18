@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -288,7 +288,9 @@ test('tidy: without the publishing token a behind owner PR is left as is', () =>
   } finally { s.done() }
 })
 
-test('push-as-owner: sends only the owner token, even with the checkout header configured', async () => {
+// actions/checkout v4/v5 wrote its header into .git/config; v6+ writes it to a separate file in
+// RUNNER_TEMP that .git/config includes (includeIf.gitdir). The owner token must win either way.
+for (const layout of ['inline', 'included']) test(`push-as-owner: sends only the owner token, even with the checkout header configured (${layout})`, async () => {
   const { createServer } = await import('node:http')
   const seen = []
   const server = createServer((req, res) => { seen.push(req.headers.authorization); res.writeHead(403); res.end() })
@@ -301,7 +303,15 @@ test('push-as-owner: sends only the owner token, even with the checkout header c
     git(root, 'commit', '-q', '--allow-empty', '-m', 'x')
     git(root, 'remote', 'add', 'origin', remote)
     // What actions/checkout leaves behind
-    git(root, 'config', `http.http://127.0.0.1:${server.address().port}/.extraheader`, 'AUTHORIZATION: basic Y2hlY2tvdXQ=')
+    const key = `http.http://127.0.0.1:${server.address().port}/.extraheader`
+    if (layout === 'inline') git(root, 'config', key, 'AUTHORIZATION: basic Y2hlY2tvdXQ=')
+    else {
+      const creds = join(root, 'git-credentials-test.config')
+      git(root, 'config', '--file', creds, key, 'AUTHORIZATION: basic Y2hlY2tvdXQ=')
+      git(root, 'config', `includeIf.gitdir:${join(realpathSync(root), '.git')}.path`, creds) // git matches the resolved path
+      // the include is live: plain git sees the checkout's header
+      assert.equal(git(root, 'config', '--get-all', key), 'AUTHORIZATION: basic Y2hlY2tvdXQ=')
+    }
     const { spawn } = await import('node:child_process')
     const child = spawn('bash', [join(SCRIPTS, 'lib/push-as-owner.sh'), 'b'], { cwd: root, env: { ...process.env, PUBLISH_TOKEN: 'owner-token', GITHUB_ACTIONS: '', GIT_TERMINAL_PROMPT: '0' } })
     await new Promise((ok) => child.on('exit', ok))
