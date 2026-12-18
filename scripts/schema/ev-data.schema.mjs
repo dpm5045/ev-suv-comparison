@@ -103,6 +103,12 @@ export const THIRD_ROW = ['cargo_behind_3rd_cu_ft', 'third_row_legroom_in', 'thi
 export const TBD_FIELDS = ['range_mi', 'hp', 'battery_kwh']
 export const NO_MARKET = 'No used market yet'
 export const PUBLISHED = DETAIL_FIELDS.filter((f) => FIELDS[f].published !== false)
+/**
+ * Row metadata: values the site assigns to a row (its sales status, what its price means, how far
+ * its range is verified), not values a source states. A new row needs no evidence record for them;
+ * the owner checks each one in review, and checkState still constrains them.
+ */
+export const ROW_METADATA = ['availability', 'msrp_status', 'range_basis']
 
 const TOP_LEVEL = ['schema_version', 'last_updated', 'scope', 'count_note', 'count_data', 'count_totals', 'us_ev_sales', 'us_ev_sales_notes', 'details', 'preowned', 'glossary', 'assumptions']
 const YEARS = [2021, 2022, 2023, 2024, 2025, 2026, 2027]

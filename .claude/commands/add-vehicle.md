@@ -18,16 +18,17 @@ Add a new 3-row electric vehicle to the dataset.
 4. For each trim, gather ALL fields from the `DetailRow` interface in `lib/data.ts`:
    - **Required**: name, id, vehicle, year, trim, seats, drivetrain, availability, msrp_status, msrp (number or null), destination, range_mi, range_basis, hp, battery_kwh, charging_type
    - **`id`**: `<vehicle>-<year>-<trim>` lowercased, every run of non-alphanumerics replaced by `-` (`+` reads "plus", `&` "and"); append `-<seats>s` only when another row would get the same id. Assigned once, never changed (`scripts/migrations/2026-11-ids-availability.mjs` has the `slug`/`assignIds` helpers).
-   - **`availability`**: `needs_review` for a new row (the owner resolves it to `new`, `used_only` or `announced`); `announced` for a Watch List vehicle. `msrp_status` follows: `current` (or `announced`) with a price, `unknown` without one.
+   - **`availability`**: `needs_review` for a new row (the owner resolves it to `new`, `used_only` or `announced`); `announced` for a Watch List vehicle. When the owner asked for this vehicle and the maker's US site shows it on sale with a price, it may be `new`, but only once `range_mi` and `hp` are sourced (a `new` row can't hold `TBD`): say so in the summary and the PR. `msrp_status` follows: `current` (or `announced`) with a price, `unknown` without one.
    - **`range_basis`**: `unverified` for a range, `manufacturer_estimate` if the row is added to `scripts/refresh/accepted.json` (keyed by `id`), `null` with no range
    - **Performance**: torque_lb_ft, zero_to_60_sec, curb_weight_lbs, towing_lbs
    - **Charging**: onboard_ac_kw, l2_10_100, l2_10_80, dc_fast_charge_kw, dc_fast_charge_10_80_min
    - **Dimensions**: length_in, width_in, height_in, ground_clearance_in, third_row_legroom_in, third_row_headroom_in
    - **Cargo**: frunk_cu_ft, cargo_behind_3rd_cu_ft, cargo_behind_2nd_cu_ft, cargo_behind_1st_cu_ft, fold_flat, cargo_floor_width_in
    - **Tech**: self_driving, sae_level, self_driving_tier, car_software, center_display, gauge_cluster, hud, other_displays, audio, driver_profiles
-   - **Driver-assist hardware**: adas_hardware, adas_hardware_gen, adas_hardware_note — set only where the hardware generation changes capability (see refresh.md Phase 5); otherwise null. Copied rows of a new model year usually keep the previous year's values; a new generation means the older rows become `previous`.
+   - **Driver-assist hardware**: adas_hardware, adas_hardware_gen, adas_hardware_note — set only where the hardware generation changes capability (see refresh.md Phase 5); otherwise null. A new model year's row keeps the previous year's values only with a source for that year; otherwise they are null. A new generation means the older rows become `previous`.
    - **Pricing**: preowned_range (research used market; use "No used market yet" for unreleased/new vehicles)
    - **Notes**: anything distinctive about the trim
+   - **Sources**: every value you store, except `availability`, `msrp_status` and `range_basis` (the site's own labels), needs a record in `lib/ev-data.provenance.json` quoting a page about this model year (refresh.md, "The data contract"). A fact you can't source is `null`, never copied from another year. `range_mi` and `hp` can't be `null`: without a source they are `TBD`, which only an `announced` or `needs_review` row may hold (`battery_kwh` may be `TBD` too). If `self_driving`, `charging_type`, `car_software`, `center_display`, `audio` or `driver_profiles` has no source, leave the trim out and tell the owner what's missing.
 
 5. The `name` field MUST follow the convention: `"Vehicle Name, YYYY, Trim"` — add `(N-seat)` suffix only when the same trim has multiple seat configurations.
 
@@ -43,7 +44,7 @@ Add a new 3-row electric vehicle to the dataset.
 ## Apply Changes (4 files)
 
 8. **`lib/ev-data.json`** — Add to these sections:
-   - `details` array: One entry per trim with all fields. Use `null` for genuinely unknown values, `"TBD"` for values that should be available but weren't found.
+   - `details` array: One entry per trim with all fields. Use `null` for values you couldn't source; `"TBD"` only for `range_mi`, `hp` or `battery_kwh` on an `announced` or `needs_review` row.
    - Never store `otd_new`/`otd_preowned`: they are computed at load in `lib/data.ts`. (There is no separate `preowned` array any more; each row's `preowned_range` is the used price.)
    - `count_data`: Add a new row for this vehicle with year columns (`y2021`–`y2026`). Set count to the number of trims available for each year.
    - `count_totals`: Recalculate all year totals and the grand total by summing the `count_data` rows.

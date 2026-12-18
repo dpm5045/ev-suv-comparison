@@ -3,7 +3,9 @@
  * The data contract between two revisions (WP-F; docs/plans/wp-f-data-contract.md).
  *
  *   node scripts/validate-diff.mjs --base <sha> --head <sha> [--repo <dir>]
- *        [--report <file.md>] [--json <file.json>]
+ *        [--report <file.md>] [--json <file.json>] [--all]
+ *
+ * --all prints every row of the review and change tables (the report cuts them at 300).
  *
  * CI runs THIS FILE FROM THE BASE REVISION (a trusted worktree) against the
  * PR's repository, so a PR can't loosen the rules that judge it. It reads both
@@ -19,7 +21,7 @@ import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { checkState, applyBaseline, DETAIL_FIELDS, PROTECTED, PUBLISHED, IDENTITY, FIELDS } from './schema/ev-data.schema.mjs'
+import { checkState, applyBaseline, DETAIL_FIELDS, PROTECTED, PUBLISHED, IDENTITY, FIELDS, ROW_METADATA } from './schema/ev-data.schema.mjs'
 import { DATA_FILES, changedPaths } from './refresh/lib/hashes.mjs'
 import { NO_MARKET } from './schema/ev-data.schema.mjs'
 // The repricing rules, from the same (trusted, base) revision as this file
@@ -293,9 +295,6 @@ export function evaluate({ repo, base, head }) {
     if (expected !== newValue) bad(`scaling ${before} by ${rec.new_avg}/${rec.prev_avg} gives ${expected}, not ${newValue}`)
   }
 
-  // A "blank" value carries no claim to source: null, TBD, N/A, and (for the used price only) the no-market sentinel
-  const isBlank = (v, f) => v === null || v === 'TBD' || v === 'N/A' || (f === 'preowned_range' && v === NO_MARKET)
-
   // Removed rows
   for (const [id, r] of bRows) {
     if (hRows.has(id)) continue
@@ -312,7 +311,12 @@ export function evaluate({ repo, base, head }) {
     if (bRetired.has(id)) err('id-reuse', id, 'id', 'this id was retired and cannot be reused')
     need(id, '@add', null, r.name, `new row: ${r.availability}`)
     for (const f of PROTECTED) need(id, f, null, r[f], 'protected value on a new row')
-    for (const f of PUBLISHED) if (!isBlank(r[f], f)) evidence(r, f, r[f])
+    for (const f of PUBLISHED) {
+      if (isBlank(r[f], f)) continue
+      // Row metadata is set by the site, not stated by a source: the owner checks it instead
+      if (ROW_METADATA.includes(f)) { need(id, f, null, r[f], 'set by the site on a new row (no source states it): check it'); continue }
+      evidence(r, f, r[f])
+    }
   }
 
   // Changed rows
@@ -411,25 +415,33 @@ export function evaluate({ repo, base, head }) {
   return { errors, review, changes, dataChanged, paths }
 }
 
-export function renderReport(r, { base, head }) {
+/** A "blank" value carries no claim to source: null, TBD, N/A, and (for the used price only) the no-market sentinel */
+export const isBlank = (v, f) => v === null || v === 'TBD' || v === 'N/A' || (f === 'preowned_range' && v === NO_MARKET)
+
+export function renderReport(r, { base, head, maxRows = 300 }) {
   const L = [`## Data contract`, '', `Base \`${base.slice(0, 12)}\` → head \`${head.slice(0, 12)}\``, '']
   if (!r.dataChanged) return [...L, 'No data files changed.'].join('\n')
   const cell = (v) => String(v ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ').slice(0, 160)
+  // Long tables are cut, and say so: a silently missing row would read as nothing to check
+  const MAX_ROWS = maxRows
+  const more = (n, what) => `**${n - MAX_ROWS} more ${what} not shown.** Run \`node scripts/validate-diff.mjs --base ${base.slice(0, 12)} --head ${head.slice(0, 12)} --all\` for the full list.`
   const status = r.errors.length ? `**Failed: ${r.errors.length} problem(s).**` : r.review.length ? `**Passed. ${r.review.length} change(s) need the owner's review before merging** (label \`needs-owner-review\`).` : '**Passed.**'
   L.push(status, '')
   if (r.errors.length) { L.push('### Problems', ''); for (const e of r.errors) L.push(`- [${e.rule}] \`${e.id}\` ${e.field}: ${e.msg}`); L.push('') }
   if (r.review.length) {
     L.push("### Needs the owner's review", '', 'Sensitive changes. Merging the PR approves them; nothing to fill in.', '')
     L.push('| id | field | before | after | why |', '|---|---|---|---|---|')
-    for (const x of r.review.slice(0, 300)) L.push(`| \`${x.id}\` | ${x.field} | ${cell(JSON.stringify(x.old))} | ${cell(JSON.stringify(x.new))} | ${x.why} |`)
+    for (const x of r.review.slice(0, MAX_ROWS)) L.push(`| \`${x.id}\` | ${x.field} | ${cell(JSON.stringify(x.old))} | ${cell(JSON.stringify(x.new))} | ${x.why} |`)
+    if (r.review.length > MAX_ROWS) L.push('', more(r.review.length, 'review items'))
     L.push('')
   }
   if (r.changes.length) {
     L.push('### All changes', '', 'Check that each quote is about this exact configuration: the checker confirms it states the value.', '')
     L.push('| id | field | old | new | source | quote |', '|---|---|---|---|---|---|')
-    for (const c of r.changes.slice(0, 300)) {
+    for (const c of r.changes.slice(0, MAX_ROWS)) {
       L.push(`| \`${c.id}\` | ${c.field} | ${cell(JSON.stringify(c.old))} | ${cell(JSON.stringify(c.new))} | ${c.source ? `[${hostOf(c.source)}](${c.source})` : ''} | ${cell(c.quote)} |`)
     }
+    if (r.changes.length > MAX_ROWS) L.push('', more(r.changes.length, 'changes'))
     L.push('')
   }
   return L.join('\n')
@@ -440,9 +452,9 @@ async function main() {
   const repo = resolve(arg('--repo', resolve(HERE, '..')))
   const base = arg('--base')
   const head = arg('--head')
-  if (!base || !head) { console.error('usage: validate-diff.mjs --base <sha> --head <sha> [--repo dir] [--report file.md] [--json file.json]'); process.exit(2) }
+  if (!base || !head) { console.error('usage: validate-diff.mjs --base <sha> --head <sha> [--repo dir] [--report file.md] [--json file.json] [--all]'); process.exit(2) }
   const r = evaluate({ repo, base, head })
-  const report = renderReport(r, { base, head })
+  const report = renderReport(r, { base, head, maxRows: process.argv.includes('--all') ? Infinity : 300 })
   console.log(report)
   const out = arg('--report')
   if (out) writeFileSync(out, report + '\n')

@@ -8,8 +8,8 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { evaluate, evidenceSupports, renderReport } from '../../validate-diff.mjs'
-import { checkState, applyBaseline } from '../../schema/ev-data.schema.mjs'
+import { evaluate, evidenceSupports, renderReport, isBlank } from '../../validate-diff.mjs'
+import { checkState, applyBaseline, PUBLISHED, ROW_METADATA, PROTECTED, NO_MARKET } from '../../schema/ev-data.schema.mjs'
 import { patchSha256 } from '../lib/hashes.mjs'
 import { planPreowned, applyRowChanges } from '../lib/preowned-plan.mjs'
 
@@ -210,10 +210,81 @@ test('a retired id can never come back', () => {
   const r = run((f) => { f['scripts/refresh/retired-ids.json'].ids.push({ id: EV9, retired_on: '2026-11-17' }) })
   assert.ok(rules(r).includes('retire-without-remove') || rules(r).includes('id-retired'))
 })
-test('a new row lists its protected values for review, and every published value needs a source', () => {
-  const r = run((f) => { const x = structuredClone(row(f, EV9)); x.id = 'kia-ev9-2026-new-trim'; x.trim = 'New Trim'; x.name = 'Kia EV9, 2026, New Trim'; f['lib/ev-data.json'].details.push(x) })
-  for (const fld of ['@add', 'seats', 'cargo_behind_3rd_cu_ft', 'fold_flat']) assert.ok(reviewed(r, 'kia-ev9-2026-new-trim', fld), fld)
-  assert.ok(r.errors.filter((e) => e.rule === 'evidence-missing').length > 10)
+// A new trim of a real row; edit() changes the copy before it is added
+const NEW_ID = 'kia-ev9-2026-new-trim'
+const addRow = (f, edit) => {
+  const d = f['lib/ev-data.json']
+  const x = structuredClone(row(f, EV9)); x.id = NEW_ID; x.trim = 'New Trim'; x.name = 'Kia EV9, 2026, New Trim'; x.preowned_range = NO_MARKET
+  edit?.(x)
+  d.details.push(x)
+  const c = d.count_data.find((m) => m.model === x.vehicle)
+  for (const o of [c, d.count_totals]) { o.y2026 += 1; o.total += 1 }
+  return x
+}
+// Written out, not taken from ROW_METADATA: a fact added to that list by mistake must fail these tests
+const EXEMPT = ['availability', 'msrp_status', 'range_basis']
+const facts = (x) => PUBLISHED.filter((fld) => !isBlank(x[fld], fld) && !EXEMPT.includes(fld))
+/** A sourced record for every non-blank fact of the row (the EPA page for a verified range) */
+const sourceFacts = (f, x, skip = []) => {
+  for (const fld of facts(x)) if (!skip.includes(fld)) rec(f, x.id, fld, x[fld], fld === 'range_mi' && x.range_basis !== 'manufacturer_estimate' ? { source_url: 'https://www.fueleconomy.gov/feg/PowerSearch.do' } : {})
+}
+const missing = (r, id) => r.errors.filter((e) => e.rule === 'evidence-missing' && e.id === id).map((e) => e.field).sort()
+
+test('only availability, msrp_status and range_basis are row metadata', () => {
+  assert.deepEqual([...ROW_METADATA].sort(), [...EXEMPT].sort())
+})
+test('a new row lists its protected values for review, and every published fact needs a source', () => {
+  let x
+  const r = run((f) => { x = addRow(f) })
+  for (const fld of ['@add', ...PROTECTED]) assert.ok(reviewed(r, NEW_ID, fld), fld)
+  // exactly the facts: the row metadata (availability, msrp_status, range_basis) needs no record
+  assert.deepEqual(missing(r, NEW_ID), facts(x).sort())
+  for (const fld of EXEMPT) assert.ok(!missing(r, NEW_ID).includes(fld), fld)
+})
+test('a new row with every fact sourced passes, and its row metadata is listed for the owner to check', () => {
+  const r = run((f) => sourceFacts(f, addRow(f)))
+  assert.deepEqual(r.errors, [])
+  for (const fld of ['@add', ...EXEMPT]) assert.ok(reviewed(r, NEW_ID, fld), fld)
+  const item = r.review.find((x) => x.id === NEW_ID && x.field === 'availability')
+  assert.deepEqual([item.old, item.new], [null, 'used_only'])
+})
+test('a record added for a row-metadata field is still checked in full', () => {
+  const r = run((f) => { const x = addRow(f); sourceFacts(f, x); rec(f, NEW_ID, 'availability', 'new') })
+  assert.ok(r.errors.some((e) => e.id === NEW_ID && e.field === 'availability' && e.rule.startsWith('evidence-')), JSON.stringify(r.errors))
+})
+test('a new row still needs a source for a driver-assist tier or SAE level it states', () => {
+  const r = run((f) => sourceFacts(f, addRow(f), ['self_driving_tier', 'sae_level']))
+  assert.deepEqual(missing(r, NEW_ID), ['sae_level', 'self_driving_tier'])
+  // ...and passes with them left blank
+  const blank = run((f) => sourceFacts(f, addRow(f, (x) => { x.self_driving_tier = null; x.sae_level = null })))
+  assert.deepEqual(blank.errors, [])
+})
+test('protected values on a new row still need a source and the owner\'s review', () => {
+  const r = run((f) => sourceFacts(f, addRow(f), ['cargo_behind_3rd_cu_ft']))
+  assert.deepEqual(missing(r, NEW_ID), ['cargo_behind_3rd_cu_ft'])
+  assert.ok(reviewed(r, NEW_ID, 'cargo_behind_3rd_cu_ft'))
+})
+test('the full-state rules still hold the row metadata of a new row', () => {
+  const epa = run((f) => sourceFacts(f, addRow(f, (x) => { x.range_basis = 'epa' })))
+  assert.ok(epa.errors.some((e) => e.rule === 'range-basis-epa' && e.id === NEW_ID), JSON.stringify(epa.errors))
+  const est = run((f) => sourceFacts(f, addRow(f, (x) => { x.range_basis = 'manufacturer_estimate' })))
+  assert.ok(est.errors.some((e) => e.rule === 'accepted-basis' && e.id === NEW_ID), JSON.stringify(est.errors))
+  const fit = run((f) => sourceFacts(f, addRow(f, (x) => { x.msrp_status = 'current' })))
+  assert.ok(fit.errors.some((e) => e.rule === 'msrp-status-fit' && e.id === NEW_ID), JSON.stringify(fit.errors))
+  const basis = run((f) => sourceFacts(f, addRow(f, (x) => { x.range_basis = null })))
+  assert.ok(basis.errors.some((e) => e.rule === 'range-basis' && e.id === NEW_ID), JSON.stringify(basis.errors))
+})
+test('a report longer than 300 rows says how many it left out', () => {
+  const item = (i) => ({ id: `row-${i}`, field: 'msrp', old: 1, new: 2, why: 'x' })
+  const r = { dataChanged: true, errors: [], review: Array.from({ length: 305 }, (_, i) => item(i)), changes: Array.from({ length: 302 }, (_, i) => item(i)) }
+  const md = renderReport(r, { base: 'a'.repeat(40), head: 'b'.repeat(40) })
+  assert.match(md, /\*\*5 more review items not shown\.\*\*/)
+  assert.match(md, /\*\*2 more changes not shown\.\*\*/)
+  assert.match(md, /--all/)
+  assert.ok(!md.includes('row-304'))
+  const all = renderReport(r, { base: 'a'.repeat(40), head: 'b'.repeat(40), maxRows: Infinity })
+  assert.ok(all.includes('row-304') && !/not shown/.test(all))
+  assert.ok(!/not shown/.test(renderReport({ ...r, review: r.review.slice(0, 300), changes: [] }, { base: 'a'.repeat(40), head: 'b'.repeat(40) })))
 })
 test('withdrawing a value (to null) is a review item; a sourced record can go with it', () => {
   const id = EV9_NEW
