@@ -3,7 +3,8 @@
 #
 #   push-as-owner.sh <branch>
 #
-# actions/checkout leaves an `http.<origin>.extraheader` with GITHUB_TOKEN. That setting is
+# actions/checkout leaves an `http.<origin>.extraheader` with GITHUB_TOKEN (in .git/config, or since
+# v6 in a RUNNER_TEMP file that .git/config includes). That setting is
 # multi-valued, so adding ours would send both. An empty value first clears the list, then ours
 # is the only one. The settings are passed through the environment (not argv or .git/config),
 # so the token isn't in the process list and nothing persists after the push.
