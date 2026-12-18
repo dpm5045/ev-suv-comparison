@@ -1,6 +1,6 @@
 # New rows: availability, price status and range label need no web quote
 
-Status: revised after Codex plan review (2026-12-17)
+Status: approved by the owner 2026-12-18 after Codex plan review; built in PR 1 (rules only)
 
 ## Problem
 
@@ -28,7 +28,7 @@ On **existing** rows the contract already treats these three fields specially. `
 3. **Unchanged guards:**
    - The full-state rules in `checkState` still constrain the three values: `msrp-status-fit`, `msrp-null-unknown`, `range-basis` (required with a numeric range, null otherwise), `range-basis-epa` (forbidden), `accepted-basis` (`manufacturer_estimate` needs an `accepted.json` entry) and `tbd-on-sale`.
    - A new row is always flagged `@add` and labelled `needs-owner-review`, so no bot PR adding a row can merge itself.
-4. **Review report:** `renderReport` lists only the first 300 review items. When it truncates, it will print an explicit line ("N more review items not shown; see the JSON report") rather than silently dropping them.
+4. **Review report:** `renderReport` lists only the first 300 review items (and 300 changes). When it truncates, it prints an explicit line ("N more review items not shown") rather than silently dropping them. *Built differently:* CI doesn't keep the JSON report (and it holds only counts), so the line points to `node scripts/validate-diff.mjs --base … --head … --all`, a new flag that prints every row. The changes table gets the same line.
 5. **Docs:**
    - **`.claude/commands/add-vehicle.md` and `refresh.md` (data contract section):** a new row needs a record, with evidence for the new model year, for every non-blank factual field. The three metadata fields need none; the owner checks them in review. `availability` stays `needs_review` (or `announced`) for rows added by the refresh commands. When the owner asks for a row by hand, it may be set from what the maker's site shows, and it is called out in the PR.
    - **Fallbacks:** unsourced nullable fields become `null`, and `range_mi`/`hp` may be `TBD` only on `announced`/`needs_review` rows. If a required field (`self_driving`, `charging_type`, `car_software`, `audio`, `center_display`, `driver_profiles`) has no source, the row is deferred, not added.
