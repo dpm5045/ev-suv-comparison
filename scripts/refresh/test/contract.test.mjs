@@ -8,7 +8,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { evaluate, evidenceSupports, renderReport } from '../../validate-diff.mjs'
+import { evaluate, evidenceSupports, renderReport, isBlank } from '../../validate-diff.mjs'
 import { checkState, applyBaseline, PUBLISHED, ROW_METADATA, PROTECTED, NO_MARKET } from '../../schema/ev-data.schema.mjs'
 import { patchSha256 } from '../lib/hashes.mjs'
 import { planPreowned, applyRowChanges } from '../lib/preowned-plan.mjs'
@@ -221,26 +221,30 @@ const addRow = (f, edit) => {
   for (const o of [c, d.count_totals]) { o.y2026 += 1; o.total += 1 }
   return x
 }
-const isBlankValue = (v, fld) => v === null || v === 'TBD' || v === 'N/A' || (fld === 'preowned_range' && v === NO_MARKET)
-const facts = (x) => PUBLISHED.filter((fld) => !isBlankValue(x[fld], fld) && !ROW_METADATA.includes(fld))
+// Written out, not taken from ROW_METADATA: a fact added to that list by mistake must fail these tests
+const EXEMPT = ['availability', 'msrp_status', 'range_basis']
+const facts = (x) => PUBLISHED.filter((fld) => !isBlank(x[fld], fld) && !EXEMPT.includes(fld))
 /** A sourced record for every non-blank fact of the row (the EPA page for a verified range) */
 const sourceFacts = (f, x, skip = []) => {
   for (const fld of facts(x)) if (!skip.includes(fld)) rec(f, x.id, fld, x[fld], fld === 'range_mi' && x.range_basis !== 'manufacturer_estimate' ? { source_url: 'https://www.fueleconomy.gov/feg/PowerSearch.do' } : {})
 }
 const missing = (r, id) => r.errors.filter((e) => e.rule === 'evidence-missing' && e.id === id).map((e) => e.field).sort()
 
+test('only availability, msrp_status and range_basis are row metadata', () => {
+  assert.deepEqual([...ROW_METADATA].sort(), [...EXEMPT].sort())
+})
 test('a new row lists its protected values for review, and every published fact needs a source', () => {
   let x
   const r = run((f) => { x = addRow(f) })
   for (const fld of ['@add', ...PROTECTED]) assert.ok(reviewed(r, NEW_ID, fld), fld)
   // exactly the facts: the row metadata (availability, msrp_status, range_basis) needs no record
   assert.deepEqual(missing(r, NEW_ID), facts(x).sort())
-  for (const fld of ROW_METADATA) assert.ok(!missing(r, NEW_ID).includes(fld), fld)
+  for (const fld of EXEMPT) assert.ok(!missing(r, NEW_ID).includes(fld), fld)
 })
 test('a new row with every fact sourced passes, and its row metadata is listed for the owner to check', () => {
   const r = run((f) => sourceFacts(f, addRow(f)))
   assert.deepEqual(r.errors, [])
-  for (const fld of ['@add', ...ROW_METADATA]) assert.ok(reviewed(r, NEW_ID, fld), fld)
+  for (const fld of ['@add', ...EXEMPT]) assert.ok(reviewed(r, NEW_ID, fld), fld)
   const item = r.review.find((x) => x.id === NEW_ID && x.field === 'availability')
   assert.deepEqual([item.old, item.new], [null, 'used_only'])
 })

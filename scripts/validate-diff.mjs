@@ -295,9 +295,6 @@ export function evaluate({ repo, base, head }) {
     if (expected !== newValue) bad(`scaling ${before} by ${rec.new_avg}/${rec.prev_avg} gives ${expected}, not ${newValue}`)
   }
 
-  // A "blank" value carries no claim to source: null, TBD, N/A, and (for the used price only) the no-market sentinel
-  const isBlank = (v, f) => v === null || v === 'TBD' || v === 'N/A' || (f === 'preowned_range' && v === NO_MARKET)
-
   // Removed rows
   for (const [id, r] of bRows) {
     if (hRows.has(id)) continue
@@ -417,6 +414,9 @@ export function evaluate({ repo, base, head }) {
 
   return { errors, review, changes, dataChanged, paths }
 }
+
+/** A "blank" value carries no claim to source: null, TBD, N/A, and (for the used price only) the no-market sentinel */
+export const isBlank = (v, f) => v === null || v === 'TBD' || v === 'N/A' || (f === 'preowned_range' && v === NO_MARKET)
 
 export function renderReport(r, { base, head, maxRows = 300 }) {
   const L = [`## Data contract`, '', `Base \`${base.slice(0, 12)}\` → head \`${head.slice(0, 12)}\``, '']
