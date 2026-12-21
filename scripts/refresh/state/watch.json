@@ -1742,8 +1742,12 @@
         121990
       ],
       "other_in_band": [
+        79900,
         79990,
-        85885
+        83900,
+        85885,
+        108885,
+        123885
       ]
     },
     "Volvo EX90": {
@@ -1840,9 +1844,9 @@
     "Hyundai IONIQ 9": {
       "url": "https://www.caranddriver.com/hyundai/ioniq-9",
       "model_year": 2027,
-      "low": 61000,
-      "high": 85000,
-      "estimated": true
+      "low": 60605,
+      "high": 77140,
+      "estimated": false
     },
     "Volvo EX90": {
       "url": "https://www.caranddriver.com/volvo/ex90",
