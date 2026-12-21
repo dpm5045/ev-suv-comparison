@@ -550,6 +550,14 @@
         "basis": "model_year",
         "prev_avg": 48585,
         "new_avg": 50204
+      },
+      "msrp": {
+        "source_url": "https://www.hyundaiusa.com/us/en/vehicles/ioniq-9",
+        "verified_on": "2026-12-21",
+        "evidence": "2026 IONIQ 9 trim selector: Calligraphy ($74,990); MSRP excludes freight charges",
+        "value": 74990,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "hyundai-ioniq-9-2026-performance-calligraphy-design": {
@@ -572,6 +580,14 @@
         "basis": "model_year",
         "prev_avg": 48585,
         "new_avg": 50204
+      },
+      "msrp": {
+        "source_url": "https://www.hyundaiusa.com/us/en/vehicles/ioniq-9",
+        "verified_on": "2026-12-21",
+        "evidence": "2026 IONIQ 9 trim selector: Calligraphy Design ($76,490); MSRP excludes freight charges",
+        "value": 76490,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "hyundai-ioniq-9-2026-performance-limited": {
@@ -594,6 +610,14 @@
         "basis": "model_year",
         "prev_avg": 48585,
         "new_avg": 50204
+      },
+      "msrp": {
+        "source_url": "https://www.hyundaiusa.com/us/en/vehicles/ioniq-9",
+        "verified_on": "2026-12-21",
+        "evidence": "2026 IONIQ 9 trim selector: Limited ($71,250); MSRP excludes freight charges",
+        "value": 71250,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "hyundai-ioniq-9-2026-se": {
@@ -616,6 +640,14 @@
         "basis": "model_year",
         "prev_avg": 48585,
         "new_avg": 50204
+      },
+      "msrp": {
+        "source_url": "https://www.hyundaiusa.com/us/en/vehicles/ioniq-9",
+        "verified_on": "2026-12-21",
+        "evidence": "2026 IONIQ 9 trim selector: SE ($62,765); MSRP excludes freight charges",
+        "value": 62765,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "hyundai-ioniq-9-2026-sel": {
@@ -638,6 +670,14 @@
         "basis": "model_year",
         "prev_avg": 48585,
         "new_avg": 50204
+      },
+      "msrp": {
+        "source_url": "https://www.hyundaiusa.com/us/en/vehicles/ioniq-9",
+        "verified_on": "2026-12-21",
+        "evidence": "2026 IONIQ 9 trim selector: SEL ($66,320); MSRP excludes freight charges",
+        "value": 66320,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "hyundai-ioniq-9-2026-s-rwd": {
@@ -660,6 +700,14 @@
         "basis": "model_year",
         "prev_avg": 48585,
         "new_avg": 50204
+      },
+      "msrp": {
+        "source_url": "https://www.hyundaiusa.com/us/en/vehicles/ioniq-9",
+        "verified_on": "2026-12-21",
+        "evidence": "2026 IONIQ 9 trim selector: S ($58,955); MSRP excludes freight charges",
+        "value": 58955,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "volvo-ex90-2025-twin-motor-performance-plus-6s": {
@@ -2192,6 +2240,22 @@
         "verified_on": "2026-11-16",
         "evidence": "Rivian Autonomy Platform is the suite of hardware, cameras, sensors and assisted driving features on our Gen 2 (model year 2025 and onward) vehicles.",
         "legacy": "name_keyed"
+      },
+      "msrp": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Premium starting at $83,990 … ($85,885 total with $1,895 destination fee)",
+        "value": 83990,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Premium starting at $83,990 … ($85,885 total with $1,895 destination fee)",
+        "value": 1895,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "rivian-r1s-2027-premium-6-seat": {
@@ -2206,6 +2270,22 @@
         "verified_on": "2026-11-16",
         "evidence": "Rivian Autonomy Platform is the suite of hardware, cameras, sensors and assisted driving features on our Gen 2 (model year 2025 and onward) vehicles.",
         "legacy": "name_keyed"
+      },
+      "msrp": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Premium starting at $83,990 … ($85,885 total with $1,895 destination fee)",
+        "value": 83990,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Premium starting at $83,990 … ($85,885 total with $1,895 destination fee)",
+        "value": 1895,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "rivian-r1s-2027-premium-long-range-7-seat": {
@@ -2248,6 +2328,22 @@
         "verified_on": "2026-11-16",
         "evidence": "Rivian Autonomy Platform is the suite of hardware, cameras, sensors and assisted driving features on our Gen 2 (model year 2025 and onward) vehicles.",
         "legacy": "name_keyed"
+      },
+      "msrp": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Performance starting at $106,990 … ($108,885 total with $1,895 destination fee)",
+        "value": 106990,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Performance starting at $106,990 … ($108,885 total with $1,895 destination fee)",
+        "value": 1895,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "rivian-r1s-2027-performance-6-seat": {
@@ -2262,6 +2358,22 @@
         "verified_on": "2026-11-16",
         "evidence": "Rivian Autonomy Platform is the suite of hardware, cameras, sensors and assisted driving features on our Gen 2 (model year 2025 and onward) vehicles.",
         "legacy": "name_keyed"
+      },
+      "msrp": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Performance starting at $106,990 … ($108,885 total with $1,895 destination fee)",
+        "value": 106990,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Performance starting at $106,990 … ($108,885 total with $1,895 destination fee)",
+        "value": 1895,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "rivian-r1s-2027-quad-7-seat": {
@@ -2276,6 +2388,22 @@
         "verified_on": "2026-11-16",
         "evidence": "Rivian Autonomy Platform is the suite of hardware, cameras, sensors and assisted driving features on our Gen 2 (model year 2025 and onward) vehicles.",
         "legacy": "name_keyed"
+      },
+      "msrp": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Quad starting at $121,990 … ($123,885 total with $1,895 destination fee)",
+        "value": 121990,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Quad starting at $121,990 … ($123,885 total with $1,895 destination fee)",
+        "value": 1895,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "rivian-r1s-2027-quad-6-seat": {
@@ -2290,6 +2418,22 @@
         "verified_on": "2026-11-16",
         "evidence": "Rivian Autonomy Platform is the suite of hardware, cameras, sensors and assisted driving features on our Gen 2 (model year 2025 and onward) vehicles.",
         "legacy": "name_keyed"
+      },
+      "msrp": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Quad starting at $121,990 … ($123,885 total with $1,895 destination fee)",
+        "value": 121990,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://rivian.com/r1s",
+        "verified_on": "2026-12-21",
+        "evidence": "New 2027 R1S Quad starting at $121,990 … ($123,885 total with $1,895 destination fee)",
+        "value": 1895,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "volvo-ex90-2026-single-motor-plus": {
