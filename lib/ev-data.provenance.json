@@ -2272,10 +2272,10 @@
         "legacy": "name_keyed"
       },
       "msrp": {
-        "source_url": "https://rivian.com/r1s",
+        "source_url": "https://rivian.com/configurations/builder/r1s?CONFIG=GEN-2_2027_RGN-USA_BLD-DR1S_EXP-ESV_WHL-2AR_ACTBDG-BRT_INT-BMP_UTL-S01_PROC40WJ94_PKG-ADV_DTN-201_MOT-201_BAT-B01_CHRG-NACS01_BUND-AR02_ROOF-DGP_AUD-P01",
         "verified_on": "2026-12-21",
-        "evidence": "New 2027 R1S Premium starting at $83,990 … ($85,885 total with $1,895 destination fee)",
-        "value": 83990,
+        "evidence": "Vehicle subtotal $87,990 (Captain's Chairs With Sound + Vision Package: $4,000)",
+        "value": 87990,
         "method": "observed",
         "method_version": 1
       },
@@ -2300,6 +2300,22 @@
         "verified_on": "2026-11-16",
         "evidence": "Rivian Autonomy Platform is the suite of hardware, cameras, sensors and assisted driving features on our Gen 2 (model year 2025 and onward) vehicles.",
         "legacy": "name_keyed"
+      },
+      "msrp": {
+        "source_url": "https://rivian.com/configurations/builder/r1s?CONFIG=GEN-2_2027_RGN-USA_BLD-DR1S_EXP-ESV_ROOF-FGP_WHL-2AR_ACTBDG-BRT_INT-BMP_UTL-S01_PROC40WJ94_PKG-ADV_MOT-201_CHRG-NACS01_PROC7DQTIG_DTN-202_BAT-A01",
+        "verified_on": "2026-12-21",
+        "evidence": "Vehicle subtotal $90,990 (Dual-motor AWD Long Range: $7,000)",
+        "value": 90990,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://rivian.com/configurations/builder/r1s?CONFIG=GEN-2_2027_RGN-USA_BLD-DR1S_EXP-ESV_ROOF-FGP_WHL-2AR_ACTBDG-BRT_INT-BMP_UTL-S01_PROC40WJ94_PKG-ADV_MOT-201_CHRG-NACS01_PROC7DQTIG_DTN-202_BAT-A01",
+        "verified_on": "2026-12-21",
+        "evidence": "Destination fee $1,895",
+        "value": 1895,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "rivian-r1s-2027-premium-long-range-6-seat": {
@@ -2314,6 +2330,22 @@
         "verified_on": "2026-11-16",
         "evidence": "Rivian Autonomy Platform is the suite of hardware, cameras, sensors and assisted driving features on our Gen 2 (model year 2025 and onward) vehicles.",
         "legacy": "name_keyed"
+      },
+      "msrp": {
+        "source_url": "https://rivian.com/configurations/builder/r1s?CONFIG=GEN-2_2027_RGN-USA_BLD-DR1S_EXP-ESV_WHL-2AR_ACTBDG-BRT_INT-BMP_UTL-S01_PROC40WJ94_PKG-ADV_MOT-201_CHRG-NACS01_BUND-AR02_ROOF-DGP_AUD-P01_DTN-202_BAT-A01",
+        "verified_on": "2026-12-21",
+        "evidence": "Vehicle subtotal $94,990 (Dual-motor AWD Long Range: $7,000; Captain's Chairs With Sound + Vision Package: $4,000)",
+        "value": 94990,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://rivian.com/configurations/builder/r1s?CONFIG=GEN-2_2027_RGN-USA_BLD-DR1S_EXP-ESV_WHL-2AR_ACTBDG-BRT_INT-BMP_UTL-S01_PROC40WJ94_PKG-ADV_MOT-201_CHRG-NACS01_BUND-AR02_ROOF-DGP_AUD-P01_DTN-202_BAT-A01",
+        "verified_on": "2026-12-21",
+        "evidence": "Destination fee $1,895",
+        "value": 1895,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "rivian-r1s-2027-performance-7-seat": {
@@ -2360,10 +2392,10 @@
         "legacy": "name_keyed"
       },
       "msrp": {
-        "source_url": "https://rivian.com/r1s",
+        "source_url": "https://rivian.com/configurations/builder/r1s?CONFIG=GEN-2_2027_RGN-USA_EXP-ESV_WHL-2AR_UTL-S01_PROC40WJ94_CHRG-NACS01_BLD-TR1S_BUND-AR01_ROOF-DGP_AUD-P01_ACTBDG-DRK_INT-PBMP_PKG-ASC_DTN-301_MOT-301_BAT-A01_SEAT-CAPT",
         "verified_on": "2026-12-21",
-        "evidence": "New 2027 R1S Performance starting at $106,990 … ($108,885 total with $1,895 destination fee)",
-        "value": 106990,
+        "evidence": "Vehicle subtotal $108,490 (Captain's Chairs: $1,500)",
+        "value": 108490,
         "method": "observed",
         "method_version": 1
       },
@@ -2420,10 +2452,10 @@
         "legacy": "name_keyed"
       },
       "msrp": {
-        "source_url": "https://rivian.com/r1s",
+        "source_url": "https://rivian.com/configurations/builder/r1s?CONFIG=GEN-2_2027_RGN-USA_EXP-ESV_UTL-S01_PROC40WJ94_CHRG-NACS01_BLD-QR1S_BUND-AR01_ROOF-DGP_AUD-P01_WHL-2SP_ACTBDG-DRK_INT-PBMP_UND-SH01_PROC7DQTIG_PKG-ASC_DTN-401_MOT-401_BAT-A01_SEAT-CAPT",
         "verified_on": "2026-12-21",
-        "evidence": "New 2027 R1S Quad starting at $121,990 … ($123,885 total with $1,895 destination fee)",
-        "value": 121990,
+        "evidence": "Vehicle subtotal $123,490 (Captain's Chairs: $1,500)",
+        "value": 123490,
         "method": "observed",
         "method_version": 1
       },
