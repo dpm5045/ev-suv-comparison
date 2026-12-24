@@ -13,10 +13,10 @@
         },
         "2025": {
           "basis": "model",
-          "avg_price": 41711,
-          "as_of": "2026-11-15",
-          "last_repriced": null,
-          "last_move_pct": null
+          "avg_price": 40409,
+          "as_of": "2026-12-21",
+          "last_repriced": "2026-12-21",
+          "last_move_pct": -3.12
         },
         "2026": {
           "basis": "model_year",
@@ -116,9 +116,9 @@
           "last_move_pct": null
         },
         "2024": {
-          "basis": "model_year",
-          "avg_price": 73743,
-          "as_of": "2026-11-24",
+          "basis": "model",
+          "avg_price": 42176,
+          "as_of": "2026-12-21",
           "last_repriced": "2026-11-24",
           "last_move_pct": 3.84
         },
@@ -316,6 +316,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2025 EV9 Long Range AWD GT-Line: 270 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-21",
+        "evidence": "EV9: $40,409",
+        "value": "$44,000 - $53,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2025,
+        "basis": "model",
+        "prev_avg": 41711,
+        "new_avg": 40409
       }
     },
     "kia-ev9-2025-land": {
@@ -324,6 +338,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2025 EV9 Long Range AWD: 280 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-21",
+        "evidence": "EV9: $40,409",
+        "value": "$43,000 - $48,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2025,
+        "basis": "model",
+        "prev_avg": 41711,
+        "new_avg": 40409
       }
     },
     "kia-ev9-2025-wind": {
@@ -332,6 +360,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2025 EV9 Long Range AWD: 280 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-21",
+        "evidence": "EV9: $40,409",
+        "value": "$39,000 - $46,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2025,
+        "basis": "model",
+        "prev_avg": 41711,
+        "new_avg": 40409
       }
     },
     "kia-ev9-2024-gt-line": {
@@ -396,6 +438,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2025 EV9 Standard Range RWD: 230 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-21",
+        "evidence": "EV9: $40,409",
+        "value": "$36,000 - $42,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2025,
+        "basis": "model",
+        "prev_avg": 41711,
+        "new_avg": 40409
       }
     },
     "kia-ev9-2025-light-long-range-rwd": {
@@ -404,6 +460,20 @@
         "verified_on": "2026-11-15",
         "evidence": "EPA 2025 EV9 Long Range RWD: 304 mi",
         "legacy": "name_keyed"
+      },
+      "preowned_range": {
+        "source_url": "https://www.cargurus.com/research/price-trends/Kia-EV9-d3322",
+        "verified_on": "2026-12-21",
+        "evidence": "EV9: $40,409",
+        "value": "$39,000 - $45,000",
+        "method": "derived",
+        "method_version": 1,
+        "derivation": "cargurus_scaled",
+        "vehicle": "Kia EV9",
+        "year": 2025,
+        "basis": "model",
+        "prev_avg": 41711,
+        "new_avg": 40409
       }
     },
     "kia-ev9-2026-light-rwd": {
