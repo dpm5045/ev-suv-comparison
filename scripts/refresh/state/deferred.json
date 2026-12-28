@@ -83,6 +83,24 @@
       "until": "2027-01-12",
       "reason": "Stored msrp $49,900 re-confirmed on media.mbusa.com 2027 pricing (provenance refreshed). Car and Driver's $51,350 = $49,900 + $1,450 destination; the gap is our null destination. Mercedes states destination only as \"$1,450 or $1,550 depending on the model\", and mbusa.com has no GLB Electric model data yet.",
       "needs_local": false
+    },
+    {
+      "item": "The EPA vehicle file has failed since 2026-12-15",
+      "until": "2027-01-18",
+      "reason": "fueleconomy.gov answered HTTP 503 to this runner's probe on 2026-12-21 (marked unreachable in reachable.md); nothing the data agent can change. The weekly watch keeps reporting the EPA check status in its report.",
+      "needs_local": false
+    },
+    {
+      "item": "Hyundai IONIQ 9 on Car and Driver: estimated pricing became actual pricing: $60,605–$77,140",
+      "until": "2027-01-18",
+      "reason": "hyundaiusa.com/us/en/vehicles/ioniq-9 (2026-12-21) still shows only the 2026 IONIQ 9 (trim selector S $58,955 to Calligraphy Design $76,490, all matching stored 2026 rows; provenance recorded). hyundainews.com 2027 IONIQ 9 model page and the 2027 Black Ink release carry no prices. Only Car and Driver lists 2027 prices, which is a tip, not a source; no 2027 rows added.",
+      "needs_local": false
+    },
+    {
+      "item": "Hyundai IONIQ 9: Car and Driver lists 2027 prices ($60,605–$77,140, including destination) but no 2027 rows have prices",
+      "until": "2027-01-18",
+      "reason": "hyundaiusa.com/us/en/vehicles/ioniq-9 (2026-12-21) still shows only the 2026 IONIQ 9 (trim selector S $58,955 to Calligraphy Design $76,490, all matching stored 2026 rows; provenance recorded). hyundainews.com 2027 IONIQ 9 model page and the 2027 Black Ink release carry no prices. Only Car and Driver lists 2027 prices, which is a tip, not a source; no 2027 rows added.",
+      "needs_local": false
     }
   ]
 }
