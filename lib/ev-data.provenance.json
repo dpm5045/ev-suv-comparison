@@ -2313,7 +2313,7 @@
       },
       "msrp": {
         "source_url": "https://rivian.com/r1s",
-        "verified_on": "2026-12-21",
+        "verified_on": "2026-12-29",
         "evidence": "New 2027 R1S Premium starting at $83,990 … ($85,885 total with $1,895 destination fee)",
         "value": 83990,
         "method": "observed",
@@ -2321,7 +2321,7 @@
       },
       "destination": {
         "source_url": "https://rivian.com/r1s",
-        "verified_on": "2026-12-21",
+        "verified_on": "2026-12-29",
         "evidence": "New 2027 R1S Premium starting at $83,990 … ($85,885 total with $1,895 destination fee)",
         "value": 1895,
         "method": "observed",
@@ -2433,7 +2433,7 @@
       },
       "msrp": {
         "source_url": "https://rivian.com/r1s",
-        "verified_on": "2026-12-21",
+        "verified_on": "2026-12-29",
         "evidence": "New 2027 R1S Performance starting at $106,990 … ($108,885 total with $1,895 destination fee)",
         "value": 106990,
         "method": "observed",
@@ -2441,7 +2441,7 @@
       },
       "destination": {
         "source_url": "https://rivian.com/r1s",
-        "verified_on": "2026-12-21",
+        "verified_on": "2026-12-29",
         "evidence": "New 2027 R1S Performance starting at $106,990 … ($108,885 total with $1,895 destination fee)",
         "value": 1895,
         "method": "observed",
@@ -2493,7 +2493,7 @@
       },
       "msrp": {
         "source_url": "https://rivian.com/r1s",
-        "verified_on": "2026-12-21",
+        "verified_on": "2026-12-29",
         "evidence": "New 2027 R1S Quad starting at $121,990 … ($123,885 total with $1,895 destination fee)",
         "value": 121990,
         "method": "observed",
@@ -2501,7 +2501,7 @@
       },
       "destination": {
         "source_url": "https://rivian.com/r1s",
-        "verified_on": "2026-12-21",
+        "verified_on": "2026-12-29",
         "evidence": "New 2027 R1S Quad starting at $121,990 … ($123,885 total with $1,895 destination fee)",
         "value": 1895,
         "method": "observed",
