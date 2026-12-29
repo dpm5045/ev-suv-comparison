@@ -1,18 +1,6 @@
 {
   "items": [
     {
-      "item": "EPA added 2027 GLB 250 Plus electric (286 mi) — Mercedes-Benz GLB Electric",
-      "until": "2026-12-22",
-      "reason": "EPA rates two 2027 GLB 250+ variants: GLB 250 Plus electric 286 mi (fueleconomy.gov id 51204) and GLB 250 Plus electric (83R) 328 mi (id 51205). Neither EPA nor mbusa.com says which one the 7-seat GLB 250+ is, so the row stays TBD until Mercedes publishes US range by configuration.",
-      "needs_local": false
-    },
-    {
-      "item": "EPA added 2027 GLB 250 Plus electric (83R) (328 mi) — Mercedes-Benz GLB Electric",
-      "until": "2026-12-22",
-      "reason": "EPA rates two 2027 GLB 250+ variants: GLB 250 Plus electric 286 mi (fueleconomy.gov id 51204) and GLB 250 Plus electric (83R) 328 mi (id 51205). Neither EPA nor mbusa.com says which one the 7-seat GLB 250+ is, so the row stays TBD until Mercedes publishes US range by configuration.",
-      "needs_local": false
-    },
-    {
       "item": "Volvo EX90 on Car and Driver: estimated pricing became actual pricing: $81,390–$90,740",
       "until": "2027-01-12",
       "reason": "volvocars.com/us/cars/ex90-electric (2026-12-15) shows only the 2026 EX90 (Plus $78,090, Ultra $85,740 incl. $1,395 destination; both match the stored 2026 rows); Volvo Car USA press releases list no 2027 EX90 pricing. Only Electrek reports 2027 prices.",
