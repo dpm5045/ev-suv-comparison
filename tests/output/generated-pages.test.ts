@@ -94,7 +94,7 @@ describe('vehicle pages', () => {
     expectEstimatesAttributed([description, ...jsonFaq.map((f) => f.a)].join('. '), estimateOnlyValues(vehicle))
     expectNoUnverifiedEpaClaim([description, ...jsonFaq.map((f) => f.a)].join('. '), [vehicle])
     // "starts at … MSRP" only when the vehicle has a configuration sold new
-    const soldNew = DATA.details.some((r) => r.vehicle === vehicle && typeof r.msrp === 'number' && r.year >= dataYear - 1)
+    const soldNew = DATA.details.some((r) => r.vehicle === vehicle && typeof r.msrp === 'number' && r.availability === 'new')
     if (!soldNew) expect(jsonFaq.map((f) => f.a).join(' ')).not.toMatch(/starts at/)
   })
 })
