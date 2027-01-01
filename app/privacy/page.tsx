@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         ]} />
 
         <h1 className="section-title">Privacy Policy</h1>
-        <p className="info-effective">Effective date: March 16, 2026</p>
+        <p className="info-effective">Effective date: January 1, 2027</p>
 
         <div className="info-content">
           <section className="info-section">
@@ -44,6 +44,11 @@ export default function PrivacyPage() {
               cannot be used to identify you personally.
             </p>
             <p>
+              To recognize returning browsers and count visits, Google Analytics sets its own cookies
+              (named <code>_ga</code> and <code>_ga_</code> followed by an ID). They hold an ID for your
+              browser, not your name or email, and last up to two years unless you clear them.
+            </p>
+            <p>
               You can opt out of Google Analytics by installing
               the <a href="https://tools.google.com/dlpage/gaoptout" className="info-link" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.
             </p>
@@ -60,7 +65,7 @@ export default function PrivacyPage() {
             <h2>Data We Do Not Collect</h2>
             <ul>
               <li>We do not require or collect any personal information (name, email, address)</li>
-              <li>We do not use cookies for tracking or advertising</li>
+              <li>We do not use cookies for advertising. Google Analytics does set cookies to measure visits, as described above</li>
               <li>We do not sell, share, or trade any user data with third parties</li>
               <li>We do not serve targeted advertisements</li>
             </ul>
