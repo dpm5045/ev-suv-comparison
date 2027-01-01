@@ -49,12 +49,15 @@ export function hasThirdRow(r: Pick<DetailRow, 'third_row_legroom_in'>): boolean
 /** The rows the price, range and value stories compare: sold new, priced, in the comparison set. */
 const comparisonRows = (rows: Rows): Priced[] => onSaleRows(rows).filter(inComparisonSet)
 
-/** "AWD trims with at least 28 in of third-row legroom" */
-export const COMPARISON_SET_LABEL = `AWD trims with at least ${MIN_THIRD_ROW_LEGROOM_IN} in of third-row legroom`
+/** "AWD trims with at least 28 inches of third-row legroom" */
+export const COMPARISON_SET_LABEL = `AWD trims with at least ${MIN_THIRD_ROW_LEGROOM_IN} inches of third-row legroom`
+
+/** Says what "best-value" means; every chart that uses the term carries it. */
+export const BEST_VALUE_NOTE = "Each model's best-value trim is the one with the lowest price per mile of range."
 
 /**
  * What the comparison set left out of the on-sale models, and why:
- * "Left out: RWD trims; Tesla Model Y (3-Row), 26.5 in; VinFast VF9, legroom not published."
+ * "Left out: RWD trims; Tesla Model Y (3-Row), 26.5 inches; VinFast VF9, legroom not published."
  */
 export function comparisonExclusions(rows: Rows = DATA.details): string {
   const sale = onSaleRows(rows)
@@ -65,7 +68,7 @@ export function comparisonExclusions(rows: Rows = DATA.details): string {
     const awd = sale.filter((r) => r.vehicle === v && r.drivetrain.startsWith('AWD'))
     if (awd.length === 0 || awd.some(inComparisonSet)) continue
     const legroom = awd.map((r) => r.third_row_legroom_in).filter(isNum)
-    if (legroom.length) parts.push(`${v}, ${inches(Math.max(...legroom))} in`)
+    if (legroom.length) parts.push(`${v}, ${inches(Math.max(...legroom))} inches`)
     else if (awd.some((r) => r.third_row_legroom_in === null)) parts.push(`${v}, legroom not published`)
     else parts.push(`${v}, no third row`)
   }
@@ -147,20 +150,42 @@ export function trimsByYear(rows: Rows = DATA.details): YearCount[] {
     .map(([year, y]) => ({ year, trims: y.trims.size, models: y.vehicles.size, vehicles: [...y.vehicles].sort() }))
 }
 
-export function choiceHeadline(rows: Rows = DATA.details): string | null {
+/**
+ * The years the choice headline compares. The data year is still filling up while it
+ * has fewer trims than the year before, so the headline stops at the last full year
+ * and the dek reports the newer one as "so far". The charts always show every year.
+ */
+export function choiceSpan(rows: Rows = DATA.details): { first: YearCount; last: YearCount; soFar: YearCount | null } | null {
   const ys = trimsByYear(rows)
   if (ys.length < 2) return null
-  const first = ys[0]
-  const last = ys[ys.length - 1]
-  return `Model year ${first.year} offered ${numberWord(first.trims)} trim${first.trims === 1 ? '' : 's'}. Model year ${last.year} offered ${numberWord(last.trims)}.`
+  const newest = ys[ys.length - 1]
+  const before = ys[ys.length - 2]
+  const filling = ys.length > 2 && newest.year === dataYear && newest.trims < before.trims
+  return { first: ys[0], last: filling ? before : newest, soFar: filling ? newest : null }
+}
+
+export function choiceHeadline(rows: Rows = DATA.details): string | null {
+  const span = choiceSpan(rows)
+  if (!span) return null
+  const { first, last } = span
+  return `In model year ${first.year}, buyers had ${numberWord(first.trims)} trim${first.trims === 1 ? '' : 's'} to choose from. In ${last.year}, they had ${numberWord(last.trims)}.`
 }
 
 export function choiceDek(rows: Rows = DATA.details): string | null {
-  const ys = trimsByYear(rows)
-  if (ys.length < 2) return null
-  const first = ys[0]
-  const lead = first.vehicles.length === 1 ? `In ${first.year} every one of them was a ${first.vehicles[0]}. ` : ''
-  return lead + CHOICE_STORY_NOTE
+  const span = choiceSpan(rows)
+  if (!span) return null
+  const { first, last, soFar } = span
+  const full = trimsByYear(rows).filter((y) => y.year <= last.year)
+  const parts: string[] = []
+  if (first.vehicles.length === 1) parts.push(`The only model in ${first.year} was the ${first.vehicles[0]}.`)
+  // The largest rise between neighboring years, when there is more than one to compare
+  const rises = full.slice(1).map((y, i) => ({ from: full[i], to: y, by: y.trims - full[i].trims }))
+  const jump = rises.reduce<(typeof rises)[number] | null>((a, b) => (b.by > (a?.by ?? 0) ? b : a), null)
+  if (jump && rises.length > 1) {
+    parts.push(`The biggest jump came in ${jump.to.year}, from ${numberWord(jump.from.trims)} trims to ${numberWord(jump.to.trims)}.`)
+  }
+  if (soFar) parts.push(`Model year ${soFar.year} has ${numberWord(soFar.trims)} so far.`)
+  return parts.join(' ')
 }
 
 /* ── Story 2: price ── */
@@ -184,9 +209,9 @@ export function priceHeadline(rows: Rows = DATA.details): string | null {
   const ps = priceRanges(rows)
   if (ps.length < 2) return null
   const n = ps.filter((p) => p.low < PRICE_THRESHOLD).length
-  return n === 1
-    ? `Only one model starts under ${dollars(PRICE_THRESHOLD)}.`
-    : `Only ${numberWord(n)} models start under ${dollars(PRICE_THRESHOLD)}.`
+  // "we compare ... with all-wheel drive": models outside the comparison set can start lower
+  const count = n === 0 ? 'None' : capitalize(numberWord(n))
+  return `${count} of the ${numberWord(ps.length)} models we compare start${n === 1 ? 's' : ''} under ${dollars(PRICE_THRESHOLD)} with all-wheel drive.`
 }
 
 export function priceDek(rows: Rows = DATA.details): string | null {
@@ -194,7 +219,7 @@ export function priceDek(rows: Rows = DATA.details): string | null {
   if (ps.length < 2) return null
   const widest = ps.reduce((a, b) => (b.high - b.low > a.high - a.low ? b : a), ps[0])
   const spread = Math.round((widest.high - widest.low) / 1000) * 1000
-  return `Each bar runs from a model's cheapest trim to its most expensive. The ${widest.vehicle} alone spans ${dollars(spread)}.`
+  return `Each bar runs from a model's cheapest trim to its most expensive. The ${widest.vehicle} has the widest gap, about ${dollars(spread)}.`
 }
 
 /* ── Stories 3 & 4: range and value ── */
@@ -229,11 +254,11 @@ export function rangeDek(rows: Rows = DATA.details): string | null {
   if (vs.length < 2) return null
   const inBand = vs.filter((v) => v.range >= RANGE_BAND[0] && v.range <= RANGE_BAND[1]).length
   const over400 = vs.filter((v) => v.range >= 400).length
-  return `${capitalize(numberWord(inBand))} of ${numberWord(vs.length)} models land between ${RANGE_BAND[0]} and ${RANGE_BAND[1]} miles. Only ${numberWord(over400)} break 400.`
+  return `${capitalize(numberWord(inBand))} of ${numberWord(vs.length)} models land between ${RANGE_BAND[0]} and ${RANGE_BAND[1]} miles; ${over400 === 0 ? 'none reaches' : `${numberWord(over400)} reach${over400 === 1 ? 'es' : ''}`} 400. ${BEST_VALUE_NOTE}`
 }
 
 /**
- * "Under $90,000, no model's best-value trim tops 325 miles. Above it, each one gets at least 410."
+ * "No best-value trim under $90,000 is rated above 325 miles. From $90,000 up, each gets at least 410."
  * Scoped to best-value trims (one per model): other trims can contradict it, and the
  * headline also appears on the home page without the chart's source note.
  * when every model above RANGE_PRICE_SPLIT out-ranges every model below it;
@@ -253,10 +278,10 @@ export function rangeHeadline(rows: Rows = DATA.details): string | null {
   if (vs.length < 2) return null
   const split = rangeSplit(rows)
   if (split) {
-    return `Under ${dollars(RANGE_PRICE_SPLIT)}, no model's best-value trim tops ${split.maxBelow} miles. Above it, each one gets at least ${split.minAbove}.`
+    return `No best-value trim under ${dollars(RANGE_PRICE_SPLIT)} is rated above ${split.maxBelow} miles. From ${dollars(RANGE_PRICE_SPLIT)} up, each gets at least ${split.minAbove}.`
   }
   const longest = vs.reduce((a, b) => (b.range > a.range ? b : a), vs[0])
-  return `Among each model's best-value trim, the longest range is ${longest.range} miles, in the ${longest.vehicle}.`
+  return `The ${longest.vehicle} goes farthest among best-value trims: ${longest.range} miles.`
 }
 
 export function costPerMileHeadline(rows: Rows = DATA.details): string | null {
@@ -264,10 +289,10 @@ export function costPerMileHeadline(rows: Rows = DATA.details): string | null {
   if (vs.length < 2) return null
   const best = vs[0]
   const worst = vs[vs.length - 1]
-  return `A mile of range costs $${best.perMile} in the ${best.vehicle}, and $${worst.perMile} in the ${worst.vehicle}.`
+  return `A mile of range costs $${best.perMile} in the ${best.vehicle} and $${worst.perMile} in the ${worst.vehicle}.`
 }
 
-export const COST_PER_MILE_DEK = `Sticker price per mile of rated range, each model's best-value trim. ${capitalize(COMPARISON_SET_LABEL)}.`
+export const COST_PER_MILE_DEK = `Sticker price divided by rated range. ${BEST_VALUE_NOTE} Covers ${COMPARISON_SET_LABEL}.`
 
 /* ── Story 5: the used market ── */
 
@@ -315,10 +340,10 @@ export function usedHighlight(rows: Rows = DATA.details): (UsedVsNew & { newBest
 export function usedHeadline(rows: Rows = DATA.details): string | null {
   const top = usedHighlight(rows)
   if (!top) return null
-  return `The best-value used ${top.vehicle} costs $${top.used.perMile} per mile of range. The best-value new one, $${top.newBest.perMile}.`
+  return `A mile of range costs $${top.newBest.perMile} in the best-value new ${top.vehicle} and about $${top.used.perMile} in the best-value used one.`
 }
 
-export const USED_DEK = "Cost per mile of rated range, each model's best-value new trim against its best-value used trim."
+export const USED_DEK = `Price divided by rated range, new against used. ${BEST_VALUE_NOTE} Used prices are estimates.`
 
 /* ── Story 6: what a car keeps ── */
 
@@ -396,7 +421,7 @@ export function keepsReady(k: KeepsData | null): k is KeepsData {
 export function keepsHeadline(k: KeepsData): string {
   const m = k.panels[0]
   const p = m.points[0]
-  return `Used, a ${p.year} ${m.vehicle} is estimated at about ${p.pct}% of its MSRP on record for that model year (median of ${numberWord(p.n)} trim${p.n === 1 ? '' : 's'}).`
+  return `A used ${p.year} ${m.vehicle} is worth an estimated ${p.pct}% of its MSRP on record (median of ${numberWord(p.n)} trim${p.n === 1 ? '' : 's'}).`
 }
 
 /* ── Story 7: the third row ── */
@@ -451,10 +476,12 @@ export function thirdRowHighlights(t: ThirdRowData) {
 
 export function thirdRowHeadline(t: ThirdRowData): string {
   const { mostLegroom, nextLegroom, leastCargo } = thirdRowHighlights(t)
-  return `Of the models we plot, the ${mostLegroom.vehicle} has the most third-row legroom, ${inches(mostLegroom.legroom - nextLegroom.legroom)} in more than the next. The ${leastCargo.vehicle} has the least cargo space behind its third row.`
+  const lead = inches(mostLegroom.legroom - nextLegroom.legroom)
+  const by = lead === '0' ? '' : `, by ${lead} inches`
+  return `Of the models we plot, the ${mostLegroom.vehicle} has the most third-row legroom${by}. The ${leastCargo.vehicle} has the least cargo space behind its third row.`
 }
 
-export const THIRD_ROW_DEK = 'Legroom in the third row against the cargo space left behind it, one dot per model at its cheapest current trim.'
+export const THIRD_ROW_DEK = 'Third-row legroom against the cargo space left behind that row. Each dot is one model, shown at its cheapest current trim.'
 
 /* ── Editorial copy: review at each data refresh ── */
 
@@ -462,4 +489,3 @@ export const PRICE_THRESHOLD = 65000
 export const RANGE_BAND: [number, number] = [300, 335]
 /** Price where the range headline splits the models (see rangeHeadline). */
 export const RANGE_PRICE_SPLIT = 90000
-export const CHOICE_STORY_NOTE = 'The jump came in 2024 and 2025, when Kia, Volvo, Cadillac and Volkswagen arrived.'

@@ -44,7 +44,7 @@ describe('comparisonFaq', () => {
     const a = row({ towing_lbs: 7700 })
     const b = row({ towing_lbs: 5000 })
     const tow = comparisonFaq('Alpha', a, 'Beta', b, DATA_YEAR).find((f) => f.q.includes('tow'))!
-    expect(tow.a).toBe('The Alpha has a higher towing capacity at 7,700 lbs compared to 5,000 lbs.')
+    expect(tow.a).toBe('The Alpha is rated to tow more: 7,700 lbs against 5,000 lbs.')
   })
 
   it('compares prices only when both representative trims are sold new', () => {
@@ -95,7 +95,7 @@ describe('range basis: unverified by default (not being an exception is not an E
 
   it('compares two unverified ranges without calling them EPA', () => {
     const f = comparisonFaq('A', row({ range_mi: 320 }), 'B', row({ range_mi: 300 }), DATA_YEAR).find((x) => x.q.includes('range'))!
-    expect(f.a).toBe('The A has a longer range at 320 miles compared to 300 miles for representative trims.')
+    expect(f.a).toBe('The A has the longer range: 320 miles against 300 for the representative trims.')
   })
 })
 

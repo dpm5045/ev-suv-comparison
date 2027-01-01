@@ -174,11 +174,11 @@ export function vehicleFaq(vehicle: string, rows: Row[], dataYear: number): Faq[
 
   const range = rangeSentence(rows)
   if (range) {
-    out.push({ q: `What is the range of the ${vehicle}?`, a: `The ${years(rows)} ${vehicle} has ${range}, depending on trim and battery configuration.` })
+    out.push({ q: `What is the range of the ${vehicle}?`, a: `The ${years(rows)} ${vehicle} has ${range}, depending on trim and battery.` })
   }
 
   const seats = [...new Set(rows.map((r) => r.seats).filter((s): s is number => typeof s === 'number'))].sort((a, b) => a - b)
-  if (seats.length) out.push({ q: `How many seats does the ${vehicle} have?`, a: `The ${vehicle} is available in ${seats.join(' and ')}-seat configurations across its trim lineup.` })
+  if (seats.length) out.push({ q: `How many seats does the ${vehicle} have?`, a: `The ${vehicle} has ${seats.join(' or ')} seats${seats.length > 1 ? ', depending on the trim and layout' : ''}.` })
 
   const charging = [...new Set(rows.map((r) => r.charging_type).filter((t): t is string => typeof t === 'string' && t.length > 0))]
   if (charging.length) {
@@ -187,10 +187,10 @@ export function vehicleFaq(vehicle: string, rows: Row[], dataYear: number): Faq[
   }
 
   const cargo = rows.map((r) => num(r.cargo_behind_3rd_cu_ft)).filter((v): v is number => v !== null && v > 0)
-  if (cargo.length) out.push({ q: `How much cargo space does the ${vehicle} have?`, a: `The ${vehicle} offers up to ${fmt(Math.max(...cargo))} cubic feet of cargo space behind the third row with all seats upright.` })
+  if (cargo.length) out.push({ q: `How much cargo space does the ${vehicle} have?`, a: `The ${vehicle} has up to ${fmt(Math.max(...cargo))} cubic feet of cargo space behind the third row, with every seat up.` })
 
   const tow = rows.map((r) => num(r.towing_lbs)).filter((v): v is number => v !== null && v > 0)
-  if (tow.length) out.push({ q: `Can the ${vehicle} tow?`, a: `Yes, the ${vehicle} has a maximum towing capacity of ${fmt(Math.max(...tow))} lbs.` })
+  if (tow.length) out.push({ q: `Can the ${vehicle} tow?`, a: `Yes. The ${vehicle} is rated to tow up to ${fmt(Math.max(...tow))} lbs.` })
 
   return out
 }
@@ -216,7 +216,7 @@ export function comparisonFaq(nameA: string, a: Row, nameB: string, b: Row, data
   if (wp === 'tie') {
     out.push({ q: `Which is cheaper, the ${nameA} or ${nameB}?`, a: `Neither: both representative trims start at ${money(pa!)} MSRP.` })
   } else if (wp) {
-    out.push({ q: `Which is cheaper, the ${nameA} or ${nameB}?`, a: `The ${pick(wp)} starts at a lower MSRP, approximately ${money(Math.abs(pa! - pb!))} less when comparing representative trims.` })
+    out.push({ q: `Which is cheaper, the ${nameA} or ${nameB}?`, a: `The ${pick(wp)} starts ${money(Math.abs(pa! - pb!))} lower at MSRP, comparing each model's cheapest trim in its newest model year.` })
   }
 
   // Range: say "EPA-estimated" only when both figures are EPA figures
@@ -231,7 +231,7 @@ export function comparisonFaq(nameA: string, a: Row, nameB: string, b: Row, data
       q: `Which has more range, the ${nameA} or ${nameB}?`,
       a: wr === 'tie'
         ? `Neither: both representative trims have a${bothEpa ? 'n EPA-estimated' : ''} range of ${fmt(ra!)} miles.`
-        : `The ${pick(wr)} has a longer ${kind} at ${fmt(Math.max(ra!, rb!))} miles compared to ${fmt(Math.min(ra!, rb!))} miles for representative trims.`,
+        : `The ${pick(wr)} has the longer ${kind}: ${fmt(Math.max(ra!, rb!))} miles against ${fmt(Math.min(ra!, rb!))} for the representative trims.`,
     })
   }
 
@@ -243,7 +243,7 @@ export function comparisonFaq(nameA: string, a: Row, nameB: string, b: Row, data
       q: `Which has more cargo space, the ${nameA} or ${nameB}?`,
       a: wc === 'tie'
         ? `Neither: both offer ${fmt(ca!)} cu ft behind the third row.`
-        : `The ${pick(wc)} offers more cargo space behind the third row (${fmt(Math.max(ca!, cb!))} vs ${fmt(Math.min(ca!, cb!))} cu ft).`,
+        : `The ${pick(wc)} has more cargo space behind the third row (${fmt(Math.max(ca!, cb!))} vs ${fmt(Math.min(ca!, cb!))} cu ft).`,
     })
   }
 
@@ -255,7 +255,7 @@ export function comparisonFaq(nameA: string, a: Row, nameB: string, b: Row, data
       q: `Which can tow more, the ${nameA} or ${nameB}?`,
       a: wt === 'tie'
         ? `Neither: both are rated to tow ${fmt(ta!)} lbs.`
-        : `The ${pick(wt)} has a higher towing capacity at ${fmt(Math.max(ta!, tb!))} lbs compared to ${fmt(Math.min(ta!, tb!))} lbs.`,
+        : `The ${pick(wt)} is rated to tow more: ${fmt(Math.max(ta!, tb!))} lbs against ${fmt(Math.min(ta!, tb!))} lbs.`,
     })
   }
 

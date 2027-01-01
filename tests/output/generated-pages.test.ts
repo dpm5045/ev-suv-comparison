@@ -114,3 +114,12 @@ describe('market insights', () => {
     expect(kickers.length).toBe((html.match(/<section class="ds-story">/g) ?? []).length)
   })
 })
+
+describe('buying guide', () => {
+  const html = readFileSync(join(APP, 'buying-guide.html'), 'utf8')
+  it('ships its heading and intro without JavaScript, and a canonical URL', () => {
+    expect(html).toContain('Three go in. One comes home.')
+    expect(html).toContain('new or pre-owned')
+    expect(html).toMatch(/<link rel="canonical" href="[^"]*\/buying-guide"/)
+  })
+})
