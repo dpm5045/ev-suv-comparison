@@ -18,6 +18,7 @@ import {
 } from '@/lib/speed-dating'
 import { MIN_SPEED_DATING_SEATS, budgetBuckets as bucketsFor, eligibleRows } from '@/lib/selection'
 import { dataYear } from '@/lib/data-stories'
+import { guideQuery } from '@/lib/buying-guide'
 import { COST_PER_MILE_DEK, USED_DEK, choiceHeadline, priceHeadline, rangeHeadline } from '@/lib/data-stories'
 import { CostPerMileChart, UsedChart, costPerMileHeadline, costPerMileSource, usedHeadline, usedSource } from '../DataStories'
 
@@ -412,6 +413,16 @@ export default function OverviewTab({ condition, budget, pref1, pref2, onFilters
                   </div>
                 </>
               )}
+
+              <Link href={`/buying-guide?${guideQuery(settings)}`} className="sd-next">
+                <span className="sd-next-text">
+                  <span className="sd-next-title">A great first date isn&apos;t a marriage.</span>
+                  <span className="sd-next-note">
+                    {runnersUp.length > 0 ? `Put your top ${runnersUp.length === 2 ? 'three' : 'two'}` : 'Put your match'} through your real life: your family, your garage, your charging and your monthly budget.
+                  </span>
+                </span>
+                <span className="bg-go">{runnersUp.length > 0 ? 'Find the one' : 'Is it the one?'}</span>
+              </Link>
 
               {rest.length > 0 && (
                 <div className="sd-rest-box">
