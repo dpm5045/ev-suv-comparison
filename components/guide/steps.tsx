@@ -3,14 +3,15 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import {
-  CARGO, CAR_SEAT_COUNTS, CHARGER_SOURCE, COMPARISON_MPG, ENERGY_SOURCE, LEASE_TERMS, LIMITS, LOAN_RATE_SOURCE, LOAN_TERMS, OVERNIGHT_HOURS, PEOPLE, RACK_LIMITS,
-  TAX_CREDIT_SOURCE, THIRD_ROW, TOW_NEEDS, betterVersion, carSeats, checkLabel, checklists, concerns, flips, gasPerMonth, highlights, leaseKey, moneyAnswers,
+  CARGO, CAR_SEAT_COUNTS, CHARGER_SOURCE, COMPARISON_MPG, ENERGY_SOURCE, GARAGE_DOORS, LEASE_TERMS, LIMITS, LOAN_RATE_SOURCE, LOAN_TERMS, OVERNIGHT_HOURS, PEOPLE, RACK_LIMITS,
+  TAX_CREDIT_SOURCE, THIRD_ROW, TOW_NEEDS, betterVersion, carSeats, checkLabel, checklists, concerns, flips, garageFit, gasPerMonth, highlights, leaseKey, moneyAnswers,
   plugText, quoteKey, relevantChecks, shortName, tooSlowAtHome, typedAmount, usd,
   type Answers, type CostCheck, type GuidePool, type GuideSettings, type Judged, type Verdict,
 } from '@/lib/buying-guide'
 import { carSeatFindings, carSeatTest, relatedTest } from '@/lib/car-seats'
+import { MIRROR_ALLOWANCE_IN, MIRROR_WIDTHS } from '@/lib/mirror-widths'
 import type { DetailRow } from '@/lib/data'
-import { budgetBuckets } from '@/lib/selection'
+import { budgetBuckets, budgetPrice } from '@/lib/selection'
 import { PREFERENCE_OPTIONS } from '@/lib/speed-dating'
 import { chartColor } from '@/lib/vehicle-theme'
 import { toSlug } from '@/lib/slugs'
@@ -27,7 +28,8 @@ export interface StepProps {
   verdict: Verdict
   done: Record<string, boolean>
   setCars: (rows: DetailRow[]) => void
-  setSettings: (s: GuideSettings) => void
+  /** A new search picks three new cars, unless given the ones to keep */
+  setSettings: (s: GuideSettings, keep?: DetailRow[]) => void
   homeHref: string
   href: (step: number) => string
 }
@@ -77,6 +79,7 @@ export function YourThree({ settings, pool, rows, setCars, setSettings, homeHref
           const rank = pool.matches.find((m) => m.vehicle === r.vehicle)
           const { up, down } = highlights(r, settings.condition)
           const versions = pool.versions.filter((v) => v.vehicle === r.vehicle)
+          const pricedOut = pool.pricedOut.filter((v) => v.vehicle === r.vehicle)
           return (
             <article key={r.vehicle} className="bg-card">
               <div className="bg-row bg-row--between">
@@ -96,6 +99,12 @@ export function YourThree({ settings, pool, rows, setCars, setSettings, homeHref
                     {versions.map((v) => <option key={v.id} value={v.id}>{configText(v)} · {priceText(v, settings)}</option>)}
                   </select>
                 </label>
+                {pricedOut.length > 0 && (
+                  <p className="bg-note">
+                    Newer versions are above your price range: {pricedOut.map((v) => `${v.year} from ${(isNew ? usd : k)(budgetPrice(v, settings.condition)!)}`).join(', ')}.{' '}
+                    <button type="button" className="bg-link" onClick={() => setSettings({ ...settings, budget: 'all' }, rows)}>Show any price</button>
+                  </p>
+                )}
                 {pool.matches.length > 1 && (
                   <label>Swap for another match
                     <select className="bg-input" value={r.vehicle} onChange={(e) => replace(slot, pool.matches.find((m) => m.vehicle === e.target.value)?.row)}>
@@ -150,7 +159,13 @@ export function YourLife({ settings, pool, rows, answers: a, verdict, setCars }:
             options={(Object.keys(CARGO) as Answers['stuff'][]).map((v) => ({ value: v, label: CARGO[v].label }))} />
           <Pills label="Where does it sleep?" value={a.park} onPick={(park) => setAnswers({ park })}
             options={[{ value: 'garage', label: 'Garage' }, { value: 'out', label: 'Driveway or street' }]} />
-          {a.park === 'garage' && <Slider label="Garage depth" value={a.depth} text={`${a.depth} ft deep`} range={LIMITS.depth} onSet={(depth) => setAnswers({ depth })} />}
+          {a.park === 'garage' && (
+            <>
+              <Slider label="Garage depth" value={a.depth} text={`${a.depth} ft deep`} range={LIMITS.depth} onSet={(depth) => setAnswers({ depth })} />
+              <Pills label="Garage door width" value={a.door} onPick={(door) => setAnswers({ door })} options={GARAGE_DOORS.map((g) => ({ value: g.feet as number, label: g.label }))} />
+              <Slider label="Garage width for this car" value={a.bay} text={`${a.bay} ft wide`} range={LIMITS.bay} onSet={(bay) => setAnswers({ bay })} />
+            </>
+          )}
           <Pills label="What goes on the hitch?" value={a.rack ? 'rack' : a.tow} onPick={(v) => setAnswers(typeof v === 'number' ? { tow: v, rack: false } : { tow: 0, rack: true })}
             options={TOW_NEEDS.flatMap((t): { value: number | string; label: string }[] => (t.lbs ? [{ value: t.lbs, label: t.label }] : [{ value: 0, label: t.label }, { value: 'rack', label: 'Bike rack' }]))} />
         </div>
@@ -192,19 +207,41 @@ export function YourLife({ settings, pool, rows, answers: a, verdict, setCars }:
             <LimitBars max={26} limit={{ at: g.need, label: `Need ${g.need} cu ft` }} rows={bar('cargo', (r) => r.cargo_behind_3rd_cu_ft)} />
           </Panel>
           {a.park === 'garage' && (
-            <Panel title="In your garage" note="Cars and garage drawn to the same length scale. You want about 3 feet spare to walk around.">
+            <Panel title="Garage depth" note="Cars and garage drawn to the same length scale. You want about 3 feet spare to walk around.">
               <div className="bg-bars">
-                {verdict.cars.map(({ row, checks }) => (
+                {verdict.cars.map(({ row }) => ({ row, depth: garageFit(row, a).depth })).map(({ row, depth }) => (
                   <div key={row.id} className="bg-bar bg-bar--garage">
                     <span className="bg-garage-id"><ShortBadge vehicle={row.vehicle} />{row.length_in !== null && <span className="bg-note bg-mono">{row.length_in} in</span>}</span>
                     <div className="bg-garage" aria-hidden="true">
                       <div className="bg-garage-floor" style={{ width: `${(garage / scale) * 100}%` }} />
                       {row.length_in !== null && <div className="bg-garage-car" style={{ width: `${(row.length_in / scale) * 100}%` }}><CarTopView /></div>}
                     </div>
-                    <span className="bg-bar-value">{checks.park.value}</span>
-                    <StatusTag status={checks.park.status} />
+                    <span className="bg-bar-value">{depth.value}</span>
+                    <StatusTag status={depth.status} />
                   </div>
                 ))}
+              </div>
+            </Panel>
+          )}
+          {a.park === 'garage' && (
+            <Panel title="Garage width" note="The door is measured with the mirrors out. Beside the car, we look for 30 inches a side to open a door and lift a child out. Both numbers add the two sides together.">
+              <div>
+                {verdict.cars.map(({ row }) => {
+                  const { door, sides } = garageFit(row, a)
+                  const mirrors = MIRROR_WIDTHS[row.vehicle]
+                  return (
+                    <div key={row.id} className="bg-seat-row">
+                      <span className="bg-seat-id"><ShortBadge vehicle={row.vehicle} /></span>
+                      <span className="bg-pair"><span className="bg-note">At the door</span><span className="bg-mono">{door.value}</span><StatusTag status={door.status} /></span>
+                      <span className="bg-pair"><span className="bg-note">Parked</span><span className="bg-mono">{sides.value}</span><StatusTag status={sides.status} /></span>
+                      <p className="bg-note bg-seat-fix">{mirrors
+                        ? <>{mirrors.inches} inches wide with mirrors. <Source source={mirrors.source} /></>
+                        : door.status === 'ok'
+                          ? `We found no width with mirrors, so this allows ${MIRROR_ALLOWANCE_IN} inches for them, more than any other car we list needs.`
+                          : 'We found no width with mirrors. Measure one with its mirrors out before you count on this door.'}</p>
+                    </div>
+                  )
+                })}
               </div>
             </Panel>
           )}

@@ -34,7 +34,7 @@ Changing condition or budget starts again with that search's top three, keeps th
 |---|---|---|
 | Entry (Speed Dating results) | | A call to action under the results, for new and pre-owned |
 | 1. Your three | Swap any car for another model, or pick another version (year, trim, seats) of the same model | Two strengths, two drawbacks |
-| 2. Your life | People; kids, teens or adults in row three; cargo; garage depth; towing | Legroom and cargo bars with the limit marked, cars drawn to length in the garage, seats and towing, with a one-tap switch to a version that seats enough or tows enough |
+| 2. Your life | People; kids, teens or adults in row three; cargo; garage depth, door and width; towing | Legroom and cargo bars with the limit marked, cars drawn to length in the garage, seats and towing, with a one-tap switch to a version that seats enough or tows enough |
 | 3. Charging | 240 V, wall outlet or none; daily miles; longest drive; mild or freezing | Hours to put back a day (estimate); each charging stop on the longest drive |
 | 4. Real cost | Loan, lease (new only) or cash, ceiling, down payment, rate, term, insurance quotes | Loan or lease plus insurance against the ceiling; electricity beside it as an estimate; out-the-door range |
 | 5. The one | | The pick, why not the others, every check side by side, and which single answers would change the pick |
@@ -52,11 +52,15 @@ Order: fewest dealbreakers, then fewest tight spots, then lowest cost. Every che
 | Third row (legroom / headroom, in) | meets both: kids 26/33, teens 30.5/36, adults 32/37 | within 2 in on both | otherwise |
 | Cargo behind row three (cu ft) | backpacks 6, groceries 12, stroller and groceries 18 | at least 60% of that | less |
 | Garage (depth minus length) | 36 in or more | 12 to 36 in | under 12 in |
+| Garage door (opening minus width with mirrors out) | 12 in or more | 0 to 12 in | under 0 |
+| Beside the car (garage width for it minus body width, both sides together) | 60 in or more | 36 to 60 in | under 36 in |
 | Towing | rated for 3,500 or 5,000 lbs as chosen | | below it |
 | Daily charging | shown as an estimate, never decides | | |
 | No home charging | | 90 min a week or less at a fast charger | over 90 min |
 | Longest drive | 40 min of charging or less | more | never |
 | Cost (loan or lease plus insurance, or cash price) | at or under the ceiling (or cash) | up to 10% over | more than 10% over |
+
+Parking counts once, as the worst of the three garage rows. Widths with mirrors are in `lib/mirror-widths.ts`, each with its source. Where nobody publishes one (EV9, IONIQ 9), a door passes only with 12 inches allowed for mirrors on top of the margin; otherwise it is "not known". The limits are rules of thumb.
 
 **Insurance.** It counts only once all three cars have a quote. Until then the three are compared on the loan alone, the cost check reads "Needs quotes", and the pick is worded "So far, it's the ...". A loan that is over the ceiling by itself still counts against a car. Cash buyers are judged on the out-the-door price, so quotes do not affect their pick.
 
@@ -98,6 +102,10 @@ The limits are rules of thumb chosen for the prototype. None has a source yet.
 
 - **Unit** (`tests/unit/buying-guide.test.ts`): each check at its limits, missing values, ranking ties, trip stops, 0% loans, that every listed change really flips the pick, that one or two insurance quotes never change the pick, that one or two lease quotes never do either, that a blank amount due at signing or a changed term keeps the pick provisional, that an edited ceiling survives switching condition even when it equals a default, that a new car's price matches the site's `otd_new`, that changing `battery_kwh` never changes it, and that the version switch meets the seats and towing asked for.
 - **Playwright:** Speed Dating to the pick at desktop and phone width, reload keeps the answers, a bad id falls back, the link and the full flow for both conditions, leasing offered only for new cars, accessibility scan on every step.
+
+## Newer versions above the budget
+
+The version list holds only what fits the budget, so a shopper under $60k saw no R1S newer than 2025 and could not tell why. Where a newer model year costs more than the budget, the card now says so, names the year and its lowest price, and offers "Show any price", which keeps the three cars. It says nothing about a year with no price for that condition.
 
 ## Rollout and rollback
 

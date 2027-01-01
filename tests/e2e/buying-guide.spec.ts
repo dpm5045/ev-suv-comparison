@@ -99,6 +99,30 @@ test('lease: only new cars, and only the shopper’s own quotes settle it', asyn
   await expect(page.getByRole('button', { name: 'Lease' })).toHaveCount(0)
 })
 
+test('garage width follows the door and the room beside the car', async ({ page }) => {
+  await ready(page, '/buying-guide?condition=new&budget=all&step=2')
+  const panel = page.locator('section.bg-card', { has: page.getByRole('heading', { name: 'Garage width' }) })
+  await expect(panel.locator('.bg-seat-row')).toHaveCount(3)
+  await page.getByRole('group', { name: 'Garage door width' }).getByRole('button', { name: '16 ft' }).click()
+  await expect(panel.locator('.bg-status--ok').first()).toBeVisible()
+  await expect(panel.locator('.bg-status--no')).toHaveCount(0)
+  await page.getByLabel('Garage width for this car').fill('9')
+  await expect(panel.locator('.bg-status--no')).toHaveCount(3)
+  await page.getByRole('button', { name: 'Driveway or street' }).click()
+  await expect(panel).toHaveCount(0)
+})
+
+test('newer versions above the budget are named, with a way to see them', async ({ page }) => {
+  const id = 'rivian-r1s-2024-adventure-dual-motor-standard'
+  await ready(page, `/buying-guide?condition=preowned&budget=under60&cars=${id}`)
+  const card = page.locator('article.bg-card', { has: page.locator('.vehicle-badge', { hasText: 'Rivian R1S' }) })
+  await expect(card.getByText('Newer versions are above your price range')).toBeVisible()
+  await card.getByRole('button', { name: 'Show any price' }).click()
+  await expect(page).toHaveURL(/budget=all/)
+  await expect(card.getByLabel('Version')).toHaveValue(id)
+  await expect(page.getByText('Newer versions are above your price range')).toHaveCount(0)
+})
+
 test('swapping a car and a broken link', async ({ page }) => {
   await ready(page, '/buying-guide?cars=not-a-car&step=99')
   await expect(page.locator('article.bg-card')).toHaveCount(3)
