@@ -3167,6 +3167,100 @@
         "method": "observed",
         "method_version": 1
       }
+    },
+    "toyota-highlander-ev-2027-limited-expected": {
+      "year": {
+        "source_url": "https://pressroom.toyota.com/elevated-style-meets-modern-power-in-the-next-generation-2028-toyota-highlander/",
+        "verified_on": "2026-12-31",
+        "evidence": "Sales of the new Highlander XLE AWD and Limited AWD grades equipped with the 95.8-kWh battery are expected to begin in early 2027 as 2028 model year vehicle; Highlander XLE FWD models equipped with the 77.0-kWh battery are expected in mid-2027.",
+        "value": 2028,
+        "method": "observed",
+        "method_version": 1
+      },
+      "trim": {
+        "source_url": "https://pressroom.toyota.com/elevated-style-meets-modern-power-in-the-next-generation-2028-toyota-highlander/",
+        "verified_on": "2026-12-31",
+        "evidence": "Sales of the new Highlander XLE AWD and Limited AWD grades equipped with the 95.8-kWh battery are expected to begin in early 2027 as 2028 model year vehicle; Highlander XLE FWD models equipped with the 77.0-kWh battery are expected in mid-2027.",
+        "value": "Limited AWD",
+        "method": "observed",
+        "method_version": 1
+      },
+      "range_mi": {
+        "source_url": "https://pressroom.toyota.com/elevated-style-meets-modern-power-in-the-next-generation-2028-toyota-highlander/",
+        "verified_on": "2026-12-31",
+        "evidence": "Limited AWD with 95.8 -kWh battery with a manufacturer-estimated 315-mile total driving range rating",
+        "value": 315,
+        "method": "observed",
+        "method_version": 1
+      },
+      "notes": {
+        "source_url": "https://pressroom.toyota.com/elevated-style-meets-modern-power-in-the-next-generation-2028-toyota-highlander/",
+        "verified_on": "2026-12-31",
+        "evidence": "Sales of the new Highlander XLE AWD and Limited AWD grades equipped with the 95.8-kWh battery are expected to begin in early 2027 as 2028 model year vehicle; Highlander XLE FWD models equipped with the 77.0-kWh battery are expected in mid-2027. … The Limited grade will have AWD and a 95.8-kWh battery, standard. … Second-row captain's chairs come standard, with an available bench seat for the XLE AWD grade … standard North American Charging System (NACS) port … capable of charging from 10% to 80% battery capacity in around 30 minutes … Limited AWD with 95.8 -kWh battery with a manufacturer-estimated 315-mile total driving range rating … The Manufacturer's Suggested Retail Pricing (MSRP) will be announced closer to on-sale date.",
+        "value": "2028 model year. Sales expected to begin in early 2027. 95.8 kWh battery and AWD standard. Second-row captain's chairs standard. NACS port. DC fast charging from 10% to 80% in around 30 minutes. Range is Toyota's manufacturer estimate. MSRP will be announced closer to the on-sale date.",
+        "method": "observed",
+        "method_version": 1
+      }
+    },
+    "toyota-highlander-ev-2027-xle-expected": {
+      "year": {
+        "source_url": "https://pressroom.toyota.com/elevated-style-meets-modern-power-in-the-next-generation-2028-toyota-highlander/",
+        "verified_on": "2026-12-31",
+        "evidence": "Sales of the new Highlander XLE AWD and Limited AWD grades equipped with the 95.8-kWh battery are expected to begin in early 2027 as 2028 model year vehicle; Highlander XLE FWD models equipped with the 77.0-kWh battery are expected in mid-2027.",
+        "value": 2028,
+        "method": "observed",
+        "method_version": 1
+      },
+      "trim": {
+        "source_url": "https://pressroom.toyota.com/elevated-style-meets-modern-power-in-the-next-generation-2028-toyota-highlander/",
+        "verified_on": "2026-12-31",
+        "evidence": "Sales of the new Highlander XLE AWD and Limited AWD grades equipped with the 95.8-kWh battery are expected to begin in early 2027 as 2028 model year vehicle; Highlander XLE FWD models equipped with the 77.0-kWh battery are expected in mid-2027.",
+        "value": "XLE AWD",
+        "method": "observed",
+        "method_version": 1
+      },
+      "range_mi": {
+        "source_url": "https://pressroom.toyota.com/elevated-style-meets-modern-power-in-the-next-generation-2028-toyota-highlander/",
+        "verified_on": "2026-12-31",
+        "evidence": "XLE AWD with 95.8 -kWh battery with a manufacturer-estimated 315-mile total driving range rating",
+        "value": 315,
+        "method": "observed",
+        "method_version": 1
+      },
+      "notes": {
+        "source_url": "https://pressroom.toyota.com/elevated-style-meets-modern-power-in-the-next-generation-2028-toyota-highlander/",
+        "verified_on": "2026-12-31",
+        "evidence": "Sales of the new Highlander XLE AWD and Limited AWD grades equipped with the 95.8-kWh battery are expected to begin in early 2027 as 2028 model year vehicle; Highlander XLE FWD models equipped with the 77.0-kWh battery are expected in mid-2027. … XLE AWD models will have a choice of a 77.0-kWh or 95.8-kWh battery. … XLE FWD with 77.0-kWh battery with a manufacturer-estimated 287-mile total driving range rating … XLE AWD with 77.0-kWh battery with a manufacturer-estimated 270-mile total driving range rating … XLE AWD with 95.8 -kWh battery with a manufacturer-estimated 315-mile total driving range rating … XLE FWD: 221 hp … Second-row captain's chairs come standard, with an available bench seat for the XLE AWD grade … standard North American Charging System (NACS) port … capable of charging from 10% to 80% battery capacity in around 30 minutes … The Manufacturer's Suggested Retail Pricing (MSRP) will be announced closer to on-sale date.",
+        "value": "2028 model year. Sales of this 95.8 kWh AWD version expected to begin in early 2027. XLE AWD also comes with a 77.0 kWh battery (270 miles). XLE FWD has the 77.0 kWh battery, 287 miles and 221 hp, and is expected in mid-2027. Second-row captain's chairs standard, bench seat available on XLE AWD. NACS port. DC fast charging from 10% to 80% in around 30 minutes. Range is Toyota's manufacturer estimate. MSRP will be announced closer to the on-sale date.",
+        "method": "observed",
+        "method_version": 1
+      }
+    },
+    "subaru-getaway-2027-premium": {
+      "year": {
+        "source_url": "https://www.subaru.com/vehicles/getaway/2027",
+        "verified_on": "2026-12-30",
+        "evidence": "The all-new 2028 Subaru Getaway EV SUV was just revealed at the 2026 New York International Auto Show. … Up to approximately 300-mile range so you can explore without limits … Standard 418-hp all-electric drivetrain for confident on-demand performance … Up to 3,500 pounds of towing capacity … The MSRP of the 2028 Subaru Getaway is currently not available.",
+        "value": 2028,
+        "method": "observed",
+        "method_version": 1
+      },
+      "hp": {
+        "source_url": "https://www.subaru.com/vehicles/getaway/2027",
+        "verified_on": "2026-12-30",
+        "evidence": "The all-new 2028 Subaru Getaway EV SUV was just revealed at the 2026 New York International Auto Show. … Up to approximately 300-mile range so you can explore without limits … Standard 418-hp all-electric drivetrain for confident on-demand performance … Up to 3,500 pounds of towing capacity … The MSRP of the 2028 Subaru Getaway is currently not available.",
+        "value": 418,
+        "method": "observed",
+        "method_version": 1
+      },
+      "notes": {
+        "source_url": "https://www.subaru.com/vehicles/getaway/2027",
+        "verified_on": "2026-12-30",
+        "evidence": "The all-new 2028 Subaru Getaway EV SUV was just revealed at the 2026 New York International Auto Show. … Up to approximately 300-mile range so you can explore without limits … Standard 418-hp all-electric drivetrain for confident on-demand performance … Up to 3,500 pounds of towing capacity … The MSRP of the 2028 Subaru Getaway is currently not available.",
+        "value": "2028 model year, revealed at the 2026 New York International Auto Show. Up to approximately 300-mile range. MSRP currently not available.",
+        "method": "observed",
+        "method_version": 1
+      }
     }
   }
 }

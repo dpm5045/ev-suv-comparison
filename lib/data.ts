@@ -9,6 +9,7 @@ export interface CountRow {
   y2025: number
   y2026: number
   y2027: number
+  y2028: number
   total: number
 }
 
@@ -20,6 +21,7 @@ export interface CountTotals {
   y2025: number
   y2026: number
   y2027: number
+  y2028: number
   total: number
 }
 

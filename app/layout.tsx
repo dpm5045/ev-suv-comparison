@@ -7,7 +7,8 @@ import './globals.css'
 
 const vehicleCount = getUniqueVehicles().length
 const trimCount = DATA.details.length
-const description = `Compare ${trimCount} trims across ${vehicleCount} vehicles — pricing, range, charging, cargo & more for every 3-row electric vehicle (2021–2027).`
+const modelYears = DATA.details.map((r) => r.year)
+const description = `Compare ${trimCount} trims across ${vehicleCount} vehicles — pricing, range, charging, cargo & more for every 3-row electric vehicle (${Math.min(...modelYears)}–${Math.max(...modelYears)}).`
 
 export const viewport: Viewport = {
   width: 'device-width',
