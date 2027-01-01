@@ -8,7 +8,7 @@ export default function Footer() {
           <div className="footer-col">
             <span className="footer-brand">3-Row EV Comparison</span>
             <p className="footer-tagline">
-              Independent research tool for comparing every 3-row electric vehicle on the market.
+              An independent tool for comparing three-row electric vehicles sold in the US.
             </p>
           </div>
 
@@ -33,7 +33,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <p>&copy; {new Date().getFullYear()} threerowev.com. All rights reserved.</p>
           <p className="footer-disclaimer">
-            Not affiliated with any automaker. Data sourced from public manufacturer specifications.
+            Not affiliated with any automaker. Data comes from manufacturers and other public sources; used prices are estimates.
           </p>
         </div>
       </div>
