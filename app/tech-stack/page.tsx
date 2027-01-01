@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/slugs'
-import { DATA } from '@/lib/data'
+import { DATA, MODEL_YEAR_SPAN } from '@/lib/data'
 import Header from '@/components/Header'
 import Breadcrumb from '@/components/Breadcrumb'
 import styles from './tech-stack.module.css'
@@ -72,7 +72,7 @@ export default function TechStackPage() {
             <div className={styles.schemaBrace}>{'{'}</div>
             <SchemaLine k="details" type="DetailRow[]" comment={`${TRIM_COUNT} trims across ${VEHICLE_COUNT} vehicles, ${FIELD_COUNT} fields each`} />
             <SchemaLine k="preowned" type="PreownedRow[]" comment="pre-owned pricing, synced with details" />
-            <SchemaLine k="count_data" type="CountRow[]" comment="sales & availability by model year (2021–2027)" />
+            <SchemaLine k="count_data" type="CountRow[]" comment={`sales & availability by model year (${MODEL_YEAR_SPAN})`} />
             <SchemaLine k="count_totals" type="CountTotals" comment="annual sums" />
             <SchemaLine k="us_ev_sales" type="USEVSales" comment="market context (630K–1.3M vehicles/year)" />
             <SchemaLine k="glossary" type="GlossaryRow[]" comment="field definitions" />

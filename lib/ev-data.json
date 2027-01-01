@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-21",
+  "last_updated": "2027-01-01",
   "scope": "Scope of Car Models Analyzed: 140 trims were analyzed across seven years & 19 car models.",
   "count_note": "Notes: Six vehicles are on the Watchlist (not yet available in the US): Toyota Highlander EV, Subaru Getaway, BMW iX7, Genesis GV90, Faraday Future FX Super One, and Lexus TZ. The Tesla Model Y (3-Row) has a child-sized third row. Rivian R1S Gen1 (2022â€“2024) and Gen2 (2025+) models are both included.",
   "count_data": [
@@ -13,7 +13,8 @@
       "y2025": 0,
       "y2026": 6,
       "total": 6,
-      "y2027": 0
+      "y2027": 0,
+      "y2028": 0
     },
     {
       "model": "Kia EV9",
@@ -24,7 +25,8 @@
       "y2025": 5,
       "y2026": 8,
       "total": 25,
-      "y2027": 5
+      "y2027": 5,
+      "y2028": 0
     },
     {
       "model": "Lucid Gravity",
@@ -35,7 +37,8 @@
       "y2025": 0,
       "y2026": 3,
       "total": 6,
-      "y2027": 3
+      "y2027": 3,
+      "y2028": 0
     },
     {
       "model": "Rivian R1S",
@@ -46,7 +49,8 @@
       "y2025": 6,
       "y2026": 4,
       "total": 31,
-      "y2027": 8
+      "y2027": 8,
+      "y2028": 0
     },
     {
       "model": "Tesla Model X",
@@ -57,7 +61,8 @@
       "y2025": 6,
       "y2026": 6,
       "total": 30,
-      "y2027": 0
+      "y2027": 0,
+      "y2028": 0
     },
     {
       "model": "Tesla Model Y (3-Row)",
@@ -68,7 +73,8 @@
       "y2025": 0,
       "y2026": 1,
       "total": 1,
-      "y2027": 0
+      "y2027": 0,
+      "y2028": 0
     },
     {
       "model": "Toyota Highlander EV",
@@ -79,7 +85,8 @@
       "y2025": 0,
       "y2026": 0,
       "total": 2,
-      "y2027": 2
+      "y2027": 0,
+      "y2028": 2
     },
     {
       "model": "Volkswagen ID. Buzz",
@@ -90,7 +97,8 @@
       "y2025": 5,
       "y2026": 0,
       "total": 5,
-      "y2027": 0
+      "y2027": 0,
+      "y2028": 0
     },
     {
       "model": "VinFast VF9",
@@ -101,7 +109,8 @@
       "y2025": 3,
       "y2026": 0,
       "total": 5,
-      "y2027": 2
+      "y2027": 2,
+      "y2028": 0
     },
     {
       "model": "Volvo EX90",
@@ -112,7 +121,8 @@
       "y2025": 8,
       "y2026": 5,
       "total": 13,
-      "y2027": 0
+      "y2027": 0,
+      "y2028": 0
     },
     {
       "model": "Cadillac Escalade IQ",
@@ -123,7 +133,8 @@
       "y2025": 4,
       "y2026": 4,
       "total": 8,
-      "y2027": 0
+      "y2027": 0,
+      "y2028": 0
     },
     {
       "model": "Cadillac VISTIQ",
@@ -134,7 +145,8 @@
       "y2025": 0,
       "y2026": 4,
       "total": 8,
-      "y2027": 4
+      "y2027": 4,
+      "y2028": 0
     },
     {
       "model": "Mercedes-Benz EQS SUV",
@@ -145,7 +157,8 @@
       "y2025": 4,
       "y2026": 3,
       "total": 14,
-      "y2027": 0
+      "y2027": 0,
+      "y2028": 0
     },
     {
       "model": "Subaru Getaway",
@@ -155,8 +168,9 @@
       "y2024": 0,
       "y2025": 0,
       "y2026": 0,
-      "y2027": 1,
-      "total": 1
+      "y2027": 0,
+      "total": 1,
+      "y2028": 1
     },
     {
       "model": "BMW iX7",
@@ -167,7 +181,8 @@
       "y2025": 0,
       "y2026": 0,
       "y2027": 2,
-      "total": 2
+      "total": 2,
+      "y2028": 0
     },
     {
       "model": "Genesis GV90",
@@ -178,7 +193,8 @@
       "y2025": 0,
       "y2026": 0,
       "y2027": 1,
-      "total": 1
+      "total": 1,
+      "y2028": 0
     },
     {
       "model": "Faraday Future FX Super One",
@@ -189,7 +205,8 @@
       "y2025": 0,
       "y2026": 0,
       "y2027": 1,
-      "total": 1
+      "total": 1,
+      "y2028": 0
     },
     {
       "model": "Lexus TZ",
@@ -200,7 +217,8 @@
       "y2025": 0,
       "y2026": 0,
       "y2027": 3,
-      "total": 3
+      "total": 3,
+      "y2028": 0
     },
     {
       "model": "Tesla Model Y L",
@@ -211,7 +229,8 @@
       "y2025": 0,
       "y2026": 1,
       "y2027": 0,
-      "total": 1
+      "total": 1,
+      "y2028": 0
     },
     {
       "model": "Mercedes-Benz GLB Electric",
@@ -222,7 +241,8 @@
       "y2025": 0,
       "y2026": 0,
       "y2027": 2,
-      "total": 2
+      "total": 2,
+      "y2028": 0
     }
   ],
   "count_totals": {
@@ -232,8 +252,9 @@
     "y2024": 23,
     "y2025": 41,
     "y2026": 45,
-    "y2027": 34,
-    "total": 165
+    "y2027": 31,
+    "total": 165,
+    "y2028": 3
   },
   "us_ev_sales": {
     "note": "Total US plug-in electric vehicle (BEV + PHEV) sales by year, in thousands. Sources: Cox Automotive, Argonne National Laboratory, CleanTechnica, EIA.",
@@ -5487,11 +5508,11 @@
       "ground_clearance_in": 6.3
     },
     {
-      "name": "Toyota Highlander EV, 2027, Limited (expected)",
+      "name": "Toyota Highlander EV, 2028, Limited AWD",
       "id": "toyota-highlander-ev-2027-limited-expected",
       "vehicle": "Toyota Highlander EV",
-      "year": 2027,
-      "trim": "Limited (expected)",
+      "year": 2028,
+      "trim": "Limited AWD",
       "seats": 6,
       "drivetrain": "AWD",
       "msrp": null,
@@ -5505,8 +5526,8 @@
       "adas_hardware": null,
       "adas_hardware_gen": null,
       "adas_hardware_note": null,
-      "range_mi": 320,
-      "range_basis": "unverified",
+      "range_mi": 315,
+      "range_basis": "manufacturer_estimate",
       "hp": 338,
       "battery_kwh": 95.8,
       "onboard_ac_kw": 11,
@@ -5520,7 +5541,7 @@
       "other_displays": "",
       "audio": "JBL 11-speaker (standard on Limited)",
       "driver_profiles": "AI-powered driver profile learning (learns preferences over time)",
-      "notes": "MY2027. Officially revealed Feb 2026. On sale late 2026. NACS port. 10-80% ~30 min. Also available with 77 kWh battery (shorter range). 6-seat captain chairs standard (no bench option on Limited). Range is mfr estimate (EPA pending). MSRP TBD (~$55,000-$65,000 starting expected).",
+      "notes": "2028 model year. Sales expected to begin in early 2027. 95.8 kWh battery and AWD standard. Second-row captain's chairs standard. NACS port. DC fast charging from 10% to 80% in around 30 minutes. Range is Toyota's manufacturer estimate. MSRP will be announced closer to the on-sale date.",
       "frunk_cu_ft": null,
       "cargo_behind_3rd_cu_ft": 15.9,
       "cargo_behind_2nd_cu_ft": 45.6,
@@ -5541,11 +5562,11 @@
       "ground_clearance_in": 8
     },
     {
-      "name": "Toyota Highlander EV, 2027, XLE (expected)",
+      "name": "Toyota Highlander EV, 2028, XLE AWD",
       "id": "toyota-highlander-ev-2027-xle-expected",
       "vehicle": "Toyota Highlander EV",
-      "year": 2027,
-      "trim": "XLE (expected)",
+      "year": 2028,
+      "trim": "XLE AWD",
       "seats": 6,
       "drivetrain": "AWD",
       "msrp": null,
@@ -5559,8 +5580,8 @@
       "adas_hardware": null,
       "adas_hardware_gen": null,
       "adas_hardware_note": null,
-      "range_mi": 270,
-      "range_basis": "unverified",
+      "range_mi": 315,
+      "range_basis": "manufacturer_estimate",
       "hp": 338,
       "battery_kwh": 95.8,
       "onboard_ac_kw": 11,
@@ -5574,7 +5595,7 @@
       "other_displays": "",
       "audio": "6 speakers (standard); JBL 11-speaker available",
       "driver_profiles": "AI-powered driver profile learning (learns preferences over time)",
-      "notes": "MY2027. Officially revealed Feb 2026. On sale late 2026. NACS port. 10-80% ~30 min. Also available with 77 kWh battery (shorter range). 6-seat captain chairs standard. 7-seat bench option available on XLE AWD. Range is mfr estimate (EPA pending). MSRP TBD (~$55,000-$65,000 starting expected).",
+      "notes": "2028 model year. Sales of this 95.8 kWh AWD version expected to begin in early 2027. XLE AWD also comes with a 77.0 kWh battery (270 miles). XLE FWD has the 77.0 kWh battery, 287 miles and 221 hp, and is expected in mid-2027. Second-row captain's chairs standard, bench seat available on XLE AWD. NACS port. DC fast charging from 10% to 80% in around 30 minutes. Range is Toyota's manufacturer estimate. MSRP will be announced closer to the on-sale date.",
       "frunk_cu_ft": null,
       "cargo_behind_3rd_cu_ft": 15.9,
       "cargo_behind_2nd_cu_ft": 45.6,
@@ -5865,10 +5886,10 @@
       "ground_clearance_in": 7.1
     },
     {
-      "name": "Subaru Getaway, 2027, Premium",
+      "name": "Subaru Getaway, 2028, Premium",
       "id": "subaru-getaway-2027-premium",
       "vehicle": "Subaru Getaway",
-      "year": 2027,
+      "year": 2028,
       "trim": "Premium",
       "seats": 7,
       "drivetrain": "AWD",
@@ -5885,7 +5906,7 @@
       "adas_hardware_note": null,
       "range_mi": 300,
       "range_basis": "unverified",
-      "hp": 420,
+      "hp": 418,
       "battery_kwh": 95.8,
       "onboard_ac_kw": null,
       "l2_10_100": null,
@@ -5898,7 +5919,7 @@
       "other_displays": "",
       "audio": "6 speakers (base); Harman Kardon on Touring",
       "driver_profiles": "TBD",
-      "notes": "Shares Toyota Highlander EV platform. Built at Toyota Georgetown, KY. Expected Q4 2026 or Q1 2027 deliveries. ~77/95.8 kWh battery options, ~320 mi range, AWD expected. ~0,000-5,000 starting. No official Subaru announcement with specs yet.",
+      "notes": "2028 model year, revealed at the 2026 New York International Auto Show. Up to approximately 300-mile range. MSRP currently not available.",
       "frunk_cu_ft": null,
       "cargo_behind_3rd_cu_ft": 15.9,
       "cargo_behind_2nd_cu_ft": 45.6,
