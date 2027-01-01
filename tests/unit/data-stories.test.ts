@@ -4,6 +4,7 @@ import {
   bestValueTrims,
   choiceDek,
   choiceHeadline,
+  choiceSpan,
   comparisonExclusions,
   costPerMileHeadline,
   dataYear,
@@ -81,8 +82,21 @@ describe('choice: trims by model year', () => {
   })
   it('leaves out model years after the data year', () => expect(ys.map((y) => y.year)).toEqual([2021, 2022]))
   it('names model years in the headline', () =>
-    expect(choiceHeadline(rows)).toBe('Model year 2021 offered two trims. Model year 2022 offered two.'))
-  it('builds the dek from the same population', () => expect(choiceDek(rows)).toMatch(/^In 2021 every one of them was a Tesla Model X\. /))
+    expect(choiceHeadline(rows)).toBe('In model year 2021, buyers had two trims to choose from. In 2022, they had two.'))
+  it('builds the dek from the same population', () => expect(choiceDek(rows)).toMatch(/^The only model in 2021 was the Tesla Model X\./))
+  describe('a data year that is still filling up', () => {
+    const year = (y: number, count: number) =>
+      Array.from({ length: count }, (_, i) => row({ vehicle: 'Kia EV9', year: y, trim: `t${i}` }))
+    const filling = [...year(dataYear - 2, 2), ...year(dataYear - 1, 5), ...year(dataYear, 3)]
+    it('does not read as a drop in the headline', () =>
+      expect(choiceHeadline(filling)).toBe(`In model year ${dataYear - 2}, buyers had two trims to choose from. In ${dataYear - 1}, they had five.`))
+    it('is reported as "so far" in the dek', () => expect(choiceDek(filling)).toContain(`Model year ${dataYear} has three so far.`))
+    it('takes the headline once it passes the year before', () => {
+      const full = [...year(dataYear - 2, 2), ...year(dataYear - 1, 5), ...year(dataYear, 6)]
+      expect(choiceSpan(full)).toMatchObject({ last: { year: dataYear }, soFar: null })
+      expect(choiceDek(full)).toContain(`The biggest jump came in ${dataYear - 1}, from two trims to five.`)
+    })
+  })
   it('returns null with fewer than two years', () => expect(choiceHeadline(rows.slice(0, 1))).toBeNull())
 })
 
@@ -101,13 +115,17 @@ describe('price, range and value use the comparison set', () => {
       { vehicle: 'Kia EV9', low: 60000, high: 70000 },
       { vehicle: 'Rivian R1S', low: 77000, high: 77000 },
     ]))
-  it('price headline counts comparison-set models', () => expect(priceHeadline(rows)).toBe('Only one model starts under $65,000.'))
+  it('price headline counts comparison-set models', () => expect(priceHeadline(rows)).toBe('One of the two models we compare starts under $65,000 with all-wheel drive.'))
+  it('price headline handles none under the threshold', () => {
+    const dear = [row({ vehicle: 'A', trim: 'a', msrp: 80000 }), row({ vehicle: 'B', trim: 'b', msrp: 90000 })]
+    expect(priceHeadline(dear)).toBe('None of the two models we compare start under $65,000 with all-wheel drive.')
+  })
   it('value picks AWD trims only', () => expect(bestValueTrims(rows).map((v) => v.trim)).toEqual(['Dual', 'Wind AWD']))
   it('value headline', () =>
-    expect(costPerMileHeadline(rows)).toBe('A mile of range costs $188 in the Rivian R1S, and $214 in the Kia EV9.'))
+    expect(costPerMileHeadline(rows)).toBe('A mile of range costs $188 in the Rivian R1S and $214 in the Kia EV9.'))
   it('lists what was left out, and why', () =>
     expect(comparisonExclusions(rows)).toBe(
-      'Left out: RWD trims; Tesla Model Y (3-Row), 26.5 in; VinFast VF9, legroom not published.',
+      'Left out: RWD trims; Tesla Model Y (3-Row), 26.5 inches; VinFast VF9, legroom not published.',
     ))
   it('range headline splits at the price where range jumps', () => {
     const r2 = [
@@ -116,14 +134,14 @@ describe('price, range and value use the comparison set', () => {
       row({ vehicle: 'C', trim: 'c', msrp: 95000, range_mi: 410 }),
       row({ vehicle: 'D', trim: 'd', msrp: 120000, range_mi: 460 }),
     ]
-    expect(rangeHeadline(r2)).toBe("Under $90,000, no model's best-value trim tops 320 miles. Above it, each one gets at least 410.")
+    expect(rangeHeadline(r2)).toBe('No best-value trim under $90,000 is rated above 320 miles. From $90,000 up, each gets at least 410.')
   })
   it('range split is null when it does not hold, so the chart draws no line', () => {
     expect(rangeSplit(rows)).toBeNull()
     expect(rangeSplit([row({ vehicle: 'A', trim: 'a', msrp: 60000, range_mi: 300 }), row({ vehicle: 'C', trim: 'c', msrp: 95000, range_mi: 410 })])).toEqual({ maxBelow: 300, minAbove: 410 })
   })
   it('range headline falls back when the split does not hold', () =>
-    expect(rangeHeadline(rows)).toBe("Among each model's best-value trim, the longest range is 410 miles, in the Rivian R1S."))
+    expect(rangeHeadline(rows)).toBe('The Rivian R1S goes farthest among best-value trims: 410 miles.'))
   it('range dek no longer claims range ignores price', () => expect(rangeDek(rows)).not.toMatch(/whatever they cost/))
   it('every builder returns null, never throws, with no eligible rows', () => {
     const none = [rows[0], rows[1]]
@@ -157,7 +175,7 @@ describe('used: best new vs best used cost per mile', () => {
     expect(u.find((x) => x.vehicle === 'Rivian R1S')).toMatchObject({ newBest: null, newLabel: 'no new trim in this comparison' }))
   it('sorts by used cost', () => expect(u.map((x) => x.used.perMile)).toEqual([...u.map((x) => x.used.perMile)].sort((a, b) => a - b)))
   it('headline names the model with the biggest gap', () =>
-    expect(usedHeadline(rows)).toBe('The best-value used Kia EV9 costs $118 per mile of range. The best-value new one, $225.'))
+    expect(usedHeadline(rows)).toBe('A mile of range costs $225 in the best-value new Kia EV9 and about $118 in the best-value used one.'))
   it('returns null with no model that has both', () => expect(usedHeadline(rows.slice(3, 4))).toBeNull())
   it('the chart highlight and the headline name the same model', () => {
     expect(usedHighlight(rows)?.vehicle).toBe('Kia EV9')
@@ -208,7 +226,7 @@ describe('keeps: used price as a share of a sourced original MSRP', () => {
   it('extends the axis past 100% when a model year sells above sticker', () => expect(k.axisMax).toBe(125))
   it('counts coverage over distinct used trims', () => expect([k.covered, k.total]).toEqual([5, 8]))
   it('headline uses the model with the most years, oldest year', () =>
-    expect(keepsHeadline(k)).toBe('Used, a 2023 Mercedes-Benz EQS SUV is estimated at about 45% of its MSRP on record for that model year (median of two trims).'))
+    expect(keepsHeadline(k)).toBe('A used 2023 Mercedes-Benz EQS SUV is worth an estimated 45% of its MSRP on record (median of two trims).'))
   it('uses a sourced seat layout when an unsourced sibling sorts first', () => {
     const a = row({ vehicle: 'Volvo EX90', year: 2024, trim: 'Plus', id: 'aaa-6s', availability: 'used_only', msrp_status: 'historical', msrp: 80000, ...used(40000) })
     const b = row({ vehicle: 'Volvo EX90', year: 2024, trim: 'Plus', id: 'zzz-7s', availability: 'used_only', msrp_status: 'historical', msrp: 80000, ...used(40000) })
@@ -244,7 +262,7 @@ describe('third row: legroom against cargo', () => {
   it('lists N/A as no third row', () => expect(t.noThirdRow).toEqual(['Example Two-Row']))
   it('headline is scoped to plotted models', () =>
     expect(thirdRowHeadline(t)).toBe(
-      'Of the models we plot, the Volkswagen ID. Buzz has the most third-row legroom, 10 in more than the next. The Mercedes-Benz EQS SUV has the least cargo space behind its third row.',
+      'Of the models we plot, the Volkswagen ID. Buzz has the most third-row legroom, by 10 inches. The Mercedes-Benz EQS SUV has the least cargo space behind its third row.',
     ))
   it('headline and chart share one selection', () => {
     const h = thirdRowHighlights(t)

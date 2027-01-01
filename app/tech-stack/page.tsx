@@ -28,7 +28,7 @@ export default function TechStackPage() {
 
         <h1 className="section-title">Tech Stack &amp; Data Pipeline</h1>
         <p className={styles.subtitle}>
-          How we built and maintain a comprehensive comparison platform for 3-row electric SUVs — from live research to production deployment.
+          How this site is built, and how its data is collected, checked and published.
         </p>
 
         {/* ── TOC ── */}
@@ -50,8 +50,8 @@ export default function TechStackPage() {
           <div className={styles.sectionNum}>01</div>
           <h2>Tech Stack</h2>
           <div className={styles.techGrid}>
-            <TechCard label="Framework" value="Next.js 14" detail="App Router with TypeScript. Server & client components, URL-driven filter state via useSearchParams()." />
-            <TechCard label="Language" value="TypeScript 5" detail="Typed interfaces for every data shape — DetailRow, PreownedRow, CountRow, GlossaryRow, and more." />
+            <TechCard label="Framework" value="Next.js 16" detail="App Router with TypeScript. Server & client components, URL-driven filter state via useSearchParams()." />
+            <TechCard label="Language" value="TypeScript 5" detail="Typed interfaces for every data shape: DetailRow, CountRow, GlossaryRow and more." />
             <TechCard label="Styling" value="Custom CSS" detail="CSS variables for dark/light theming. DM Sans + JetBrains Mono fonts. Responsive dual-render pattern." />
             <TechCard label="Visualization" value="Chart.js" detail="Chart.js with react-chartjs-2 for every chart — bar, line, mixed, and the Explore scatter with a custom quadrant plugin." />
             <TechCard label="Deployment" value="Vercel" detail="Zero-config deploys from Git. HSTS, X-Frame-Options: DENY, strict referrer policy, permissions restrictions." />
@@ -71,7 +71,6 @@ export default function TechStackPage() {
           <div className={styles.schemaBlock}>
             <div className={styles.schemaBrace}>{'{'}</div>
             <SchemaLine k="details" type="DetailRow[]" comment={`${TRIM_COUNT} trims across ${VEHICLE_COUNT} vehicles, ${FIELD_COUNT} fields each`} />
-            <SchemaLine k="preowned" type="PreownedRow[]" comment="pre-owned pricing, synced with details" />
             <SchemaLine k="count_data" type="CountRow[]" comment={`sales & availability by model year (${MODEL_YEAR_SPAN})`} />
             <SchemaLine k="count_totals" type="CountTotals" comment="annual sums" />
             <SchemaLine k="us_ev_sales" type="USEVSales" comment="market context (630K–1.3M vehicles/year)" />
@@ -149,11 +148,11 @@ export default function TechStackPage() {
 
           <div className={styles.pipeline}>
             <PipelineStep label="Weekly Used-Price Repricing" desc="Every Monday a script reads CarGurus price trends per vehicle and model year. A group is repriced when its average has moved 3% or more since the last reprice; moves over 15% are held for review. The change merges automatically once validation passes." />
-            <PipelineStep label="Weekly Data Watch" desc="A second script checks every stored range against the EPA vehicle file, correcting it where an earlier EPA match shows which variant the trim is, and watches manufacturer and Car and Driver pages for price changes." />
+            <PipelineStep label="Weekly Data Watch" desc="A second script checks every stored range against the EPA vehicle file, sends any mismatch to the inbox, and watches manufacturer and Car and Driver pages for price changes." />
             <PipelineStep label="Data Inbox" desc="Whatever the scripts can't settle on their own lands in one inbox: a large price move, a range EPA disagrees with, a price page that changed." />
             <PipelineStep label="Data Agent" desc="Claude Code runs unattended after the watch and once a month for a full pass: it researches each inbox item, adds new model years when manufacturers publish prices, and records a source for every value. Items it can't confirm are set aside, never guessed." />
             <PipelineStep label="Review" desc="The agent's changes arrive as a pull request that a person reviews. Rule-based script changes merge on their own." />
-            <PipelineStep label="Validation" desc="Required fields, numeric sanity ranges, count totals, details↔preowned sync, provenance entries, unit tests and a full production build run before anything merges." />
+            <PipelineStep label="Validation" desc="Required fields, numeric sanity ranges, count totals, provenance entries, unit tests and a full production build run before anything merges." />
             <PipelineStep label="Deploy & Backup" desc="Vercel deploys on merge. A Claude Sheet keeps a browsable backup of every table, including the sources." last />
           </div>
         </section>
@@ -202,7 +201,7 @@ export default function TechStackPage() {
                 <tr>
                   <td className={styles.cellCmd}>/validate</td>
                   <td>Read-only integrity check</td>
-                  <td>Required fields, OTD consistency, numeric ranges, count totals, array sync, TypeScript build.</td>
+                  <td>Required fields, OTD consistency, numeric ranges, count totals.</td>
                 </tr>
                 <tr>
                   <td className={styles.cellCmd}>/add-field</td>
@@ -226,7 +225,6 @@ export default function TechStackPage() {
           <ul className={styles.guardrails}>
             <li><strong>Never hardcode counts.</strong> Vehicle and trim counts are always derived from DATA at runtime — no hardcoded numbers anywhere.</li>
             <li><strong>Protected fields.</strong> Seats, cargo dimensions (behind 3rd/2nd/1st row), fold-flat, and cargo floor width are never auto-modified.</li>
-            <li><strong>Array sync.</strong> The details and preowned arrays must stay in sync: same vehicle names, matching preowned_range values.</li>
             <li><strong>OTD is computed, never stored.</strong> Out-the-door prices are worked out from MSRP, destination and used-price ranges when the data loads, so they can&apos;t drift.</li>
             <li><strong>No source, no change.</strong> Every researched value records the page it came from, the date and a quote. A source that can&apos;t be reached changes nothing.</li>
             <li><strong>Count totals.</strong> Year-column sums in count_data are reconciled against count_totals after every vehicle add or remove.</li>
@@ -242,8 +240,6 @@ export default function TechStackPage() {
           <div className={styles.techGrid}>
             <TechCard label="Hosting" value="Vercel" detail="Auto-deploys from Git on push. Domain: threerowev.com." />
             <TechCard label="Data Backup" value="Claude Sheets" detail="Every table, including sources and used-price baselines, in a browsable spreadsheet refreshed with /sync-sheet." />
-            <TechCard label="AI Integration" value="Claude API" detail="News endpoint (currently paused) proxies to Claude with web_search tool for live EV news summaries." />
-            <TechCard label="Monetization" value="Amazon Associates" detail="Context-aware affiliate links: charging adapters matched to NACS/CCS, portable chargers, accessories." />
             <TechCard label="Email" value="Cloudflare Routing" detail="contact@threerowev.com routes to Gmail via Cloudflare email routing." />
             <TechCard label="Security" value="Hardened Headers" detail="HSTS with preload, X-Frame-Options: DENY, strict referrer policy, camera/mic/geo blocked." />
           </div>

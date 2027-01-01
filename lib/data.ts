@@ -222,7 +222,7 @@ export const GOODBYELIST_VEHICLES: { vehicle: string; summary: string; years?: s
   {
     vehicle: 'Tesla Model X',
     years: '2015–2026',
-    summary: 'Tesla ended Model X production and custom orders in April 2026, and the last new cars have sold. It closes the book on the original 3-row electric SUV; used prices stay in the comparison.',
+    summary: 'Tesla ended Model X production and custom orders in April 2026, and the last new cars have sold. Used prices stay in the comparison.',
   },
 ]
 

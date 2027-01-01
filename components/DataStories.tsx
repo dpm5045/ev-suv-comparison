@@ -14,6 +14,8 @@ import {
   bestValueTrims,
   choiceDek,
   choiceHeadline,
+  choiceSpan,
+  COMPARISON_SET_LABEL,
   comparisonExclusions,
   COST_PER_MILE_DEK,
   costPerMileHeadline,
@@ -84,17 +86,17 @@ export interface StoryNumber {
 
 /* ── Choice (two column charts) ── */
 
-function ColumnChart({ title, values }: { title: string; values: { year: number; value: number }[] }) {
+function ColumnChart({ title, values, hiYears }: { title: string; values: { year: number; value: number }[]; hiYears: number[] }) {
   const max = Math.max(...values.map((v) => v.value), 1)
   return (
     <div className="ds-colchart">
       <div className="ds-chart-title">{title}</div>
       <div className="ds-cols" style={{ gridTemplateColumns: `repeat(${values.length}, minmax(0, 1fr))` }}>
-        {values.map((v, i) => (
+        {values.map((v) => (
           <div key={v.year} className="ds-col" title={`${v.year}: ${v.value}`}>
             <span className="ds-col-value">{v.value}</span>
             <div
-              className={`ds-col-bar${i === 0 || i === values.length - 1 ? ' ds-mark--hi' : ''}`}
+              className={`ds-col-bar${hiYears.includes(v.year) ? ' ds-mark--hi' : ''}`}
               style={{ height: pct((v.value / max) * 100) }}
             />
           </div>
@@ -111,19 +113,19 @@ function ColumnChart({ title, values }: { title: string; values: { year: number;
 
 export function ChoiceStory({ n }: StoryNumber) {
   const ys = trimsByYear()
-  const first = ys[0]
-  const last = ys[ys.length - 1]
+  const { first, last, soFar } = choiceSpan()!
+  const hiYears = [first.year, last.year]
   return (
     <Story
       kicker={`${n} · Choice`}
       headline={choiceHeadline()!}
       dek={choiceDek()!}
       source="Source: 3RowEV dataset. Counts US-market trims with three rows by model year; seat layouts of the same trim count once. Includes trims no longer sold new; announced models are on the News Radar."
-      label={`Column charts: trims offered grew from ${first.trims} in model year ${first.year} to ${last.trims} in ${last.year}; models from ${first.models} to ${last.models}.`}
+      label={`Column charts: trims offered grew from ${first.trims} in model year ${first.year} to ${last.trims} in ${last.year}; models from ${first.models} to ${last.models}.${soFar ? ` Model year ${soFar.year} has ${soFar.trims} trims and ${soFar.models} models so far.` : ''}`}
     >
       <div className="ds-colcharts">
-        <ColumnChart title="Trims offered, by model year" values={ys.map((y) => ({ year: y.year, value: y.trims }))} />
-        <ColumnChart title="Models offered, by model year" values={ys.map((y) => ({ year: y.year, value: y.models }))} />
+        <ColumnChart title="Trims offered, by model year" values={ys.map((y) => ({ year: y.year, value: y.trims }))} hiYears={hiYears} />
+        <ColumnChart title="Models offered, by model year" values={ys.map((y) => ({ year: y.year, value: y.models }))} hiYears={hiYears} />
       </div>
     </Story>
   )
@@ -145,7 +147,7 @@ export function PriceStory({ n }: StoryNumber) {
       kicker={`${n} · Price`}
       headline={priceHeadline()!}
       dek={priceDek()!}
-      source={`Source: 3RowEV dataset, model years ${recentYearsLabel()}, AWD trims with at least ${MIN_THIRD_ROW_LEGROOM_IN} in of third-row legroom. MSRP excludes destination. Highlighted: models starting under ${dollars(PRICE_THRESHOLD)}.${leftOut()}`}
+      source={`Source: 3RowEV dataset, model years ${recentYearsLabel()}, ${COMPARISON_SET_LABEL}. MSRP excludes destination. Highlighted: models starting under ${dollars(PRICE_THRESHOLD)}.${leftOut()}`}
       label={`Range bars of MSRP for ${rows.length} models, from ${dollarsK(rows[0].low)} to ${dollarsK(top)}.`}
     >
       <div className="ds-scroll">
@@ -224,7 +226,7 @@ export function RangeStory({ n }: StoryNumber) {
       kicker={`${n} · Range`}
       headline={rangeHeadline()!}
       dek={rangeDek()!}
-      source={`Vertical axis: rated range in miles. One dot per model, plotted at its best-value AWD trim with at least ${MIN_THIRD_ROW_LEGROOM_IN} in of third-row legroom. Source: 3RowEV dataset, model years ${recentYearsLabel()}.${leftOut()}`}
+      source={`Vertical axis: rated range in miles. One dot per model, plotted at its best-value AWD trim with at least ${MIN_THIRD_ROW_LEGROOM_IN} inches of third-row legroom. Source: 3RowEV dataset, model years ${recentYearsLabel()}.${leftOut()}`}
       label={`Scatter plot of range against MSRP for ${pts.length} models; ${pts.filter((p) => p.range >= RANGE_BAND[0] && p.range <= RANGE_BAND[1]).length} sit between ${RANGE_BAND[0]} and ${RANGE_BAND[1]} miles.`}
     >
       <div className="ds-scatter">
@@ -401,7 +403,7 @@ export function UsedChart() {
 }
 
 export const usedSource = () =>
-  `Used prices are our estimated ranges for each trim, scaled weekly to CarGurus market averages where CarGurus tracks that model year; each dot uses the middle of the range. Range is the rating when new, before any battery wear. New: MSRP excludes destination. AWD trims with at least ${MIN_THIRD_ROW_LEGROOM_IN} in of third-row legroom.${leftOut()}`
+  `Used prices are our estimates for each trim, scaled weekly to CarGurus market averages where CarGurus tracks that model year; each dot marks the middle of the price range. Driving range is the rating when new, before any battery wear. MSRP excludes destination. Covers ${COMPARISON_SET_LABEL}.${leftOut()}`
 
 export function UsedStory({ n }: StoryNumber) {
   const rows = usedVsNew()
@@ -411,7 +413,7 @@ export function UsedStory({ n }: StoryNumber) {
       headline={usedHeadline()!}
       dek={USED_DEK}
       source={usedSource()}
-      label={`Dumbbell chart of cost per mile of range for ${rows.length} models, best used trim against best new trim.`}
+      label={`Dumbbell chart of cost per mile of range for ${rows.length} models, best new trim against best used trim.`}
     >
       <UsedChart />
     </Story>

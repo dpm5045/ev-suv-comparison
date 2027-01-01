@@ -8,7 +8,7 @@ const CHARGING_STANDARDS = [
   {
     abbr: 'NACS',
     name: 'North American Charging Standard',
-    detail: 'Originally developed by Tesla and opened to the industry in 2022. NACS uses a compact, lightweight connector and is the native port on all Tesla vehicles. Starting in 2025, most major automakers are adopting NACS as their standard connector for new models, giving access to Tesla\u2019s Supercharger network without an adapter.',
+    detail: 'Originally developed by Tesla and opened to the industry in 2022. NACS uses a compact, lightweight connector and is the native port on all Tesla vehicles. Most major automakers began adopting it for new models in 2025, which gives access to Tesla\u2019s Supercharger network without an adapter.',
   },
   {
     abbr: 'CCS1',
@@ -87,7 +87,7 @@ const GLOSSARY_SECTIONS: { title: string; fields: string[]; extra?: 'self-drivin
   },
   {
     title: 'Self-Driving',
-    fields: ['Self Driving', 'SAE Level', 'Self Driving Tier'],
+    fields: ['Self Driving', 'SAE Level', 'Self Driving Tier', 'Driver-Assist Hardware'],
     extra: 'self-driving',
   },
   {
@@ -123,7 +123,7 @@ export default function GlossaryTab() {
   return (
     <>
       <PageHeader eyebrow="Reference" title="Glossary">
-        Definitions, charging standards, and notation used throughout the comparison tables. Click a section to expand.
+        What the specs, charging standards and abbreviations in the comparison tables mean. Click a section to open it.
       </PageHeader>
 
       <div className="glossary-accordions">
@@ -144,7 +144,7 @@ export default function GlossaryTab() {
                   {section.extra === 'self-driving' && (
                     <>
                       <p className="section-desc" style={{ marginBottom: '1rem' }}>
-                        The SAE J3016 standard defines six levels of driving automation (0–5). Every vehicle in our dataset is Level 2 — but there&apos;s a wide range of capability within that level. We use a four-tier system to distinguish them.
+                        The SAE J3016 standard defines six levels of driving automation (0–5). Every vehicle in our dataset is Level 2, but cars within that level differ widely in what they can do, so we sort them into four tiers.
                       </p>
                       <div className="glossary-items">
                         <div style={{ marginBottom: '1rem', fontWeight: 600, color: 'var(--text-muted)', fontSize: 13, letterSpacing: '0.05em' }}>SAE AUTOMATION LEVELS</div>
@@ -176,7 +176,7 @@ export default function GlossaryTab() {
                   {section.extra === 'charging' && (
                     <>
                       <p className="section-desc" style={{ marginBottom: '1rem' }}>
-                        EV charging has its own alphabet soup. Here&apos;s what each acronym means and why it matters.
+                        What each charging acronym means, and why it matters.
                       </p>
                       <div className="glossary-items">
                         <div style={{ marginBottom: '1rem', fontWeight: 600, color: 'var(--text-muted)', fontSize: 13, letterSpacing: '0.05em' }}>CHARGING STANDARDS</div>

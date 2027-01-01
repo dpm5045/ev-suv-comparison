@@ -514,8 +514,8 @@ export default function DataExplorer() {
     <div className="explorer">
       <h2 className="ds-headline">Plot any two specs against each other.</h2>
       <p className="ds-dek">
-        Interactive scatter plot of {allData.length} trims across {vehicles.length} vehicles.
-        Use the filters and axis selectors below to explore the data.
+        {allData.length} trims across {vehicles.length} vehicles. Choose what goes on each axis, then filter by
+        vehicle, year, seats, drivetrain or range.
       </p>
 
       {/* Filter row */}
@@ -656,7 +656,7 @@ export default function DataExplorer() {
         )}
 
         <p className="explorer-chart-note">
-          Dashed lines show the median. Quadrant labels indicate relative value based on whether higher or lower is better for each metric.
+          Dashed lines mark the medians. Corner labels take into account whether higher or lower is better for each spec.
         </p>
       </div>
     </div>

@@ -54,7 +54,7 @@ export const WATCHLIST_META: Record<string, WatchMeta> = {
     status: 'revealed',
     window: [1, 2],
     windowLabel: 'Early 2027, front-wheel drive mid-2027',
-    blurb: 'The Highlander goes fully electric. XLE and Limited, two battery sizes, NACS port.',
+    blurb: 'An all-electric Highlander in XLE and Limited trims, with two battery sizes and a NACS port.',
   },
   'Subaru Getaway': {
     make: 'Subaru',
@@ -70,7 +70,7 @@ export const WATCHLIST_META: Record<string, WatchMeta> = {
     status: 'revealed',
     window: [1, 3],
     windowLabel: 'US arrival during 2027, date not set',
-    blurb: 'The flagship, with the largest battery in the Hyundai group and coach doors on the Neolun.',
+    blurb: 'Genesis’s flagship. It has the largest battery in the Hyundai group, and the Neolun version gets rear-hinged coach doors.',
   },
   'BMW iX7': {
     make: 'BMW',
@@ -87,15 +87,15 @@ export const WATCHLIST_META: Record<string, WatchMeta> = {
     status: 'revealed',
     window: [0, 1],
     windowLabel: 'On sale fall 2026',
-    blurb: 'The compact GLB goes electric. Seven seats are an option, and the third row is for occasional use.',
+    blurb: 'An electric version of the compact GLB. Seven seats are an option, and the third row is for occasional use.',
   },
   'Faraday Future FX Super One': {
     make: 'Faraday Future',
     model: 'FX Super One',
     status: 'uncertain',
     window: null,
-    windowLabel: 'Program re-planned around an 800V build · no firm US date',
-    blurb: 'A three-row electric van. The original program was paused and deliveries now depend on financing.',
+    windowLabel: 'Redesigned around an 800-volt system · no firm US date',
+    blurb: 'A three-row electric van. The original program was paused, and deliveries now depend on financing.',
   },
 }
 
@@ -113,15 +113,15 @@ export const MODEL_YEAR_NEWS: ModelYearNews[] = [
     vehicle: 'Kia EV9',
     year: 2027,
     tag: 'Announced Oct 27',
-    headline: 'Nightfall styling goes standard, and the Land gets a big torque bump.',
-    bullets: ['Land torque rises to 516 lb-ft', 'Base price up just $90', 'Wolf Gray paint added'],
+    headline: 'Nightfall styling becomes standard, and the Land trim gains torque.',
+    bullets: ['Land torque rises to 516 lb-ft', 'Base price rises $90', 'Wolf Gray paint added'],
   },
   {
     vehicle: 'Rivian R1S',
     year: 2027,
     tag: 'New trim names',
     headline: 'Captain’s chairs arrive, and the lineup is now Premium, Performance and Quad.',
-    bullets: ['Six-seat layout with a center pass-through', 'Quad makes 1,025 hp', 'Up to 410 miles with Long Range'],
+    bullets: ['Six-seat layout with an aisle between the second-row chairs', 'Quad makes 1,025 hp', 'Up to 410 miles with Long Range'],
   },
   {
     vehicle: 'Lucid Gravity',

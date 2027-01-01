@@ -2,7 +2,7 @@
   "schema_version": 2,
   "last_updated": "2027-01-01",
   "scope": "Scope of Car Models Analyzed: 140 trims were analyzed across seven years & 19 car models.",
-  "count_note": "Notes: Six vehicles are on the Watchlist (not yet available in the US): Toyota Highlander EV, Subaru Getaway, BMW iX7, Genesis GV90, Faraday Future FX Super One, and Lexus TZ. The Tesla Model Y (3-Row) has a child-sized third row. Rivian R1S Gen1 (2022â€“2024) and Gen2 (2025+) models are both included.",
+  "count_note": "Notes: Six vehicles are on the Watchlist (not yet available in the US): Toyota Highlander EV, Subaru Getaway, BMW iX7, Genesis GV90, Faraday Future FX Super One, and Lexus TZ. The Tesla Model Y (3-Row) has a child-sized third row. Rivian R1S Gen1 (2022–2024) and Gen2 (2025+) models are both included.",
   "count_data": [
     {
       "model": "Hyundai IONIQ 9",
@@ -9199,7 +9199,7 @@
     {
       "field": "Drivetrain",
       "meaning": "Drive layout and motor configuration",
-      "notes": "RWD (Rear-Wheel Drive) sends power to the rear wheels only â€” typically the most efficient layout with the longest range. AWD (All-Wheel Drive) uses two or more motors to power both axles, offering better traction, faster acceleration, and improved regen braking on both axles, at the cost of slightly reduced range. Tri-Motor AWD adds a third motor for even more power and torque distribution."
+      "notes": "RWD (Rear-Wheel Drive) sends power to the rear wheels only — typically the most efficient layout with the longest range. AWD (All-Wheel Drive) uses two or more motors to power both axles, offering better traction, faster acceleration, and improved regen braking on both axles, at the cost of slightly reduced range. Tri-Motor AWD adds a third motor for even more power and torque distribution."
     },
     {
       "field": "MSRP ($)",
@@ -9223,7 +9223,7 @@
     },
     {
       "field": "SAE Level",
-      "meaning": "SAE J3016 driving automation level (0â€“5)",
+      "meaning": "SAE J3016 driving automation level (0–5)",
       "notes": "Level 0 = no automation. Level 1 = one function automated (cruise OR lane keep). Level 2 = steering + speed automated but driver must supervise at all times. Level 3 = car drives in specific conditions, driver can look away. Level 4 = car drives itself in defined areas, no human needed. Level 5 = full automation everywhere. All vehicles in our dataset are currently Level 2."
     },
     {
@@ -9239,7 +9239,7 @@
     {
       "field": "EPA/Est Range (mi)",
       "meaning": "EPA-rated or estimated driving range in miles",
-      "notes": "Uses EPA range where available; otherwise estimated / reported range if EPA data is not yet available. Real-world range is typically 15â€“25% lower than the EPA number, especially in cold weather, at highway speeds, or with heavy cargo and climate control use."
+      "notes": "Uses EPA range where available; otherwise estimated / reported range if EPA data is not yet available. Real-world range is typically 15–25% lower than the EPA number, especially in cold weather, at highway speeds, or with heavy cargo and climate control use."
     },
     {
       "field": "Horsepower (hp)",
@@ -9257,9 +9257,9 @@
       "notes": "Shows the car's AC charging hardware capability, which affects home / Level 2 charging speed."
     },
     {
-      "field": "L2 10â€“80% (hrs.)",
+      "field": "L2 10–80% (hrs.)",
       "meaning": "Estimated Level 2 charging time from 10% to 80% in number of hours",
-      "notes": "Derived estimate for the more practical 10%â€“80% AC charging window."
+      "notes": "Derived estimate for the more practical 10%–80% AC charging window."
     },
     {
       "field": "Charging Type",
@@ -9304,7 +9304,7 @@
     {
       "field": "Frunk Volume (cu ft)",
       "meaning": "The cargo capacity of the front trunk (frunk), measured in cubic feet.",
-      "notes": "A storage compartment under the front hood, made possible by the absence of a combustion engine. Size varies widely â€” from minimal (1â€“2 cu ft) to large enough for a carry-on suitcase (11+ cu ft)."
+      "notes": "A storage compartment under the front hood, made possible by the absence of a combustion engine. Size varies widely — from minimal (1–2 cu ft) to large enough for a carry-on suitcase (11+ cu ft)."
     },
     {
       "field": "Behind 3rd Row (cu ft)",
@@ -9352,7 +9352,7 @@
       "notes": "Peak rate achievable at compatible stations (e.g., Supercharger, EA). Actual speed depends on battery state-of-charge and temperature."
     },
     {
-      "field": "DC Fast Charge 10â€“80%",
+      "field": "DC Fast Charge 10–80%",
       "meaning": "Time to charge from 10% to 80% on a DC fast charger (minutes)",
       "notes": "Measured at or near the vehicle's peak charging rate. Real-world times may vary."
     },
@@ -9397,7 +9397,7 @@
       "notes": "Electric motors deliver peak torque instantly. Relevant for towing and acceleration."
     },
     {
-      "field": "0â€“60 mph",
+      "field": "0–60 mph",
       "meaning": "Time to accelerate from 0 to 60 miles per hour (seconds)",
       "notes": "Manufacturer-claimed or independently tested. Lower is faster."
     }
