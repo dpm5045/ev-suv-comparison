@@ -5,10 +5,11 @@ import Link from 'next/link'
 import type { TabId } from './Header'
 
 const TABS: { id: TabId; label: string; href: string }[] = [
-  { id: 'watchlist', label: 'News Radar', href: '/news-radar' },
+  { id: 'guide', label: 'Buyer’s Guide', href: '/buying-guide' },
   { id: 'specselect', label: 'Spec & Select', href: '/spec-select' },
   { id: 'sidebyside', label: 'Side-by-Side', href: '/side-by-side' },
-  { id: 'guide', label: 'Buying Guide', href: '/buying-guide' },
+  // The two outside-analysis pages sit together
+  { id: 'watchlist', label: 'News Radar', href: '/news-radar' },
   { id: 'data', label: 'Market Insights', href: '/market-insights' },
   { id: 'glossary', label: 'Glossary', href: '/glossary' },
 ]

@@ -39,6 +39,21 @@ for (const [device, size] of [['desktop', { width: 1280, height: 900 }], ['phone
   }
 }
 
+for (const [width, height] of [[1280, 720], [375, 667]]) {
+  test(`Next is in view on arrival at every step (${width}x${height})`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await ready(page, '/buying-guide')
+    for (const [name, step] of [['Next: your life', 2], ['Next: charging', 3], ['Next: real cost', 4], ['See the one', 5], ['Go get it', 6]] as const) {
+      const next = page.locator('.bg-top').getByRole('link', { name })
+      await expect(next).toBeInViewport({ ratio: 1 })
+      await next.click()
+      await expect(page).toHaveURL(new RegExp(`step=${step}`))
+      await expect(page.locator('h1')).toBeFocused()
+    }
+    await expect(page.locator('.bg-top').getByRole('link')).toHaveText(['Back'])
+  })
+}
+
 test('answers change the verdict and survive a reload', async ({ page }) => {
   await ready(page, '/buying-guide?step=2')
   await page.getByRole('group', { name: 'How many people, most days?' }).getByRole('button', { name: '7' }).click()
