@@ -238,11 +238,20 @@ describe('car seats', () => {
   it('seats beyond the second row use the third-row result and the way in', () => {
     const where = (p: typeof r1s, rear: number, forward: number, people: number) => carSeatFindings(p, { rear, forward, people }).map((f) => `${f.where}: ${f.grade}`)
     expect(where(ev9, 1, 2, 5)).toEqual(['Rear-facing, behind the front passenger: A', 'Forward-facing or booster, second row: A', 'Forward-facing or booster, third row: C', 'Getting to the third row: C'])
-    expect(where(ev9, 3, 0, 5).filter((w) => w.endsWith('null'))).toHaveLength(2)
+    // Two places untested, plus the EV9’s legroom warning
+    expect(where(ev9, 3, 0, 5).filter((w) => w.endsWith('null'))).toHaveLength(3)
     // An older child rides behind two chairs, but still beside the seats on a bench
     expect(where(ev9, 1, 1, 5)).toContain('Getting to the third row: C')
     expect(where(r1s, 1, 1, 5).join()).not.toContain('Getting')
     expect(where({ ...ev9, trim: 'Land' }, 1, 2, 5)).toContain('Getting to the third row: null')
+  })
+  it('EV9: warns once someone has to sit behind a rear-facing seat', () => {
+    const warned = (people: number, rear: number, forward = 0) => carSeatFindings(ev9, { people, rear, forward }).some((f) => f.snag)
+    // Two rear-facing seats fill both chairs; or a full third row behind one
+    expect([warned(5, 2, 1), warned(5, 2), warned(6, 2, 2), warned(6, 1)]).toEqual([true, true, true, true])
+    // One third-row rider can sit behind the other chair
+    expect([warned(5, 1), warned(5, 1, 2), warned(4, 2), warned(6, 0, 4)]).toEqual([false, false, false, false])
+    expect(kids(ev9, { people: 6, rear: 1 })).toMatchObject({ status: 'tight', why: expect.stringContaining('practically no legroom') })
   })
   it('another year of the same layout is background, never scored', () => {
     for (const p of [{ ...r1s, year: 2027 }, { ...ev9, year: 2027 }]) {

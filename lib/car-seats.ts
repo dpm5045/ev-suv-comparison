@@ -35,6 +35,8 @@ export interface CarSeatTest {
   forwardFacing: Fit
   thirdRow: Fit
   entry: Fit
+  /** What the test found for a third-row rider right behind a rear-facing seat, where it said */
+  behindRearFacing?: string
   threeAcross: string
   /** Seats with lower anchors, by row */
   anchors: string
@@ -55,6 +57,7 @@ export const CAR_SEAT_TESTS: readonly CarSeatTest[] = [
     rearFacing: A, forwardFacing: A,
     thirdRow: fit('C', 'a booster fits poorly in the third row, and its buckles are hard for small children'),
     entry: fit('C', 'the second-row power seat is slow to move and leaves a small opening to the third row'),
+    behindRearFacing: 'a rear-facing seat leaves practically no legroom for whoever sits behind it in the third row',
     threeAcross: CHAIRS, anchors: ANCHORS_2_2,
     source: {
       label: 'Cars.com, 2024 EV9', url: 'https://www.cars.com/articles/how-do-car-seats-fit-in-a-2024-kia-ev9-484686', verified_on: '2027-01-01',
@@ -82,7 +85,7 @@ export const CAR_SEAT_TESTS: readonly CarSeatTest[] = [
     covers: { years: [2024, 2024], seats: 7 },
     rearFacing: fit('B', 'the front passenger seat has to move forward for a rear-facing seat'),
     forwardFacing: fit('B', 'the second-row buckles are floppy, so a child in a booster may need help'),
-    thirdRow: fit('B', 'the third-row head restraints can push a car seat off the seatback'),
+    thirdRow: fit('B', 'the third-row head restraints can push a car seat off the seatback, and legroom is very tight with the second row slid back'),
     entry: fit('B', 'the step up is high and the path to the third row is small'),
     threeAcross: 'Three seats did not fit across the second row.', anchors: ANCHORS_2_2,
     source: {
@@ -161,8 +164,8 @@ export function relatedTest(r: Version): { label: string; url: string; found?: s
 /** No tested car fit three across, so the guide puts two in the second row. */
 const SECOND_ROW_SPOTS = 2
 
-/** `grade` is null when nothing was tested there; `blocked` when there is no seat for it at all */
-export interface CarSeatFinding { where: string; grade: Grade | null; text: string; blocked?: true }
+/** `grade` is null when nothing was tested there; `blocked` when there is no seat for it at all; `snag` for a problem found but not graded */
+export interface CarSeatFinding { where: string; grade: Grade | null; text: string; blocked?: true; snag?: true }
 
 /**
  * Where each car seat goes, and what the test found there. Rear-facing seats
@@ -190,8 +193,12 @@ export function carSeatFindings(r: Version, { rear, forward, people }: { rear: n
   if (rear > SECOND_ROW_SPOTS) out.push({ where: 'Rear-facing, third row', grade: null, text: 'a rear-facing seat in the third row wasn’t tested' })
   if (forward > 0 && spots > 0) add('Forward-facing or booster, second row', t.forwardFacing, 'both kinds fit well')
   if (forward > spots) add('Forward-facing or booster, third row', t.thirdRow, 'both kinds fit well')
-  const behindFront = people - 2
-  if (rear + forward > SECOND_ROW_SPOTS || behindFront > (t.secondRow === 'bench' ? 3 : 2)) {
+  const thirdRowRiders = Math.max(rear + forward - SECOND_ROW_SPOTS, people - 2 - (behindFrontRow - thirdRowSeats))
+  // Someone has to sit behind a rear-facing seat once the other third-row places are taken
+  if (t.behindRearFacing && rear > 0 && thirdRowRiders > thirdRowSeats - Math.min(rear, SECOND_ROW_SPOTS)) {
+    out.push({ where: 'Third row, behind a rear-facing seat', grade: null, snag: true, text: t.behindRearFacing })
+  }
+  if (thirdRowRiders > 0) {
     if (t.covers.entryTrim && !t.covers.entryTrim.test(r.trim)) out.push({ where: 'Getting to the third row', grade: null, text: 'getting to the third row wasn’t tested on this trim' })
     else add('Getting to the third row', t.entry, 'the way in is easy')
   }

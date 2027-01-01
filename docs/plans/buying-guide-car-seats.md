@@ -55,6 +55,7 @@ So the guide should answer what a family with young children finds out in the fi
 | Third rear-facing | Not known |
 | Forward-facing or booster, second row | Lower of the two second-row grades |
 | Forward-facing or booster, third row | Lower of the two third-row grades |
+| Someone has to sit behind a rear-facing seat in the third row | Tight where the test reported it: the EV9 leaves "practically no third-row legroom" |
 | More car seats than the rows can hold | Dealbreaker |
 | Anyone in the third row past a car seat | Third-row entry; "Not known" on trims without the power seat that was graded |
 
