@@ -429,12 +429,15 @@ function costCheck(r: DetailRow, a: Answers, s: GuideSettings, all: Quoted): Cos
   }
 }
 
-/** Monthly lease cost with the amount due at signing spread over the term; null until both numbers are typed. */
+/**
+ * Monthly lease cost with the upfront money spread over the term; null until both numbers are typed.
+ * The amount due at signing normally includes the first payment, so only what is beyond it is extra.
+ */
 export function leaseQuote(r: DetailRow, a: Answers, c: Condition): number | null {
   const key = leaseKey(r, c, a.leaseTerm)
   const monthly = typedQuote(a.lease[key])
   const due = typedAmount(a.due[key])
-  return monthly === null || due === null ? null : monthly + due / a.leaseTerm
+  return monthly === null || due === null ? null : monthly + Math.max(0, due - monthly) / a.leaseTerm
 }
 
 function checkCar(r: DetailRow, a: Answers, s: GuideSettings, all: Quoted): Checks {

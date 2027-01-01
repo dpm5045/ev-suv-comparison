@@ -314,7 +314,7 @@ export function RealCost({ settings, answers: a, verdict }: StepProps) {
         <div className="bg-stack">
           <Panel
             title={pay === 'cash' ? 'Out-the-door price against your cash' : pay === 'lease' ? 'Lease and insurance each month' : 'Loan and insurance each month'}
-            note={pay === 'lease' ? `From the ${a.leaseTerm}-month quotes you collect. We don’t have lease prices, and we won’t guess them.` : isNew ? 'Sticker price and destination, with tax and fees. A dealer discount would lower it.' : 'Price at the middle of each used range, with tax and fees.'}
+            note={pay === 'lease' ? `From the ${a.leaseTerm}-month quotes you collect. We don’t have lease prices, and we won’t guess them. Type the full amount due at signing: we take it to include your first payment.` : isNew ? 'Sticker price and destination, with tax and fees. A dealer discount would lower it.' : 'Price at the middle of each used range, with tax and fees.'}
           >
             {verdict.open && (
               <p className="bg-strong">
@@ -325,7 +325,7 @@ export function RealCost({ settings, answers: a, verdict }: StepProps) {
             )}
             {pay !== 'cash' && (
               <div className="bg-legend">
-                <span><i className="bg-key" />{pay === 'lease' ? `Lease, with the amount due at signing spread over ${a.leaseTerm} months` : 'Loan payment'}</span>
+                <span><i className="bg-key" />{pay === 'lease' ? `Lease, with the rest of the amount due at signing spread over ${a.leaseTerm} months` : 'Loan payment'}</span>
                 <span><i className="bg-key bg-key--2" />Insurance, once you add a quote</span>
               </div>
             )}

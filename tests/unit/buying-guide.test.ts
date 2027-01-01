@@ -129,7 +129,9 @@ describe('cost', () => {
     const r = car()
     const k = leaseKey(r, 'new', 36)
     const q = (due?: string, leaseTerm = 36) => leaseQuote(r, ans({ pay: 'lease', leaseTerm, lease: { [k]: '600' }, due: due === undefined ? {} : { [k]: due } }), 'new')
-    expect([q(), q(''), q('0'), q('3600'), q('0', 24)]).toEqual([null, null, 600, 700, null])
+    expect([q(), q(''), q('0'), q('600'), q('4200'), q('0', 24)]).toEqual([null, null, 600, 600, 700, null])
+    // $3,600 at signing holds the first of 36 payments: (3600 + 35 × 600) / 36
+    expect(q('3600')).toBeCloseTo(683.33, 2)
   })
   it('a lease falls back to a loan for used cars', () => {
     expect(moneyAnswers(ans({ pay: 'lease' }), USED).pay).toBe('loan')
