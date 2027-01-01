@@ -24,9 +24,9 @@ Everything below is a proposal.
 | Starting loan rate (average for prime credit, Experian Q2 2026) | 8.8% | 6.15% |
 | Closing checklist | battery health report, previous owner's app access | rebates and special rates, markups over sticker, lease terms |
 
-**Leasing.** The site has no lease prices and the guide does not estimate them. Shoppers enter each car's monthly payment and amount due at signing, which is spread over the term (24 or 36 months). Lease costs count only when all three cars have a quote. Until then only the out-the-door price breaks ties. The guide also turns daily miles into a yearly figure, so the shopper asks for a large enough mileage allowance.
+**Leasing.** The site has no lease prices and the guide does not estimate them. Shoppers enter each car's monthly payment and amount due at signing, which is spread over the term (24 or 36 months). A quote belongs to one car and one term, so changing the term asks for new quotes (the old ones come back if the shopper switches back). It is complete only with both numbers, where 0 due at signing is an answer and a blank is not. Lease costs count only when all three cars have a complete quote. Until then only the out-the-door price breaks ties. The guide also turns daily miles into a yearly figure, so the shopper asks for a large enough mileage allowance.
 
-Changing condition or budget starts again with that search's top three, keeps the household answers, and resets the rate and ceiling only if they were never edited. Quotes are kept per row and condition.
+Changing condition or budget starts again with that search's top three, keeps the household answers, and resets the rate and ceiling only if they were never edited, which is recorded explicitly, not inferred from the value. Quotes are kept per row and condition.
 
 ## The flow
 
@@ -96,7 +96,7 @@ The limits are rules of thumb chosen for the prototype. None has a source yet.
 
 ## Tests
 
-- **Unit** (`tests/unit/buying-guide.test.ts`): each check at its limits, missing values, ranking ties, trip stops, 0% loans, that every listed change really flips the pick, that one or two insurance quotes never change the pick, that one or two lease quotes never do either, that a new car's price matches the site's `otd_new`, that changing `battery_kwh` never changes it, and that the version switch meets the seats and towing asked for.
+- **Unit** (`tests/unit/buying-guide.test.ts`): each check at its limits, missing values, ranking ties, trip stops, 0% loans, that every listed change really flips the pick, that one or two insurance quotes never change the pick, that one or two lease quotes never do either, that a blank amount due at signing or a changed term keeps the pick provisional, that an edited ceiling survives switching condition even when it equals a default, that a new car's price matches the site's `otd_new`, that changing `battery_kwh` never changes it, and that the version switch meets the seats and towing asked for.
 - **Playwright:** Speed Dating to the pick at desktop and phone width, reload keeps the answers, a bad id falls back, the link and the full flow for both conditions, leasing offered only for new cars, accessibility scan on every step.
 
 ## Rollout and rollback
@@ -113,6 +113,14 @@ Codex reviewed `1685fa3` and raised four findings. All four were accepted.
 | P1: a missing insurance quote counted as $0 | Insurance counts only when all three are quoted; until then the pick is provisional |
 | P1: new-car shoppers reach a used-car cost model | First answered by limiting the release to pre-owned. The owner then decided the guide must serve both, so new cars now have their own price, rate, lease option and checklist |
 | P2: only one version per model | Version selector, and a one-tap switch when seats or towing fall short |
+
+A second review, of `96ee9eb` (new cars and leasing), raised three P2 findings. All three were accepted.
+
+| Finding | Change |
+|---|---|
+| Changing the lease term kept quotes from the old term | Quotes are stored per car and term |
+| A blank amount due at signing counted as $0 | A lease quote needs both numbers; a typed 0 counts |
+| A ceiling equal to a default was treated as never edited | Edits are tracked with a flag |
 
 ## Questions for the reviewer
 
