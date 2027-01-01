@@ -90,6 +90,7 @@ Dry, friendly, exact. The playful lines belong at the front door: Speed Dating's
 | Market Insights headlines and deks | `lib/data-stories.ts` |
 | Chart sources, labels, aria text | `components/DataStories.tsx`, `components/KeepsStory.tsx`, `components/DataExplorer.tsx` |
 | Home page, Speed Dating | `components/tabs/OverviewTab.tsx` |
+| Buying guide | `lib/buying-guide.ts` (reasons, checklists), `components/guide/steps.tsx` |
 | News Radar blurbs | `lib/watchlist.ts`, `GOODBYELIST_VEHICLES` in `lib/data.ts` |
 | Generated FAQs | `lib/compare-text.ts` |
 | Glossary | `components/tabs/GlossaryTab.tsx`, `glossary` in `lib/ev-data.json` |

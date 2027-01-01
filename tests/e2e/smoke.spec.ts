@@ -53,6 +53,15 @@ test('spec-select route renders', async ({ page }) => {
   await expect(page.locator('main.main')).toBeVisible()
 })
 
+test('the full table is off the menu but reachable from spec-select and the footer', async ({ page }) => {
+  await page.goto('/spec-select')
+  await expect(page.locator('nav.header-nav a[href="/comparison"]')).toHaveCount(0)
+  await expect(page.locator('footer a[href="/comparison"]')).toHaveText('The Full Monty')
+  await page.getByRole('link', { name: /see every trim as a table/i }).click()
+  await expect(page).toHaveURL(/\/comparison$/)
+  await expect(page.locator('main.main')).toContainText('Detailed Comparison')
+})
+
 test('vehicle page renders hero and trim table', async ({ page }) => {
   await page.goto('/vehicles/kia-ev9')
   await expect(page.locator('.vehicle-hero')).toBeVisible()
