@@ -180,7 +180,7 @@ export function YourLife({ settings, pool, rows, answers: a, verdict, setCars }:
                       ) : (
                         <p className="bg-note">We found no car-seat test of this version, so bring your own seats to the test drive.
                           {related && <> For background, a test of a different version: <Source source={related} />.</>}
-                          {related?.found && kids.rear > 0 && <> It has the same seating layout, and with a rear-facing seat behind the front passenger, {related.found}. We don’t count it, because the car may have changed.</>}</p>
+                          {related?.found && kids.rear > 0 && <> Same seating layout, and its result for a rear-facing seat was: {related.found}. We don’t count that here, because the car may have changed.</>}</p>
                       )}
                     </div>
                   )
