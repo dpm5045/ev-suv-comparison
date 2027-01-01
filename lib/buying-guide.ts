@@ -342,8 +342,8 @@ const unknown = (value: string, why: string): Check => ({ status: 'unk', value, 
 function kidsCheck(r: DetailRow, a: Answers): Check {
   const found = carSeatFindings(r, carSeats(a))
   if (!found.length) return { status: 'ok', value: 'None', why: '' }
-  const bad = found.filter((f) => f.grade === 'D' || f.grade === 'F')
-  const untested = found.filter((f) => f.grade === null)
+  const bad = found.filter((f) => f.blocked || f.grade === 'D' || f.grade === 'F')
+  const untested = found.filter((f) => f.grade === null && !f.blocked)
   const snags = found.filter((f) => f.grade === 'B' || f.grade === 'C')
   // Name a known problem before an untested spot
   const why = [...bad, ...snags, ...untested][0]?.text ?? ''

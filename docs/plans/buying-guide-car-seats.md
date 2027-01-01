@@ -4,7 +4,7 @@
 
 **Codex's review of this plan** made three points, all accepted:
 
-1. *Results must match the seating layout tested.* A test now covers only the seat count and model years it speaks for (`covers`). EV9 and IONIQ 9 versions with seven seats, and EV9s with the Relaxation seats, read "Not known". Years past the tested one need a second source: IIHS carries one child-seat rating across EV9 2024-27, R1S 2022-27 and EX90 2025-26.
+1. *Results must match the seating layout tested.* A test now covers only the seat count and model years it speaks for (`covers`). EV9 and IONIQ 9 versions with seven seats, and EV9s with the Relaxation seats, read "Not known". Its code review added that an IIHS anchor rating carried across years says nothing about legroom, and the R1S was redesigned for 2025. So a test covers its own year, plus the 2025 EV9, where Cars.com says "little has changed". Other years of the same layout show the earlier result as background, not scored.
 2. *The rear-facing test sat behind the front passenger.* A second rear-facing seat, behind the driver, is "Not known" for every car.
 3. *A B is not always a fit.* A B or C is now tight, and the guide says what the problem was.
 
@@ -55,6 +55,7 @@ So the guide should answer what a family with young children finds out in the fi
 | Third rear-facing | Not known |
 | Forward-facing or booster, second row | Lower of the two second-row grades |
 | Forward-facing or booster, third row | Lower of the two third-row grades |
+| More car seats than the rows can hold | Dealbreaker |
 | Anyone in the third row past a car seat | Third-row entry; "Not known" on trims without the power seat that was graded |
 
 - **Verdicts:** A fits, B or C is tight, D or F is a dealbreaker. Anything untested is "Not known", which counts like a tight spot, as every missing figure in the guide does.
@@ -81,6 +82,6 @@ So the guide should answer what a family with young children finds out in the fi
 
 ## Limits
 
-1. Seven of the 13 models have no test of the current car, so car seats will often read "Not known".
+1. Seven of the 13 models have no test of the current car, and the tests that exist cover one or two model years. So car seats will often read "Not known".
 2. One tester's seats and heights. A bulkier infant seat than the KeyFit 30 may fit worse. The page says which seats were used.
 3. The grades belong to Cars.com. We cite and link them, and don't copy its text beyond short quotes.

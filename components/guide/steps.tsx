@@ -164,20 +164,23 @@ export function YourLife({ settings, pool, rows, answers: a, verdict, setCars }:
                 {verdict.cars.map(({ row, checks }) => {
                   const test = carSeatTest(row)
                   const related = relatedTest(row)
+                  const found = carSeatFindings(row, kids)
+                  const blocked = found.some((f) => f.blocked)
                   return (
                     <div key={row.id} className="bg-kids">
                       <div className="bg-row bg-row--between"><ShortBadge vehicle={row.vehicle} /><StatusTag status={checks.kids.status} /></div>
-                      {test ? (
+                      {test || blocked ? (
                         <>
                           <ul className="bg-list">
-                            {carSeatFindings(row, kids).map((f) => <li key={f.where}><strong>{f.where}{f.grade && ` (grade ${f.grade})`}:</strong> {f.text}.</li>)}
+                            {found.map((f) => <li key={f.where}><strong>{f.where}{f.grade && ` (grade ${f.grade})`}:</strong> {f.text}.</li>)}
                           </ul>
-                          <p className="bg-note">{kids.rear + kids.forward > 2 && `${test.threeAcross} `}{test.anchors} Tested: {test.tested}. <Source source={test.source} />
-                            {test.yearsSource && row.year !== Number(test.tested.slice(0, 4)) && <> Same child-seat rating for {test.covers.years[0]} to {test.covers.years[1]}: <Source source={test.yearsSource} /></>}</p>
+                          {test && <p className="bg-note">{kids.rear + kids.forward > 2 && `${test.threeAcross} `}{test.anchors} Tested: {test.tested}. <Source source={test.source} />
+                            {test.yearsSource && row.year !== Number(test.tested.slice(0, 4)) && <> Little changed for {row.year}: <Source source={test.yearsSource} /></>}</p>}
                         </>
                       ) : (
                         <p className="bg-note">We found no car-seat test of this version, so bring your own seats to the test drive.
-                          {related && <> A test of a different version, for background: <Source source={related} /></>}</p>
+                          {related && <> For background, a test of a different version: <Source source={related} />.</>}
+                          {related?.found && kids.rear > 0 && <> It has the same seating layout, and with a rear-facing seat behind the front passenger, {related.found}. We don’t count it, because the car may have changed.</>}</p>
                       )}
                     </div>
                   )

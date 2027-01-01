@@ -3,7 +3,7 @@ import { DATA, isWatchlistVehicle, type DetailRow } from '@/lib/data'
 import { dataYear } from '@/lib/data-stories'
 import { SPEED_DATING_DEFAULTS } from '@/lib/speed-dating'
 import { budgetBuckets } from '@/lib/selection'
-import { CAR_SEAT_TESTS, carSeatFindings, carSeatTest } from '@/lib/car-seats'
+import { CAR_SEAT_TESTS, carSeatFindings, carSeatTest, relatedTest } from '@/lib/car-seats'
 import {
   DEFAULT_ANSWERS, LOAN_RATES, betterVersion, carSeats, checklists, flips, guidePool, guidePrice, guideQuery, highlights, judge, leaseKey, leaseQuote,
   loanPayment, moneyAnswers, parseGuideSettings, parseStep, pickCars, quoteKey, relevantChecks, sanitizeAnswers,
@@ -220,7 +220,7 @@ describe('car seats', () => {
   })
   it('a test speaks only for the layout and years it covers', () => {
     expect(carSeatTest(ev9)).not.toBeNull()
-    for (const p of [{ seats: 7 }, { year: 2028 }, { trim: 'GT-Line + 2nd Row Relaxation Package' }, { vehicle: 'Tesla Model X' }]) expect(carSeatTest({ ...ev9, ...p })).toBeNull()
+    for (const p of [{ seats: 7 }, { year: 2026 }, { trim: 'GT-Line + 2nd Row Relaxation Package' }, { vehicle: 'Tesla Model X' }]) expect(carSeatTest({ ...ev9, ...p })).toBeNull()
     expect(kids({ ...ev9, seats: 7 }, { rear: 1 }).status).toBe('unk')
   })
   it('without car seats there is no check', () => {
@@ -243,6 +243,19 @@ describe('car seats', () => {
     expect(where(ev9, 1, 1, 5)).toContain('Getting to the third row: C')
     expect(where(r1s, 1, 1, 5).join()).not.toContain('Getting')
     expect(where({ ...ev9, trim: 'Land' }, 1, 2, 5)).toContain('Getting to the third row: null')
+  })
+  it('another year of the same layout is background, never scored', () => {
+    for (const p of [{ ...r1s, year: 2027 }, { ...ev9, year: 2027 }]) {
+      expect(kids(p, { rear: 1 }).status).toBe('unk')
+      expect(relatedTest(p)?.found).toBeTruthy()
+    }
+    expect(relatedTest({ ...ev9, seats: 7 })).toMatchObject({ found: undefined })
+  })
+  it('more car seats than the rows can hold is a dealbreaker, tested or not', () => {
+    expect(kids(ev9, { people: 6, rear: 2, forward: 3 }).status).toBe('no')
+    expect(kids(r1s, { people: 6, rear: 2, forward: 3 })).toMatchObject({ status: 'no', why: expect.stringContaining('third row has 2') })
+    expect(kids({ seats: 6 }, { people: 6, rear: 2, forward: 3 }).status).toBe('no')
+    expect(kids({ seats: 7 }, { people: 6, rear: 2, forward: 3 }).status).toBe('unk')
   })
   it('never more car seats than passengers', () => {
     expect(carSeats({ people: 4, rear: 3, forward: 3 })).toEqual({ rear: 3, forward: 0, people: 4 })
