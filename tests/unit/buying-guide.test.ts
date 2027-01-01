@@ -1,0 +1,203 @@
+import { describe, expect, it } from 'vitest'
+import { DATA, isWatchlistVehicle, type DetailRow } from '@/lib/data'
+import { dataYear } from '@/lib/data-stories'
+import { SPEED_DATING_DEFAULTS } from '@/lib/speed-dating'
+import { budgetBuckets } from '@/lib/selection'
+import {
+  DEFAULT_ANSWERS, LOAN_RATES, betterVersion, checklists, flips, guidePool, guidePrice, guideQuery, highlights, judge, leaseKey, leaseQuote,
+  loanPayment, moneyAnswers, parseGuideSettings, parseStep, pickCars, quoteKey, sanitizeAnswers,
+  type Answers, type GuideSettings,
+} from '@/lib/buying-guide'
+
+const USED: GuideSettings = { condition: 'preowned', budget: 'under60', pref1: 'range', pref2: 'storage' }
+const NEW: GuideSettings = { ...USED, condition: 'new', budget: 'all' }
+let n = 0
+/** A car that passes every check for the default answers. */
+const car = (p: Partial<DetailRow> = {}) => {
+  n++
+  return {
+    id: `car-${n}`, vehicle: `Make Model${n}`, trim: 'Base', year: 2026, seats: 7, availability: 'new', drivetrain: 'AWD', charging_type: 'NACS',
+    msrp: 50000, destination: 1500, otd_new: 51500 * 1.06 + 905, preowned_low: 38000, preowned_high: 42000,
+    third_row_legroom_in: 33, third_row_headroom_in: 38, cargo_behind_3rd_cu_ft: 20, length_in: 198, width_in: 78, towing_lbs: 5000,
+    range_mi: 300, battery_kwh: 100, onboard_ac_kw: 11, dc_fast_charge_10_80_min: 25, range_basis: 'unverified', ...p,
+  } as unknown as DetailRow
+}
+const ans = (p: Partial<Answers> = {}): Answers => ({ ...DEFAULT_ANSWERS, ...p })
+const one = (p: Partial<DetailRow>, a: Partial<Answers> = {}, s = USED) => judge([car(p)], ans(a), s).cars[0].checks
+const params = (q: string) => new URLSearchParams(q)
+const pool = (s: GuideSettings) => guidePool(DATA.details, s, { dataYear, exclude: isWatchlistVehicle })
+
+describe('settings and cars from the URL', () => {
+  it('falls back to the Speed Dating defaults', () => {
+    expect(parseGuideSettings(params('budget=free&pref1=looks'))).toEqual(SPEED_DATING_DEFAULTS)
+    expect(parseGuideSettings(params('pref1=sixseat'))).toMatchObject({ pref1: 'range', pref2: 'sixseat' })
+    expect(['0', '7', '2.5', 'x', null].map(parseStep)).toEqual([1, 1, 1, 1, 1])
+    expect(parseStep('4')).toBe(4)
+  })
+  it('round-trips through the query string', () => {
+    expect(parseGuideSettings(params(guideQuery(NEW, { cars: ['a'], step: 3 })))).toEqual(NEW)
+  })
+  it('keeps valid ids, one per model, and tops up from the best matches', () => {
+    const p = pool(USED)
+    const [a, b, c, d] = p.matches
+    expect(pickCars(p, null).map((r) => r.id)).toEqual([a, b, c].map((m) => m.row.id))
+    expect(pickCars(p, `nope,${d.row.id}`).map((r) => r.id)).toEqual([d, a, b].map((m) => m.row.id))
+    const twin = p.versions.find((r) => r.vehicle === a.vehicle && r.id !== a.row.id)!
+    expect(pickCars(p, `${a.row.id},${twin.id}`).map((r) => r.vehicle)).toEqual([a, b, c].map((m) => m.vehicle))
+  })
+  it('handles no matches and one match', () => {
+    const p = pool(USED)
+    expect(pickCars({ matches: [], versions: [] }, 'x')).toEqual([])
+    expect(pickCars({ ...p, matches: p.matches.slice(0, 1) }, null)).toHaveLength(1)
+  })
+  it('offers only versions sold in the chosen condition', () => {
+    expect(pool(NEW).versions.every((r) => r.availability === 'new')).toBe(true)
+  })
+})
+
+describe('fit checks', () => {
+  it('seats: full is tight, short is a dealbreaker', () => {
+    expect([6, 7, 5].map((people) => one({ seats: 6 }, { people }).seats.status)).toEqual(['tight', 'no', 'ok'])
+  })
+  it('third row: within 2 inches is tight, and headroom counts', () => {
+    const at = (leg: number, head = 38) => one({ third_row_legroom_in: leg, third_row_headroom_in: head }, { who: 'adults' }).third
+    expect([at(32), at(30), at(29.9), at(33, 34)].map((c) => c.status)).toEqual(['ok', 'tight', 'no', 'no'])
+    expect(at(33, 34).why).toContain('34 inches of headroom')
+  })
+  it('a missing figure is never a fit, and counts like a tight spot', () => {
+    const v = judge([car({ cargo_behind_3rd_cu_ft: null, third_row_headroom_in: null })], ans(), USED).cars[0]
+    expect([v.checks.cargo.status, v.checks.third.status]).toEqual(['unk', 'unk'])
+    expect(v.tight).toBe(2)
+  })
+  it('garage and towing', () => {
+    expect([19, 18, 17].map((depth) => one({ length_in: 200 }, { depth }).park.status)).toEqual(['tight', 'tight', 'no'])
+    expect(one({ length_in: 260 }, { park: 'out' }).park.status).toBe('ok')
+    expect(one({ towing_lbs: 3500 }, { tow: 5000 }).tow.status).toBe('no')
+  })
+})
+
+describe('charging', () => {
+  it('home charging is an estimate and never changes the pick', () => {
+    const rows = [car({ battery_kwh: 300 }), car({ preowned_low: 39000 })]
+    expect(judge(rows, ans(), USED).order[0].row).toBe(rows[0])
+    expect(one({}).home.status).toBe('est')
+  })
+  it('without home charging, 90 minutes a week is the line', () => {
+    expect(one({}, { home: 'none', miles: 40 }).home.status).toBe('tight')
+    expect(one({}, { home: 'none', miles: 120 }).home.status).toBe('no')
+  })
+  it('stops: full first leg, then 10 to 80%, and winter adds more', () => {
+    // 300 mi rated: 270 real, 243 first leg, 189 after that
+    const t = one({}, { trip: 400 }).trip
+    expect(t.stops).toEqual([{ mile: 243, minutes: 21 }])
+    expect(one({}, { trip: 200 }).trip.stops).toEqual([])
+    expect(one({}, { trip: 400, cold: true }).trip.minutes!).toBeGreaterThan(t.minutes!)
+  })
+})
+
+describe('cost', () => {
+  it('matches the site’s out-the-door price for every new car sold', () => {
+    for (const r of pool(NEW).versions) expect(guidePrice(r, 'new')?.mid).toBe(r.otd_new)
+  })
+  it('never prices a car as new unless it is sold new', () => {
+    expect(guidePrice(car({ availability: 'used_only' }), 'new')).toBeNull()
+  })
+  it('used: middle of the range', () => {
+    expect(guidePrice(car(), 'preowned')?.mid).toBeCloseTo(40000 * 1.06 + 905)
+  })
+  it('loan math', () => {
+    expect(loanPayment(30000, 6, 60)).toBeCloseTo(579.98, 2)
+    expect(loanPayment(30000, 0, 60)).toBe(500)
+    expect(loanPayment(-500, 6, 60)).toBe(0)
+  })
+  it('the first 10% over the ceiling is tight, more is a dealbreaker', () => {
+    const loan = one({}).cost.payment!
+    const at = (cap: number) => one({}, { cap }).cost.status
+    expect([at(loan / 1.09), at(loan / 1.11), at(loan + 50)]).toEqual(['tight', 'no', 'ask'])
+  })
+  it('one insurance quote changes nothing until every car has one', () => {
+    const rows = [car(), car({ preowned_low: 39000 })]
+    const q = (r: DetailRow, v: string) => ({ [quoteKey(r, 'preowned')]: v })
+    const partial = judge(rows, ans({ insurance: q(rows[0], '900') }), USED)
+    expect(partial.order[0].row).toBe(rows[0])
+    expect(partial.open).toBe(true)
+    const full = judge(rows, ans({ insurance: { ...q(rows[0], '900'), ...q(rows[1], '100') } }), USED)
+    expect(full.order[0].row).toBe(rows[1])
+    expect(full.open).toBe(false)
+  })
+  it('a lease quote needs both numbers (0 due is a number), and belongs to its term', () => {
+    const r = car()
+    const k = leaseKey(r, 'new', 36)
+    const q = (due?: string, leaseTerm = 36) => leaseQuote(r, ans({ pay: 'lease', leaseTerm, lease: { [k]: '600' }, due: due === undefined ? {} : { [k]: due } }), 'new')
+    expect([q(), q(''), q('0'), q('600'), q('4200'), q('0', 24)]).toEqual([null, null, 600, 600, 700, null])
+    // $3,600 at signing holds the first of 36 payments: (3600 + 35 × 600) / 36
+    expect(q('3600')).toBeCloseTo(683.33, 2)
+  })
+  it('a lease falls back to a loan for used cars', () => {
+    expect(moneyAnswers(ans({ pay: 'lease' }), USED).pay).toBe('loan')
+    expect(moneyAnswers(ans({ pay: 'lease' }), NEW).pay).toBe('lease')
+  })
+  it('defaults follow the search until edited, even when set to the default', () => {
+    expect(moneyAnswers(ans(), NEW).apr).toBe(LOAN_RATES.new)
+    const { cap } = moneyAnswers(ans(), USED)
+    expect(moneyAnswers(ans({ cap }), NEW).cap).toBe(cap)
+    expect(moneyAnswers(ans(), NEW).cap).not.toBe(cap)
+  })
+  it('has a starting ceiling for every budget', () => {
+    for (const s of [USED, NEW]) {
+      const caps = budgetBuckets(s.condition).map((b) => moneyAnswers(ans(), { ...s, budget: b.id }).cap)
+      expect(caps.every((c) => c > 0)).toBe(true)
+    }
+  })
+})
+
+describe('the decision', () => {
+  it('dealbreakers, then tight spots, then cost, then the shopper’s order', () => {
+    const rows = [car({ seats: 4, preowned_low: 20000 }), car({ seats: 5, preowned_low: 30000 }), car(), car(), car({ preowned_low: 36000 })]
+    expect(judge(rows, ans(), USED).order.map((x) => rows.indexOf(x.row))).toEqual([4, 2, 3, 1, 0])
+  })
+  it('every suggested change really does change the pick, for every search', () => {
+    for (const s of [USED, NEW]) for (const b of budgetBuckets(s.condition)) {
+      const st = { ...s, budget: b.id }
+      const rows = pickCars(pool(st), null)
+      const a = ans()
+      const now = judge(rows, a, st).order[0]?.row.id
+      for (const f of flips(rows, a, st)) {
+        const next = judge(rows, { ...a, ...f.change }, st).order[0]
+        expect(next.row.id).toBe(f.winner.id)
+        expect(next.row.id).not.toBe(now)
+        expect(next.dealbreakers).toBe(0)
+      }
+    }
+  })
+  it('offers a better version only when one fits', () => {
+    const six = car({ seats: 6, vehicle: 'A B' })
+    const seven = car({ seats: 7, vehicle: 'A B' })
+    const p = { matches: [], versions: [six, seven] }
+    expect(betterVersion(p, six, ans({ people: 7 }), USED)).toEqual({ needed: true, row: seven })
+    expect(betterVersion(p, seven, ans({ people: 7 }), USED).needed).toBe(false)
+    expect(betterVersion({ ...p, versions: [six] }, six, ans({ people: 7 }), USED)).toEqual({ needed: true, row: null })
+  })
+})
+
+describe('text for every car on offer', () => {
+  it('has no holes, and marks maker-estimated ranges', () => {
+    for (const s of [USED, { ...USED, budget: 'all' }, NEW]) for (const r of pool(s).versions) {
+      const h = highlights(r, s.condition)
+      const text = JSON.stringify([h, checklists(r, ans(), s), judge([r], ans({ people: 7, tow: 5000, who: 'adults' }), s).cars[0].checks])
+      expect(text).not.toMatch(/NaN|undefined|null (in|lbs|cu|miles)|Infinity/)
+      expect(text).not.toContain('EPA')
+      if (r.range_basis === 'manufacturer_estimate') {
+        for (const t of [...h.up, ...h.down].filter((x) => x.includes('rated range'))) expect(t).toContain('(maker est.)')
+      }
+    }
+  })
+})
+
+describe('stored answers', () => {
+  it('keeps what is valid and drops the rest', () => {
+    expect(sanitizeAnswers(null)).toEqual(DEFAULT_ANSWERS)
+    expect(sanitizeAnswers({ people: 7, who: 'dogs', miles: 'far', cap: 1e9, apr: 0, cold: 'yes', insurance: { a: '90', b: 4 } }))
+      .toEqual({ ...DEFAULT_ANSWERS, people: 7, apr: 0, insurance: { a: '90' } })
+  })
+})

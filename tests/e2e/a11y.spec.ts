@@ -81,7 +81,7 @@ test('spec select sections toggle from the keyboard', async ({ page }) => {
 })
 
 // Automated pass: no serious or critical violations on any route
-const ROUTES = ['/', '/comparison', '/side-by-side', '/spec-select', '/market-insights', '/news-radar', '/glossary', '/vehicles/kia-ev9', '/compare/kia-ev9-vs-rivian-r1s']
+const ROUTES = ['/', '/comparison', '/side-by-side', '/spec-select', '/market-insights', '/news-radar', '/glossary', ...[1, 2, 3, 4, 5, 6].map((n) => `/buying-guide?step=${n}`), '/buying-guide?condition=new&step=4', '/vehicles/kia-ev9', '/compare/kia-ev9-vs-rivian-r1s']
 for (const route of ROUTES) {
   test(`axe: ${route}`, async ({ page }) => {
     await page.goto(route)
