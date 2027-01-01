@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import Link from 'next/link'
 import { DATA } from '@/lib/data'
 import { fmtMoney, fmtMsrp, fmtNum } from '@/lib/utils'
 import VehicleBadge from '../VehicleBadge'
@@ -637,6 +638,9 @@ export default function SpecSelectTab({ onRowClick }: Props) {
           {filtered.length} of {DATA.details.length} trims match
           {activeFilterCount > 0 ? ' your criteria' : ''}
         </span>
+        <Link href="/comparison" className="spec-table-link">
+          See every trim as a table <span aria-hidden="true">&rarr;</span>
+        </Link>
       </div>
 
       {filtered.length > 0 ? (
