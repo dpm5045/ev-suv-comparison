@@ -25,24 +25,6 @@
       "needs_local": false
     },
     {
-      "item": "Mercedes-Benz EQS SUV: Car and Driver lists 2027 prices ($91,400–$120,900, including destination) but no 2027 rows have prices",
-      "until": "2026-12-29",
-      "reason": "2026-12-15: official 2027 prices now complete for two trims: media.mbusa.com 2027 model-line release (EQS 400 4MATIC $89,950, EQS 550 4MATIC $112,450) and mbusa.com model data (\"name\":\"EQS 400 4MATIC SUV\",\"year\":2027,\"msrp\":89950; EQS class SUV \"destinationChargeOverride\":1450). No 2027 Maybach EQS 680 SUV price. Rows not added: a new row needs a fetched source for every published spec (validate-diff), which copied specs do not have. Left for a person (see PR).",
-      "needs_local": false
-    },
-    {
-      "item": "Cadillac Escalade IQ: Car and Driver lists 2027 prices ($132,695–$210,190, including destination) but no 2027 rows have prices",
-      "until": "2026-12-29",
-      "reason": "cadillac.com/electric/escalade-iq (2026-12-15) now shows the 2027 lineup: Luxury From $129,700, Sport $130,300, Premium Luxury $148,600, Premium Sport $149,200, Signature Sport $155,400 (new trim). The price disclosure (destination included or not, and the fee) is loaded by script and is not in the page HTML; Car and Driver's $132,695 low end implies a $2,995 gap that no Cadillac page confirms. Rows not added: destination unsourced, and a new row needs a fetched source for every published spec. Left for a person (see PR).",
-      "needs_local": false
-    },
-    {
-      "item": "Cadillac Escalade IQ page: new amount(s) in the price band: $129,700, $130,300, $131,725, $132,700, $148,600, $149,200, $150,525, $151,725, $155,400, $156,225, $159,225",
-      "until": "2026-12-29",
-      "reason": "All are 2027 prices (Escalade IQ trims, \"As shown\" totals, the Escalade IQL from $132,700 and IQL as shown $159,225). cadillac.com/electric/escalade-iq (2026-12-15) now shows the 2027 lineup: Luxury From $129,700, Sport $130,300, Premium Luxury $148,600, Premium Sport $149,200, Signature Sport $155,400 (new trim). The price disclosure (destination included or not, and the fee) is loaded by script and is not in the page HTML; Car and Driver's $132,695 low end implies a $2,995 gap that no Cadillac page confirms. Rows not added: destination unsourced, and a new row needs a fetched source for every published spec. Left for a person (see PR).",
-      "needs_local": false
-    },
-    {
       "item": "Cadillac Escalade IQ page: stored MSRP no longer on the page: $127,905, $147,700, $147,705, $148,205",
       "until": "2027-01-12",
       "reason": "The page rolled to MY2027; its 2026 tab shows only the Luxury ($127,405, confirmed and recorded). 2026 Sport/Premium Luxury/Premium Sport ($127,905/$147,705/$148,205) cannot be re-checked there; $147,700 is the historical MY2025 Luxury 2 price. Stored values unchanged.",
@@ -88,6 +70,24 @@
       "item": "Hyundai IONIQ 9: Car and Driver lists 2027 prices ($60,605–$77,140, including destination) but no 2027 rows have prices",
       "until": "2027-01-18",
       "reason": "hyundaiusa.com/us/en/vehicles/ioniq-9 (2026-12-21) still shows only the 2026 IONIQ 9 (trim selector S $58,955 to Calligraphy Design $76,490, all matching stored 2026 rows; provenance recorded). hyundainews.com 2027 IONIQ 9 model page and the 2027 Black Ink release carry no prices. Only Car and Driver lists 2027 prices, which is a tip, not a source; no 2027 rows added.",
+      "needs_local": false
+    },
+    {
+      "item": "Cadillac Escalade IQ: Car and Driver lists 2027 prices ($132,695–$210,190, including destination) but no 2027 rows have prices",
+      "until": "2027-01-29",
+      "reason": "2027-01-01: official 2027 prices are now complete. cadillac.com/electric/escalade-iq lists Luxury From $129,700, Sport $130,300, Premium Luxury $148,600, Premium Sport $149,200, Signature Sport $155,400 (new trim); cadillac.com/destination-freight-charges gives 2027 ESCALADE IQ $2,995 (so Luxury = $132,695 with destination, matching Car and Driver). cadillac.com/electric/escalade-iq/specs (2027) sources range 465 mi (Cadillac estimate), 750 hp, 785 lb-ft, 8,000 lbs towing, 4.7 s, 205 kWh, NACS (J3400) port, 350 kW, 19.2 kW AC, dimensions and cargo; the model page gives per-trim audio (21-speaker AKG Studio on Luxury/Sport, 38-speaker Studio Reference on Premium trims and Signature Sport), Super Cruise, Google built-in, 55\" Horizon Display. Rows not added: no 2027 page states driver_profiles (a required text field) and none states AWD for the drivetrain. Left for a person (see PR).",
+      "needs_local": false
+    },
+    {
+      "item": "Mercedes-Benz EQS SUV: Car and Driver lists 2027 prices ($91,400–$120,900, including destination) but no 2027 rows have prices",
+      "until": "2027-01-29",
+      "reason": "2027-01-01: prices still complete for two trims (media.mbusa.com 2027 release: EQS 400 4MATIC $89,950, EQS 550 4MATIC $112,450; mbusa.com EQS SUV destinationChargeOverride 1450); no 2027 Maybach EQS 680 SUV price. mbusa.com/en/vehicles/class/eqs/suv states 355 hp / 536 hp, Burmester 3D Surround Sound, MBUX Hyperscreen, 4MATIC all-wheel drive, but its text carries no model year and no driver_profiles wording (a required text field). Rows not added. Left for a person (see PR).",
+      "needs_local": false
+    },
+    {
+      "item": "Lucid Gravity page: new amount(s) in the price band: $81,750",
+      "until": "2027-04-01",
+      "reason": "Confirmed 2027-01-01: lucidmotors.com/gravity lease disclaimer \"Assumes a vehicle price of $81,750 including destination for Lucid Gravity Touring MY 2027\" = stored msrp $79,900 + destination $1,850. Provenance recorded; nothing to change.",
       "needs_local": false
     }
   ]

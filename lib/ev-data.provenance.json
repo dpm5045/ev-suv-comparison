@@ -1865,15 +1865,19 @@
       },
       "msrp": {
         "source_url": "https://lucidmotors.com/gravity",
-        "verified_on": "2026-11-15",
-        "evidence": "Buy from $79,900",
-        "legacy": "name_keyed"
+        "verified_on": "2027-01-01",
+        "evidence": "Available to order now from $79,900 ¹ … 1. Excludes tax, title, license, options, destination and documentation fees.",
+        "value": 79900,
+        "method": "observed",
+        "method_version": 1
       },
       "destination": {
-        "source_url": "https://www.cars.com/articles/2027-lucid-gravity-news-523376/",
-        "verified_on": "2026-11-15",
-        "evidence": "Derived: Cars.com price including destination ($81,750) minus Lucid price excluding destination ($79,900)",
-        "legacy": "name_keyed"
+        "source_url": "https://lucidmotors.com/gravity",
+        "verified_on": "2027-01-01",
+        "evidence": "Assumes a vehicle price of $81,750 including destination for Lucid Gravity Touring MY 2027 (Touring from $79,900 excluding destination): $81,750 - $79,900 = $1,850",
+        "value": 1850,
+        "method": "derived",
+        "method_version": 1
       }
     },
     "lucid-gravity-2027-grand-touring": {
@@ -1885,9 +1889,11 @@
       },
       "msrp": {
         "source_url": "https://lucidmotors.com/gravity",
-        "verified_on": "2026-11-15",
-        "evidence": "Buy from $98,900",
-        "legacy": "name_keyed"
+        "verified_on": "2027-01-01",
+        "evidence": "Grand Touring compare column: Price Buy from $98,900; Model Year 2027",
+        "value": 98900,
+        "method": "observed",
+        "method_version": 1
       },
       "destination": {
         "source_url": "https://www.cars.com/articles/2027-lucid-gravity-news-523376/",
@@ -2873,9 +2879,11 @@
     "lucid-gravity-2027-gt-s": {
       "msrp": {
         "source_url": "https://lucidmotors.com/gravity",
-        "verified_on": "2026-11-15",
-        "evidence": "Buy from $125,900",
-        "legacy": "name_keyed"
+        "verified_on": "2027-01-01",
+        "evidence": "GT-S compare column: Price Buy from $125,900; Model Year 2027",
+        "value": 125900,
+        "method": "observed",
+        "method_version": 1
       },
       "destination": {
         "source_url": "https://www.cars.com/articles/what-is-the-2027-lucid-gravity-gt-s-527959/",
@@ -2892,10 +2900,12 @@
         "legacy": "name_keyed"
       },
       "destination": {
-        "source_url": "https://www.caranddriver.com/cadillac/vistiq",
-        "verified_on": "2026-11-15",
-        "evidence": "Derived: Car and Driver MSRP $80,395 including destination minus Cadillac Luxury price $78,400; the fee is not stated on cadillac.com",
-        "legacy": "name_keyed"
+        "source_url": "https://www.cadillac.com/destination-freight-charges",
+        "verified_on": "2027-01-01",
+        "evidence": "2027 tab: VISTIQ Destination Freight Charge: $1,995",
+        "value": 1995,
+        "method": "observed",
+        "method_version": 1
       },
       "charging_type": {
         "source_url": "https://www.cadillac.com/electric/vistiq",
@@ -2924,10 +2934,12 @@
         "legacy": "name_keyed"
       },
       "destination": {
-        "source_url": "https://www.caranddriver.com/cadillac/vistiq",
-        "verified_on": "2026-11-15",
-        "evidence": "Derived: Car and Driver MSRP $80,395 including destination minus Cadillac Luxury price $78,400; the fee is not stated on cadillac.com",
-        "legacy": "name_keyed"
+        "source_url": "https://www.cadillac.com/destination-freight-charges",
+        "verified_on": "2027-01-01",
+        "evidence": "2027 tab: VISTIQ Destination Freight Charge: $1,995",
+        "value": 1995,
+        "method": "observed",
+        "method_version": 1
       },
       "charging_type": {
         "source_url": "https://www.cadillac.com/electric/vistiq",
@@ -2956,10 +2968,12 @@
         "legacy": "name_keyed"
       },
       "destination": {
-        "source_url": "https://www.caranddriver.com/cadillac/vistiq",
-        "verified_on": "2026-11-15",
-        "evidence": "Derived: Car and Driver MSRP $80,395 including destination minus Cadillac Luxury price $78,400; the fee is not stated on cadillac.com",
-        "legacy": "name_keyed"
+        "source_url": "https://www.cadillac.com/destination-freight-charges",
+        "verified_on": "2027-01-01",
+        "evidence": "2027 tab: VISTIQ Destination Freight Charge: $1,995",
+        "value": 1995,
+        "method": "observed",
+        "method_version": 1
       },
       "charging_type": {
         "source_url": "https://www.cadillac.com/electric/vistiq",
@@ -2988,10 +3002,12 @@
         "legacy": "name_keyed"
       },
       "destination": {
-        "source_url": "https://www.caranddriver.com/cadillac/vistiq",
-        "verified_on": "2026-11-15",
-        "evidence": "Derived: Car and Driver MSRP $80,395 including destination minus Cadillac Luxury price $78,400; the fee is not stated on cadillac.com",
-        "legacy": "name_keyed"
+        "source_url": "https://www.cadillac.com/destination-freight-charges",
+        "verified_on": "2027-01-01",
+        "evidence": "2027 tab: VISTIQ Destination Freight Charge: $1,995",
+        "value": 1995,
+        "method": "observed",
+        "method_version": 1
       },
       "charging_type": {
         "source_url": "https://www.cadillac.com/electric/vistiq",
@@ -3096,6 +3112,14 @@
         "verified_on": "2026-11-16",
         "evidence": "SPORT From: $127,905 (Luxury From: $127,405 matches stored)",
         "legacy": "name_keyed"
+      },
+      "destination": {
+        "source_url": "https://www.cadillac.com/destination-freight-charges",
+        "verified_on": "2027-01-01",
+        "evidence": "2026 tab: ESCALADE IQ Destination Freight Charge: $2,895",
+        "value": 2895,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "cadillac-escalade-iq-2026-premium-luxury": {
@@ -3104,6 +3128,14 @@
         "verified_on": "2026-11-16",
         "evidence": "PREMIUM LUXURY From: $147,705",
         "legacy": "name_keyed"
+      },
+      "destination": {
+        "source_url": "https://www.cadillac.com/destination-freight-charges",
+        "verified_on": "2027-01-01",
+        "evidence": "2026 tab: ESCALADE IQ Destination Freight Charge: $2,895",
+        "value": 2895,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "cadillac-escalade-iq-2026-premium-sport": {
@@ -3112,6 +3144,14 @@
         "verified_on": "2026-11-16",
         "evidence": "PREMIUM SPORT From: $148,205",
         "legacy": "name_keyed"
+      },
+      "destination": {
+        "source_url": "https://www.cadillac.com/destination-freight-charges",
+        "verified_on": "2027-01-01",
+        "evidence": "2026 tab: ESCALADE IQ Destination Freight Charge: $2,895",
+        "value": 2895,
+        "method": "observed",
+        "method_version": 1
       }
     },
     "mercedes-benz-glb-electric-2027-glb-350-4matic-expected": {
@@ -3164,6 +3204,14 @@
         "verified_on": "2026-12-15",
         "evidence": "Vehicles menu, 2026 tab: 2027 2026 ESCALADE IQ From: $127,405 (the model page itself now shows the 2027 lineup)",
         "value": 127405,
+        "method": "observed",
+        "method_version": 1
+      },
+      "destination": {
+        "source_url": "https://www.cadillac.com/destination-freight-charges",
+        "verified_on": "2027-01-01",
+        "evidence": "2026 tab: ESCALADE IQ Destination Freight Charge: $2,895",
+        "value": 2895,
         "method": "observed",
         "method_version": 1
       }
