@@ -230,3 +230,6 @@ export const GOODBYELIST_VEHICLES: { vehicle: string; summary: string; years?: s
 // badge classes and chart colors); re-exported here for existing imports.
 export { VEHICLE_CLASSES } from './vehicle-theme'
 
+const modelYears = DATA.details.map((r) => r.year)
+/** "2021–2028": the model years in the dataset, announced vehicles included. */
+export const MODEL_YEAR_SPAN = `${Math.min(...modelYears)}–${Math.max(...modelYears)}`

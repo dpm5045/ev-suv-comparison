@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { DATA } from '@/lib/data'
+import { DATA, MODEL_YEAR_SPAN } from '@/lib/data'
 import { SITE_URL, getUniqueVehicles } from '@/lib/slugs'
 import Footer from '@/components/Footer'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
@@ -7,8 +7,7 @@ import './globals.css'
 
 const vehicleCount = getUniqueVehicles().length
 const trimCount = DATA.details.length
-const modelYears = DATA.details.map((r) => r.year)
-const description = `Compare ${trimCount} trims across ${vehicleCount} vehicles — pricing, range, charging, cargo & more for every 3-row electric vehicle (${Math.min(...modelYears)}–${Math.max(...modelYears)}).`
+const description = `Compare ${trimCount} trims across ${vehicleCount} vehicles — pricing, range, charging, cargo & more for every 3-row electric vehicle (${MODEL_YEAR_SPAN}).`
 
 export const viewport: Viewport = {
   width: 'device-width',
