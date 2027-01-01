@@ -62,7 +62,7 @@ describe('fit checks', () => {
   it('third row: within 2 inches is tight, and headroom counts', () => {
     const at = (leg: number, head = 38) => one({ third_row_legroom_in: leg, third_row_headroom_in: head }, { who: 'adults' }).third
     expect([at(32), at(30), at(29.9), at(33, 34)].map((c) => c.status)).toEqual(['ok', 'tight', 'no', 'no'])
-    expect(at(33, 34).why).toContain('34 in of headroom')
+    expect(at(33, 34).why).toContain('34 inches of headroom')
   })
   it('a missing figure is never a fit, and counts like a tight spot', () => {
     const v = judge([car({ cargo_behind_3rd_cu_ft: null, third_row_headroom_in: null })], ans(), USED).cars[0]

@@ -320,7 +320,7 @@ function fitChecks(r: DetailRow, a: Answers): Pick<Checks, 'seats' | 'third' | '
   let third = unknown('No figure', 'we have no third-row measurements for it')
   if (leg !== null && head !== null) {
     const short = Math.min(leg - w.leg, head - w.head)
-    const limiting = leg < w.leg ? `${leg} in of legroom` : `${head} in of headroom`
+    const limiting = leg < w.leg ? `${leg} inches of legroom` : `${head} inches of headroom`
     third = { status: short >= 0 ? 'ok' : short >= -THIRD_ROW_SLACK_IN ? 'tight' : 'no', value: `${leg} in`, why: `the third row is snug for ${w.text} (${limiting})` }
   }
   let park: Check = { status: 'ok', value: 'Outside', why: '' }
@@ -331,7 +331,7 @@ function fitChecks(r: DetailRow, a: Answers): Pick<Checks, 'seats' | 'third' | '
       park = {
         status: spare >= GARAGE_OK_IN ? 'ok' : spare >= GARAGE_TIGHT_IN ? 'tight' : 'no',
         value: spare < 0 ? `${Math.round(-spare)} in over` : `${Math.round(spare)} in spare`,
-        why: spare < 0 ? 'it is longer than your garage' : `it leaves ${Math.round(spare)} in of garage to walk around`,
+        why: spare < 0 ? 'it is longer than your garage' : `it leaves ${Math.round(spare)} inches of garage to walk around`,
       }
     }
   }
@@ -573,18 +573,18 @@ export function highlights(r: DetailRow, c: Condition): { up: string[]; down: st
   if (dc !== null && dc <= 26) up.push(`Fast charges 10–80% in ${dc} min`)
   if (cargo !== null && cargo >= 20) up.push(`${cargo} cu ft with every seat up`)
   if (mi !== null && mi >= 320) up.push(`${mi} miles of rated range${est}`)
-  if (leg !== null && leg >= 33) up.push(`${leg} in of third-row legroom`)
+  if (leg !== null && leg >= 33) up.push(`${leg} inches of third-row legroom`)
   if (c === 'preowned' && r.preowned_low !== null && r.preowned_low < 40000) up.push(`Starts at $${Math.round(r.preowned_low / 1000)}k`)
   if (c === 'new' && num(r.msrp) !== null && (r.msrp as number) < 55000) up.push(`Sticker of ${usd(r.msrp as number)}`)
   if (!up.length && isNacs(r)) up.push('Plugs straight into Superchargers')
   if (r.seats < 7) down.push(`Seats ${r.seats}, not 7`)
-  if (tow !== null && tow < 3500) down.push(`Tows only ${fmt(tow)} lbs`)
+  if (tow !== null && tow < 3500) down.push(`Tows ${fmt(tow)} lbs`)
   if (dc !== null && dc >= 40) down.push(`${dc} min to fast charge`)
-  if (cargo !== null && cargo < 12) down.push(`Only ${cargo} cu ft behind row three`)
+  if (cargo !== null && cargo < 12) down.push(`${cargo} cu ft behind the third row`)
   if (cargo === null) down.push('No cargo figure for this version')
   if (mi !== null && mi < 250) down.push(`${mi} miles of rated range${est}`)
   if (!isNacs(r)) down.push('Needs an adapter at Superchargers')
-  if (wid !== null && wid > 80) down.push(`${wid} in wide before mirrors`)
+  if (wid !== null && wid > 80) down.push(`${wid} inches wide before mirrors`)
   if (r.drivetrain === 'RWD') down.push('Rear-wheel drive only')
   return { up: up.slice(0, 2), down: down.slice(0, 2) }
 }
@@ -606,11 +606,11 @@ export function checklists(r: DetailRow, a: Answers, s: GuideSettings): Checklis
     {
       title: 'Test drive', intro: 'Try the things a spec sheet can’t settle.',
       items: [
-        { id: 'legroom', text: `Put your tallest third-row rider back there for ten minutes.${leg === null ? '' : ` Legroom is ${leg} in.`}` },
+        { id: 'legroom', text: `Put your tallest third-row rider back there for ten minutes.${leg === null ? '' : ` Legroom is ${leg} inches.`}` },
         { id: 'seats', text: 'Install your own car seats. Our data doesn’t cover anchors, so this is the only way to know.' },
         { id: 'cargo', text: `With every seat up, load ${CARGO[a.stuff].text} behind the third row${cargo === null ? '. We have no figure for this version.' : ` (${cargo} cu ft).`}` },
         a.park === 'garage'
-          ? { id: 'garage', text: `Measure your garage to the nearest thing on the floor.${len === null ? '' : ` This car is ${len} in long.`}` }
+          ? { id: 'garage', text: `Measure your garage to the nearest thing on the floor.${len === null ? '' : ` This car is ${len} inches long.`}` }
           : { id: 'parking', text: 'Park it where it will live and check the charging cable reaches.' },
         { id: 'highway', text: 'Drive it on the highway and watch the range estimate, not only the speed.' },
       ],
@@ -625,7 +625,7 @@ export function checklists(r: DetailRow, a: Answers, s: GuideSettings): Checklis
           : { id: 'battery', text: 'Ask for a battery health report and how much battery warranty is left.' },
         { id: 'adapter', text: isNacs(r) ? 'Ask which charging adapters come with it.' : 'This one has a CCS port. Ask for the Supercharger adapter to be included.' },
         pay === 'lease'
-          ? { id: 'lease', text: 'Get the lease in writing: selling price, money factor, residual, miles a year and cash due at signing.' }
+          ? { id: 'lease', text: 'Get the lease in writing: selling price, money factor (the interest charge), residual (the car’s set value at the end), miles a year and cash due at signing.' }
           : { id: 'insurance', text: 'Get the insurance quote before you agree on a price.' },
       ],
     },

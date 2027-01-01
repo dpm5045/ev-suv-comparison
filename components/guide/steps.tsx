@@ -148,7 +148,7 @@ export function YourLife({ settings, pool, rows, answers: a, verdict, setCars }:
           <Pills label="What will you tow?" value={a.tow} onPick={(tow) => setAnswers({ tow })} options={TOW_NEEDS.map((t) => ({ value: t.lbs as number, label: t.label }))} />
         </div>
         <div className="bg-stack">
-          <Panel title={`Legroom for ${w.text}`} note={`Our rule of thumb for ${w.text} is ${w.leg} in. Headroom counts too.`}>
+          <Panel title={`Legroom for ${w.text}`} note={`Our rule of thumb for ${w.text} is ${w.leg} inches. Headroom counts too.`}>
             <LimitBars max={46} limit={{ at: w.leg, label: `Need ${w.leg} in` }} rows={bar('third', (r) => r.third_row_legroom_in)} />
           </Panel>
           <Panel title={`Room for ${g.text}`} note="Behind the third row, with every seat in use.">
@@ -217,7 +217,7 @@ export function Charging({ answers: a, verdict }: StepProps) {
         <div className="bg-stack">
           <Panel
             title={away ? 'Time at a fast charger each week' : 'Hours to put back a normal day'}
-            note={away ? `Covers ${fmt(a.miles * 7)} miles a week. Living without home charging is doable, but it is a chore.` : a.home === '240' ? 'Plug in at dinner, full by breakfast.' : 'A regular outlet adds only a few miles an hour.'}
+            note={away ? `Covers ${fmt(a.miles * 7)} miles a week.` : a.home === '240' ? 'Plug in at dinner, full by breakfast.' : 'A regular outlet adds only a few miles an hour.'}
           >
             <LimitBars
               max={Math.max(away ? 120 : 16, ...verdict.cars.map((c) => c.checks.home.amount ?? 0))}

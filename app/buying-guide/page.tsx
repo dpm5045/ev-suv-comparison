@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/slugs'
 export const metadata: Metadata = {
   title: 'Buying Guide: Which 3-Row EV Fits Your Life?',
   description:
-    'Take your top three 3-row EVs, new or pre-owned, and check them against your family, garage, charging, longest drive and monthly budget to find the one to buy.',
+    'Take your shortlist of three-row EVs, new or pre-owned, and check them against your family, garage, charging, longest drive and monthly budget to find the one to buy.',
   alternates: { canonical: `${SITE_URL}/buying-guide` },
 }
 
@@ -20,7 +20,7 @@ function Intro() {
         <div className="bg-head">
           <h1 className="page-title">Three go in. One comes home.</h1>
           <p className="page-desc">
-            Take your top three 3-row EVs, new or pre-owned, and check them against your family, your garage, your charging, your longest drive and your monthly budget. Six steps, and your answers stay on your device.
+            Take your shortlist of three-row EVs, new or pre-owned, and check them against your family, your garage, your charging, your longest drive and your monthly budget. Six steps, and your answers stay on your device.
           </p>
         </div>
       </main>
