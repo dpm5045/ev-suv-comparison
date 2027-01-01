@@ -17,6 +17,7 @@ export default function Footer() {
             <nav className="footer-links">
               <Link href="/">Home</Link>
               <Link href="/about">About</Link>
+              <Link href="/comparison">The Full Monty</Link>
               <Link href="/market-insights">Market Insights</Link>
               <Link href="/privacy">Privacy Policy</Link>
             </nav>

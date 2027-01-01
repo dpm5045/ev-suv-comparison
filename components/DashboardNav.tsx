@@ -8,7 +8,6 @@ const TABS: { id: TabId; label: string; href: string }[] = [
   { id: 'watchlist', label: 'News Radar', href: '/news-radar' },
   { id: 'specselect', label: 'Spec & Select', href: '/spec-select' },
   { id: 'sidebyside', label: 'Side-by-Side', href: '/side-by-side' },
-  { id: 'comparison', label: 'The Full Monty', href: '/comparison' },
   { id: 'data', label: 'Market Insights', href: '/market-insights' },
   { id: 'glossary', label: 'Glossary', href: '/glossary' },
 ]
@@ -46,6 +45,8 @@ export default function DashboardNav({ activeTab }: Props) {
   const activeTabLabel =
     activeTab === 'overview' ? 'Home'
     : activeTab === 'about' ? 'About'
+    // Not a menu item; reached from Spec & Select, the footer and the vehicle pages
+    : activeTab === 'comparison' ? 'The Full Monty'
     : TABS.find(t => t.id === activeTab)?.label ?? '3RowEV'
 
   return (
@@ -77,7 +78,7 @@ export default function DashboardNav({ activeTab }: Props) {
       {drawerOpen && <div className="nav-drawer-overlay" onClick={() => setDrawerOpen(false)} />}
       <div className={`nav-drawer${drawerOpen ? ' open' : ''}`}>
         <Link href="/" className={`nav-drawer-item${activeTab === 'overview' ? ' active' : ''}`} onClick={() => setDrawerOpen(false)}>Home</Link>
-        {TABS.filter(t => t.id !== 'comparison').map(t => (
+        {TABS.map(t => (
           <Link
             key={t.id}
             href={t.href}

@@ -1732,8 +1732,20 @@ tr[data-clickable='true']:hover td.col-sticky {
 }
 
 .spec-results-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
   margin-bottom: 12px;
 }
+.spec-table-link {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.spec-table-link:hover { text-decoration: underline; }
 .spec-results-count {
   font-size: 15px;
   color: var(--text-muted);
