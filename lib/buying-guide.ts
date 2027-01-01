@@ -9,7 +9,7 @@
  */
 import { carSeatFindings } from './car-seats'
 import { OTD_FIXED_FEES, OTD_TAX_RATE, type DetailRow } from './data'
-import { MIRROR_ALLOWANCE_IN, MIRROR_WIDTHS } from './mirror-widths'
+import { MIRROR_ALLOWANCE_IN, mirrorWidth } from './mirror-widths'
 import { MIN_SPEED_DATING_SEATS, budgetBuckets, budgetPrice, eligibleRows, type Condition } from './selection'
 import { METRIC_PREFS, SPEED_DATING_DEFAULTS, parseSpeedDatingParams, rankConfigurations, type ScoredConfig } from './speed-dating'
 
@@ -395,7 +395,7 @@ const worstOf = (checks: Check[]) => checks.reduce((w, c) => (RANK[c.status] > R
 export function garageFit(r: DetailRow, a: Pick<Answers, 'depth' | 'door' | 'bay'>): { depth: Check; door: Check; sides: Check } {
   const len = num(r.length_in)
   const width = num(r.width_in)
-  const mirrors = MIRROR_WIDTHS[r.vehicle]?.inches ?? null
+  const mirrors = mirrorWidth(r)?.inches ?? null
   const grade = (spare: number, ok: number, tight: number): Status => (spare >= ok ? 'ok' : spare >= tight ? 'tight' : 'no')
 
   let depth = unknown('No figure', 'we have no length for it')
@@ -684,7 +684,7 @@ export function highlights(r: DetailRow, c: Condition): { up: string[]; down: st
   const mi = num(r.range_mi)
   const leg = num(r.third_row_legroom_in)
   const wid = num(r.width_in)
-  const wide = MIRROR_WIDTHS[r.vehicle]?.inches
+  const wide = mirrorWidth(r)?.inches
   const est = r.range_basis === 'manufacturer_estimate' ? ' (maker est.)' : ''
   if (tow !== null && tow >= 5000) up.push(`Tows ${fmt(tow)} lbs`)
   if (dc !== null && dc <= 26) up.push(`Fast charges 10–80% in ${dc} min`)
@@ -720,7 +720,7 @@ export function checklists(r: DetailRow, a: Answers, s: GuideSettings): Checklis
   const len = num(r.length_in)
   const { rear, forward } = carSeats(a)
   const rack = RACK_LIMITS[r.vehicle]
-  const wide = MIRROR_WIDTHS[r.vehicle]?.inches
+  const wide = mirrorWidth(r)?.inches
   const ours = !price ? '' : isNew ? ` Ours is ${usd(price.mid)} at full sticker.` : ` Ours lands between ${usd(price.low)} and ${usd(price.high)}.`
   return [
     {

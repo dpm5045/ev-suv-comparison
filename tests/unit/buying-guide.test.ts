@@ -4,7 +4,7 @@ import { dataYear } from '@/lib/data-stories'
 import { SPEED_DATING_DEFAULTS } from '@/lib/speed-dating'
 import { budgetBuckets, budgetPrice } from '@/lib/selection'
 import { CAR_SEAT_TESTS, carSeatFindings, carSeatTest, relatedTest } from '@/lib/car-seats'
-import { MIRROR_ALLOWANCE_IN, MIRROR_WIDTHS } from '@/lib/mirror-widths'
+import { MIRROR_ALLOWANCE_IN, mirrorWidth } from '@/lib/mirror-widths'
 import {
   DEFAULT_ANSWERS, LOAN_RATES, betterVersion, carSeats, checklists, flips, garageFit, guidePool, guidePrice, guideQuery, highlights, judge, leaseKey, leaseQuote,
   loanPayment, moneyAnswers, parseGuideSettings, parseStep, pickCars, quoteKey, relevantChecks, sanitizeAnswers,
@@ -105,17 +105,19 @@ describe('newer versions above the budget', () => {
 describe('garage width', () => {
   const X = { vehicle: 'Tesla Model X', width_in: 78.7 } // 89.4 with mirrors
   const fit = (p: Partial<DetailRow>, a: Partial<Answers> = {}) => garageFit(car(p), ans(a))
-  it('every mirror figure is sourced, for a car we list, and wider than its body by less than the allowance', () => {
-    for (const [vehicle, m] of Object.entries(MIRROR_WIDTHS)) {
-      const rows = DATA.details.filter((r) => r.vehicle === vehicle)
-      expect(rows.length).toBeGreaterThan(0)
-      for (const r of rows) {
-        expect(m.inches).toBeGreaterThan(r.width_in!)
-        expect(m.inches - r.width_in!).toBeLessThanOrEqual(MIRROR_ALLOWANCE_IN)
-      }
+  it('every mirror figure is sourced, and wider than its body by less than the allowance', () => {
+    const rows = DATA.details.filter((r) => mirrorWidth(r) && r.width_in !== null)
+    expect(new Set(rows.map((r) => r.vehicle)).size).toBeGreaterThan(5)
+    for (const r of rows) {
+      const m = mirrorWidth(r)!
+      expect(m.inches).toBeGreaterThan(r.width_in!)
+      expect(m.inches - r.width_in!).toBeLessThanOrEqual(MIRROR_ALLOWANCE_IN)
       expect(m.source.url).toMatch(/^https:/)
       expect(m.source.evidence).toContain(String(m.inches))
     }
+  })
+  it('uses the figure for the model year: the R1S is listed wider from 2026', () => {
+    expect([2024, 2025, 2026, 2027].map((year) => mirrorWidth({ vehicle: 'Rivian R1S', year })?.inches)).toEqual([87.1, 87.1, 88.4, 88.4])
   })
   it('the door is judged with the mirrors out', () => {
     expect([8, 9, 16].map((door) => fit(X, { door }).door.status)).toEqual(['tight', 'ok', 'ok'])

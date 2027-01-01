@@ -9,7 +9,7 @@ import {
   type Answers, type CostCheck, type GuidePool, type GuideSettings, type Judged, type Verdict,
 } from '@/lib/buying-guide'
 import { carSeatFindings, carSeatTest, relatedTest } from '@/lib/car-seats'
-import { MIRROR_ALLOWANCE_IN, MIRROR_WIDTHS } from '@/lib/mirror-widths'
+import { MIRROR_ALLOWANCE_IN, mirrorWidth } from '@/lib/mirror-widths'
 import type { DetailRow } from '@/lib/data'
 import { budgetBuckets, budgetPrice } from '@/lib/selection'
 import { PREFERENCE_OPTIONS } from '@/lib/speed-dating'
@@ -228,7 +228,7 @@ export function YourLife({ settings, pool, rows, answers: a, verdict, setCars }:
               <div>
                 {verdict.cars.map(({ row }) => {
                   const { door, sides } = garageFit(row, a)
-                  const mirrors = MIRROR_WIDTHS[row.vehicle]
+                  const mirrors = mirrorWidth(row)
                   return (
                     <div key={row.id} className="bg-seat-row">
                       <span className="bg-seat-id"><ShortBadge vehicle={row.vehicle} /></span>
