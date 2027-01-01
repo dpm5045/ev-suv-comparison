@@ -3557,7 +3557,7 @@ html[data-theme="light"] .bg-go { color: #fff; }
 
 /* Bars: square at the baseline, rounded at the data end, one color for every car */
 .bg-bars { display: flex; flex-direction: column; }
-.bg-bar { display: grid; grid-template-columns: 84px minmax(0, 1fr) 100px 116px; gap: 14px; align-items: center; min-height: 44px; }
+.bg-bar { display: grid; grid-template-columns: 104px minmax(0, 1fr) 100px 116px; gap: 14px; align-items: center; min-height: 44px; }
 .bg-bar .bg-status { justify-self: end; }
 .bg-bar--limit { min-height: 20px; }
 .bg-bar--limit .bg-limit { grid-column: 2; }
@@ -3580,8 +3580,11 @@ html[data-theme="light"] .bg-go { color: #fff; }
 .bg-garage-floor { position: absolute; inset: 0 auto 0 0; border: 2px solid var(--border-light); border-right-color: var(--text); background: var(--surface2); }
 .bg-garage-car { position: absolute; left: 0; top: 10px; height: 36px; color: var(--bg-mark); }
 .bg-garage-car svg { display: block; width: 100%; height: 100%; }
-.bg-seat-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); }
+.bg-seat-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); }
 .bg-seat-row:first-child { border-top: 0; }
+.bg-kids { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid var(--border); }
+.bg-kids:first-child { border-top: 0; }
+.bg-kids li { padding-left: 0; }
 .bg-seat-fix { grid-column: 1 / -1; }
 
 .bg-trips { display: flex; flex-direction: column; gap: 22px; }

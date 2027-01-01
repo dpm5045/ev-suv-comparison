@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { test, expect, type Page } from '@playwright/test'
 
 const ready = async (page: Page, url: string) => {
@@ -45,6 +46,29 @@ test('answers change the verdict and survive a reload', async ({ page }) => {
   await page.reload()
   await expect(page.getByRole('button', { name: '7', exact: true })).toHaveAttribute('aria-pressed', 'true')
 })
+
+for (const width of [1280, 320]) {
+  test(`car seats and a bike rack carry through to the checklist (${width}px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await ready(page, '/buying-guide?condition=new&budget=all&step=2')
+    await expect(page.getByRole('heading', { name: 'Car seats, tested' })).toHaveCount(0)
+    await page.getByRole('group', { name: /^Rear-facing car seats/ }).getByRole('button', { name: '1' }).press('Enter')
+    await page.getByRole('group', { name: /^Forward-facing seats/ }).getByRole('button', { name: '2' }).click()
+    await expect(page.locator('.bg-kids')).toHaveCount(3)
+    await page.getByRole('button', { name: 'Bike rack' }).click()
+    await expect(page.locator('.bg-seat-row').filter({ hasText: 'Ask dealer' })).toHaveCount(3)
+    await noOverflow(page)
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+    expect(axe.violations).toEqual([])
+    await ready(page, '/buying-guide?condition=new&budget=all&step=5')
+    await expect(page.getByRole('row', { name: /^Car seats/ })).toBeVisible()
+    await expect(page.getByRole('row', { name: /^Bike rack/ })).toBeVisible()
+    await noOverflow(page)
+    await ready(page, '/buying-guide?condition=new&budget=all&step=6')
+    await expect(page.getByText(/rear-facing seat behind the front passenger/)).toBeVisible()
+    await expect(page.getByText(/weight limit for a bike rack/)).toBeVisible()
+  })
+}
 
 test('lease: only new cars, and only the shopper’s own quotes settle it', async ({ page }) => {
   await ready(page, '/buying-guide?condition=new&budget=all&step=4')
