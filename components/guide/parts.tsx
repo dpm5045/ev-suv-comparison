@@ -113,6 +113,9 @@ export function RateInput({ label, value, note, onSet }: { label: string; value:
 
 export interface BarRow { id: string; vehicle: string; amount: number | null; value: string; status: Status }
 
+/** Where a limit's label sits: over its line, but never past the edge of the chart */
+export const labelAt = (left: string) => ({ left: `clamp(48px, ${left}, calc(100% - 48px))` })
+
 /** One bar per car against a labelled limit. Every value is also written out. */
 export function LimitBars({ rows, max, limit }: { rows: BarRow[]; max: number; limit?: { at: number; label: string } }) {
   const pc = (n: number) => `${Math.min(100, (n / max) * 100)}%`
@@ -120,7 +123,7 @@ export function LimitBars({ rows, max, limit }: { rows: BarRow[]; max: number; l
     <div className="bg-bars">
       {limit && (
         <div className="bg-bar bg-bar--limit" aria-hidden="true">
-          <div className="bg-limit"><span style={{ left: pc(limit.at) }}>{limit.label}</span></div>
+          <div className="bg-limit"><span style={labelAt(pc(limit.at))}>{limit.label}</span></div>
         </div>
       )}
       {rows.map((r) => (

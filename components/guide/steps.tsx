@@ -16,7 +16,7 @@ import { toSlug } from '@/lib/slugs'
 import { useIsLightTheme } from '../useIsLightTheme'
 import VehicleBadge from '../VehicleBadge'
 import { setAnswers, toggleDone } from './store'
-import { LimitBars, MoneyInput, Panel, Pills, RateInput, ShortBadge, Slider, Source, StatusTag, StepHead, TallyTag } from './parts'
+import { LimitBars, MoneyInput, Panel, Pills, RateInput, ShortBadge, Slider, Source, StatusTag, StepHead, TallyTag, labelAt } from './parts'
 
 export interface StepProps {
   settings: GuideSettings
@@ -329,7 +329,7 @@ export function RealCost({ settings, answers: a, verdict }: StepProps) {
                 <span><i className="bg-key bg-key--2" />Insurance, once you add a quote</span>
               </div>
             )}
-            <div className="bg-limit" aria-hidden="true"><span style={{ left: pc(limit) }}>{pay === 'cash' ? 'Cash' : 'Ceiling'} {usd(limit)}</span></div>
+            <div className="bg-limit" aria-hidden="true"><span style={labelAt(pc(limit))}>{pay === 'cash' ? 'Cash' : 'Ceiling'} {usd(limit)}</span></div>
             <div className="bg-costs">
               {verdict.cars.map(({ row, checks: { cost } }) => {
                 const first = pay === 'cash' ? cost.total : cost.payment

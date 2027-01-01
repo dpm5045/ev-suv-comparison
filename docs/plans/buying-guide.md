@@ -1,6 +1,6 @@
 # Plan: EV buying guide (`/buying-guide`)
 
-**Status:** design, revised after Codex's review of `1685fa3` (see "Review changes"). Nothing is built, and the owner has not yet approved the build.
+**Status:** approved by the owner on 2027-01-01 and built (`lib/buying-guide.ts`, `components/guide/`, `app/buying-guide/`). Where the build differs from this plan: the guide is in the main menu (the owner moved The Full Monty out to make room); electricity and gas use EIA's 2027 forecast ($0.187/kWh, $3.52); and an "Any price" search starts its cost ceiling at the top budget's level. The charts have no hover labels, because every value is already written beside its bar.
 
 **Prototype:** `docs/plans/buying-guide/prototype.dc.html`, the source of the clickable design "EV buying guide". It is reference material, not site code: the markup uses a design tool's template tags, and the logic is the `<script data-dc-script>` block at the end (`checks()`, `judge()`, `renderVals()`). Its cars are a snapshot of the site's own output, ranked on range then storage (data of 2026-12-21): pre-owned under $60k (61 rows), new under $60k (5) and new $60k to $90k (26). Each set holds the Speed Dating picks plus the other eligible versions.
 
@@ -68,7 +68,7 @@ Formulas:
 
 - Estimates only: energy per mile = `battery_kwh / range_mi`; wall energy = that / 0.9. 240 V power = min(`onboard_ac_kw`, 9.6); wall outlet = 1.44 kW.
 - Highway range = 90% of `range_mi`, times 0.75 when freezing. First leg uses 100 to 10%, later legs 80 to 10%. A stop takes `dc_fast_charge_10_80_min`, and the last one is prorated.
-- Cost = midpoint of `preowned_range` (used) or `msrp + destination` (new), through the site's OTD formula, less the down payment, amortized; plus the shopper's own insurance quotes. Electricity at $0.18/kWh is shown beside it.
+- Cost = midpoint of `preowned_range` (used) or `msrp + destination` (new), through the site's OTD formula, less the down payment, amortized; plus the shopper's own insurance quotes. Electricity at $0.187/kWh is shown beside it.
 
 **Charts.** One mark color for every car (checked for color-blind separation and contrast in both themes), because several brand colors match the fits, tight and dealbreaker colors. Brand color stays in the name badge. Every limit is a labelled dashed line, and every charted value is also written out.
 
@@ -78,7 +78,7 @@ The limits are rules of thumb chosen for the prototype. None has a source yet.
 
 ## Building it in the site
 
-- **Route:** `app/buying-guide/page.tsx` (thin server page with metadata) and a client component in `components/pages/`. Not in the main nav at first; added to the sitemap.
+- **Route:** `app/buying-guide/page.tsx` (thin server page with metadata) and a client component in `components/pages/`. In the main menu and the sitemap.
 - **Logic:** pure functions in `lib/buying-guide.ts`, beside `lib/speed-dating.ts`. It reuses `eligibleRows`, `rankConfigurations`, `budgetPrice`, `OTD_TAX_RATE` and `OTD_FIXED_FEES`. Limits and rates sit in one constants block.
 - **Cars by `id`:** the three configurations travel in the URL by row `id`, with the Speed Dating settings, so a link survives a reload. Unknown ids fall back to the top three. The version list for a model comes from `eligibleRows()`, so it respects the budget.
 - **Answers:** in `localStorage`, versioned, never in the URL, because budget and insurance are private. The page must work without it.

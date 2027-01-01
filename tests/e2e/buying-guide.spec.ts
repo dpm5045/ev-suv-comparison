@@ -82,3 +82,11 @@ test('checklist ticks are saved, and it copies', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Start over' }).click()
   await expect(page.locator('article.bg-card')).toHaveCount(3)
 })
+
+for (const width of [320, 780, 1024]) {
+  test(`the menu and the comparison table fit a ${width}px screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await ready(page, '/buying-guide?condition=new&budget=all&step=5')
+    await noOverflow(page)
+  })
+}

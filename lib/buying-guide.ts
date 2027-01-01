@@ -179,16 +179,16 @@ export const LIMITS = {
   depth: [16, 24, 1], miles: [10, 120, 5], trip: [100, 800, 25], cap: [400, 4000, 25], down: [0, 60000, 1000], cash: [20000, 200000, 1000],
 } as const
 
-/** Starting points for the sliders: placeholders until the shopper sets their own. */
+/** Starting points for the sliders, roughly the top of each budget, until the shopper sets their own. "Any price" starts as high as the top budget. */
 const START: Record<string, { cap: number; cash: number }> = {
   'preowned:under40': { cap: 700, cash: 40000 },
   'preowned:under60': { cap: 950, cash: 50000 },
   'preowned:60plus': { cap: 1500, cash: 80000 },
-  'preowned:all': { cap: 950, cash: 50000 },
+  'preowned:all': { cap: 1500, cash: 80000 },
   'new:under60': { cap: 1200, cash: 65000 },
   'new:60to90': { cap: 1500, cash: 85000 },
   'new:90plus': { cap: 2500, cash: 130000 },
-  'new:all': { cap: 1500, cash: 85000 },
+  'new:all': { cap: 2500, cash: 130000 },
 }
 
 /** The money answers in force: what the shopper set, else the starting point. Used cars can't be leased. */

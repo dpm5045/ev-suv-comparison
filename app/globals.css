@@ -148,6 +148,14 @@ body {
 }
 
 /* ── Nav Tabs (inside header) ── */
+/* Tablets and small laptops: tighter tabs, so the whole menu fits */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .header-nav .nav-tab { padding-left: 8px; padding-right: 8px; }
+  .site-header .header-inner { padding: 0 16px; }
+}
+@media (min-width: 769px) and (max-width: 880px) {
+  .header-nav .nav-tab { padding-left: 6px; padding-right: 6px; font-size: 13px; }
+}
 .nav-tabs { display: none; /* legacy — now using .header-nav */ }
 .nav-tab {
   padding: 10px 20px;
@@ -3464,7 +3472,7 @@ button.spec-section-title { width: 100%; font-size: 12px; font-weight: 600; text
   display: flex; flex-direction: column; gap: 28px; padding-top: 32px;
 }
 html[data-theme="light"] .bg-guide { --bg-mark: #2563eb; --bg-mark2: #ea580c; --bg-ok: #15803d; --bg-tight: #a14a08; }
-.bg-guide .vehicle-badge { white-space: nowrap; }
+.bg-guide .vehicle-badge { white-space: nowrap; justify-self: start; }
 .bg-body, .bg-stack, .bg-questions, .bg-decide { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .bg-body { gap: 28px; }
 .bg-head { display: flex; flex-direction: column; gap: 12px; }
@@ -3593,9 +3601,12 @@ html[data-theme="light"] .bg-stop { background: #2563eb; color: #fff; }
 .bg-other { border-top: 1px solid var(--border-light); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5; }
 .bg-decide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
 .bg-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.bg-table th, .bg-table td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--border); }
-.bg-table tr > :last-child { padding-right: 0; }
-.bg-table tbody th { font-weight: 500; color: var(--text-muted); }
+.bg-table :is(th, td), .bg-table tr:hover :is(th, td) {
+  position: static; background: none; text-align: left; vertical-align: top; white-space: normal;
+  text-transform: none; letter-spacing: normal; font-size: inherit; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--border);
+}
+.bg-table tr > :last-child:last-child { padding-right: 0; }
+html .bg-table tbody th { font-weight: 500; color: var(--text-muted); }
 .bg-table tbody tr:last-child > * { border-bottom: 0; }
 .bg-cell-value { display: block; font: 13px/1.4 var(--mono); letter-spacing: -0.02em; color: var(--text-muted); }
 .bg-flip {
@@ -3624,8 +3635,8 @@ html[data-theme="light"] .bg-stop { background: #2563eb; color: #fff; }
   .bg-bar--limit { padding: 0; }
   .bg-bar--limit .bg-limit { grid-column: 1 / -1; }
   .bg-seat-row { grid-template-columns: minmax(0, 1fr); }
-  .bg-table { font-size: 13px; }
-  .bg-table th, .bg-table td { padding-right: 6px; }
+  .bg-table { font-size: 13px; table-layout: fixed; overflow-wrap: anywhere; }
+  .bg-table tr > * { padding-right: 6px; }
   .bg-table .bg-status { font-size: 12px; gap: 4px; white-space: normal; }
   .bg-table .vehicle-badge { font-size: 12px; padding: 3px 5px; white-space: normal; }
   .bg-cell-value { font-size: 12px; }
