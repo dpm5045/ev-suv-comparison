@@ -88,7 +88,7 @@ app/
 └── compare/[slug]/     → static pairwise comparison page
 ```
 
-The buying guide's decision logic (limits, sourced rates, cost math, verdicts) is pure code in `lib/buying-guide.ts`; its steps are in `components/guide/`. The URL holds the search, the three row ids and the step; the shopper's answers and quotes stay in `localStorage` (`components/guide/store.ts`), never in the URL. Design and reasoning: `docs/plans/buying-guide.md`.
+The buying guide's decision logic (limits, sourced rates, cost math, verdicts) is pure code in `lib/buying-guide.ts`; its steps are in `components/guide/`. The URL holds the search, the three row ids and the step; the shopper's answers and quotes stay in `localStorage` (`components/guide/store.ts`), never in the URL. Design and reasoning: `docs/plans/buying-guide.md`. Car-seat test results, with sources, are in `lib/car-seats.ts` (`docs/plans/buying-guide-car-seats.md`).
 
 Speed Dating ranking logic lives in `lib/speed-dating.ts` (scores only the trims that fit the chosen budget); chart data and headlines for the Market Insights tab live in `lib/data-stories.ts`. Old `/watch-list`, `/explore` and `/data` URLs redirect to `/news-radar` and `/market-insights`.
 

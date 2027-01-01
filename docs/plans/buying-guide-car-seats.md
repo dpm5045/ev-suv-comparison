@@ -1,6 +1,12 @@
 # Plan: car seats and bike racks in the buying guide
 
-**Status:** proposal, waiting for the owner's go-ahead. Nothing is built.
+**Status:** built in PR 117 so the owner has a preview to react to; merging is the owner's decision.
+
+**Codex's review of this plan** made three points, all accepted:
+
+1. *Results must match the seating layout tested.* A test now covers only the seat count and model years it speaks for (`covers`). EV9 and IONIQ 9 versions with seven seats, and EV9s with the Relaxation seats, read "Not known". Years past the tested one need a second source: IIHS carries one child-seat rating across EV9 2024-27, R1S 2022-27 and EX90 2025-26.
+2. *The rear-facing test sat behind the front passenger.* A second rear-facing seat, behind the driver, is "Not known" for every car.
+3. *A B is not always a fit.* A B or C is now tight, and the guide says what the problem was.
 
 ## Goal
 
@@ -39,24 +45,23 @@ So the guide should answer what a family with young children finds out in the fi
 
 ### Car seats (step 2)
 
-- **Question:** "Who rides in a car seat?" with two counters, 0 to 3 each: "Rear-facing (infant or toddler)" and "Forward-facing or booster". Both start at 0, and the check appears only when one is above 0. The total can't exceed the number of people less the driver.
-- **Where the seats go:** the guide fills the second row first with rear-facing seats, then forward-facing ones, two to a row, because no tested car fit three across. The rest go in the third row.
-- **The check, "Car seats":** the worst result among the placements that apply.
+- **Questions:** "Rear-facing car seats, infant or toddler" and "Forward-facing seats and boosters", 0 to 3 each, starting at none. The check appears once one is above 0. The total can't exceed the passengers.
+- **Where the seats go:** rear-facing first, two to the second row (no tested car fit three across), the rest in the third.
 
-| Situation | Grade used |
+| Seat | Result used |
 |---|---|
-| Any rear-facing seat in row 2 | Infant seat and rear-facing convertible, the lower |
-| A forward-facing seat or booster in row 3 | Forward-facing seat and booster in row 3, the lower |
-| Anyone in row 3 | Third-row entry |
-| A rear-facing seat pushed to row 3 | Not known: the test doesn't cover it |
-| More than four car seats | Not known |
+| First rear-facing, behind the front passenger | Lower of infant seat and rear-facing convertible |
+| Second rear-facing, behind the driver | Not known |
+| Third rear-facing | Not known |
+| Forward-facing or booster, second row | Lower of the two second-row grades |
+| Forward-facing or booster, third row | Lower of the two third-row grades |
+| Anyone in the third row past a car seat | Third-row entry; "Not known" on trims without the power seat that was graded |
 
-- **Grades to verdicts:** A or B fits, C is tight, D or F is a dealbreaker. A B is described in words ("taller front passengers may want more room"), because Cars.com defines it as one issue, not a poor fit. Forward-facing seats and boosters in row 2 are graded A or B everywhere and decide nothing.
-- **No test of the current car:** "Not known". That counts like a tight spot, as every missing figure in the guide does. Older tests are linked as background and never scored.
-- **Reaching the third row with car seats in row 2:** six-seat versions leave a gap between the second-row chairs; most seven-seat versions have a bench, where a car seat has to come out or slide. The guide says which applies. It needs a sourced second-row layout per version, because the seat count alone misleads (the seven-seat Escalade IQ has two second-row chairs). Text only, not scored.
-- **Panel:** "Car seats, tested", one block per car: the infant-seat finding in a sentence, third-row entry, the number of LATCH positions, and a link to the test with its year. Grades are credited to Cars.com.
-- **Step 5:** a "Car seats" row, and a "You add an infant seat" flip under "What would change the answer".
-- **Step 6, test drive:** bring your own seat; install it behind the front passenger and sit in front of it; try reaching the third row with it in place; try three across if you need it. For every car: check the VIN for open recalls at nhtsa.gov. For the VISTIQ: ask for proof the third-row recall is done.
+- **Verdicts:** A fits, B or C is tight, D or F is a dealbreaker. Anything untested is "Not known", which counts like a tight spot, as every missing figure in the guide does.
+- **Older designs:** the Model X (2019) and Model Y (2021) tests are linked as background and never scored.
+- **Panel:** "Car seats, tested": each seat's place, grade and finding, whether three fit across, the lower anchors, and the source.
+- **Step 5:** a "Car seats" row and a "You add an infant seat" flip.
+- **Step 6:** install your own seat and sit in front of it; try the third row with seats in; try three across on a bench; look up the VIN for recalls, with the VISTIQ's third-row recall named.
 
 ### Bike rack (steps 2 and 6)
 
@@ -64,20 +69,15 @@ So the guide should answer what a family with young children finds out in the fi
 - **It never counts for or against a car.** The check shows "Ask the dealer" with the maker's limit where one is published (the Model Y's 160 lbs). The towing rating is not used.
 - Step 6 adds: ask whether this car has a factory hitch receiver, ask for its limit for a rack (not a trailer) and weigh that against the rack plus bikes, and check that the liftgate opens with the rack on.
 
-### Data
+### Data and logic
 
-- New `lib/car-seat-tests.json`, keyed by vehicle and the model years each test covers. Tests describe a model, not a trim, so they don't belong on the rows of `ev-data.json`. Each record holds the grades, the tested seat layout, the anchor count, and for each source a `source_url`, `verified_on` and quoted `evidence`.
-- `npm run validate` checks that vehicles and years exist in `ev-data.json`, grades are A to F, and no record lacks a source.
-- A test covers a later model year only if the car was not redesigned. The record states the years.
-
-### Logic and privacy
-
-- Pure functions in `lib/buying-guide.ts`. The two counters join the answers in `localStorage` with defaults, so stored answers keep working. Nothing new goes in the URL.
+- `lib/car-seats.ts` holds the tests as sourced constants, like those in `lib/buying-guide.ts`, each with `url`, `verified_on` and a quoted `evidence`. Tests describe a layout, not a trim, so they don't belong on the rows of `ev-data.json`. A unit test fails if a record lacks a source, covers years without support, or matches no row.
+- The answers stay in `localStorage` with defaults, so stored answers keep working. Nothing new goes in the URL.
 
 ## Tests
 
-- Unit: each grade to its verdict; placement of one to five seats; rear-facing seats pushed to row 3; untested cars never fit; older tests never score; the check is absent with no car seats; the bike rack never changes the pick; every record has a source.
-- Browser: counters by keyboard and on a phone, no overflow, axe on step 2 with car seats set, and a bike rack carried through to the checklist.
+- Unit: sources, which versions a test covers, grades to verdicts, placement, a second rear-facing seat, more seats than passengers, and that a bike rack never changes the pick.
+- Browser: both questions through to the checklist at 1280 and 320 pixels, by keyboard, with an accessibility scan and no overflow.
 
 ## Limits
 
