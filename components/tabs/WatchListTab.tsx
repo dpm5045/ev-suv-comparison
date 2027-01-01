@@ -243,7 +243,7 @@ export default function WatchListTab() {
       <section id="departures" className="wl-section wl-section--spaced">
         <div className="wl-section-head">
           <h2 className="wl-h2">Departures</h2>
-          <p className="wl-section-desc">No longer built for the US. Used pricing stays in the comparison.</p>
+          <p className="wl-section-desc">No longer built for the US.</p>
         </div>
         {GOODBYELIST_VEHICLES.map((g) => (
           <article key={g.vehicle} className="wl-card wl-departure">

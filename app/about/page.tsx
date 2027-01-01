@@ -13,7 +13,7 @@ const activeTrimCount = DATA.details.filter(d => !isWatchlistVehicle(d.vehicle))
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'About the 3-Row EV Comparison Tool — mission, data sources, and methodology.',
+  description: 'About the 3-Row EV Comparison Tool — mission, data sources and methodology.',
   alternates: { canonical: `${SITE_URL}/about` },
 }
 
@@ -33,14 +33,13 @@ export default function AboutPage() {
           <section className="info-section">
             <h2>My Mission</h2>
             <p>
-              The 3-row electric vehicle market is growing fast, but comparing vehicles across
-              different manufacturers is surprisingly difficult. Specs are scattered across
-              press releases, configurators, and review sites — each presenting data differently.
+              Comparing three-row electric vehicles from different manufacturers is hard. The specs are
+              scattered across press releases, configurators and review sites, and each one presents
+              them differently.
             </p>
             <p>
-              I built this tool to solve that problem. Every spec, price, and measurement is
-              normalized and presented side-by-side so you can make informed decisions without
-              jumping between a dozen browser tabs.
+              I built this tool to put them in one place. Specs, prices and measurements use the same
+              units and sit side by side, so you can compare cars without a dozen browser tabs.
             </p>
           </section>
 
@@ -49,11 +48,11 @@ export default function AboutPage() {
             <p>
               This tool currently tracks <strong>{activeTrimCount} trims</strong> across{' '}
               <strong>{activeCount} vehicles</strong> available in the US market, plus{' '}
-              <strong>{watchlistCount} upcoming vehicles</strong> on our watchlist — <strong>{trimCount} trims</strong> across{' '}
+              <strong>{watchlistCount} upcoming vehicles</strong> on the watch list. That makes <strong>{trimCount} trims</strong> across{' '}
               <strong>{vehicleCount} vehicles</strong> in total. Each vehicle listing includes:
             </p>
             <ul>
-              <li>Pricing (MSRP, federal tax credit eligibility, pre-owned values)</li>
+              <li>Pricing (MSRP, destination and pre-owned ranges)</li>
               <li>Range and battery specifications</li>
               <li>Charging times (Level 2 and DC fast charging)</li>
               <li>Cargo measurements and seat configurations</li>
@@ -64,13 +63,14 @@ export default function AboutPage() {
           <section className="info-section">
             <h2>Data Sources &amp; Methodology</h2>
             <p>
-              All data is sourced from official manufacturer specifications, EPA filings,
-              and verified press materials. I update the database regularly as new models
-              are announced and existing models receive updates.
+              Specs come from manufacturers&apos; published figures where I can get them, and otherwise from
+              specs databases and the automotive press. Prices are checked every week, and new models are
+              added as they are announced.
             </p>
             <p>
-              New pricing reflects MSRP as published by the manufacturer. Where data is
-              unavailable or unconfirmed, fields are marked as TBD or N/A rather than estimated.
+              New prices are the manufacturer&apos;s MSRP. Pre-owned prices are estimates, scaled weekly to
+              CarGurus market averages where CarGurus tracks that model year. Some driving ranges are the
+              manufacturer&apos;s own estimate. Anything unavailable or unconfirmed is marked TBD or N/A.
             </p>
             <p>
               For charging terminology and field definitions, see
@@ -83,8 +83,7 @@ export default function AboutPage() {
             <h2>Independence</h2>
             <p>
               This site is independently operated and is not affiliated with, sponsored by,
-              or endorsed by any automaker. My goal is to provide unbiased, accurate
-              information to help consumers navigate the 3-row EV market.
+              or endorsed by any automaker.
             </p>
           </section>
 

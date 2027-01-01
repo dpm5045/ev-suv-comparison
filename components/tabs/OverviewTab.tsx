@@ -218,7 +218,7 @@ export default function OverviewTab({ condition, budget, pref1, pref2, onFilters
     const b2 = bestOn(p2)
     if (b1 && b2) return 'Leads the field on both of your picks.'
     if (b1) return `The best ${PICK_NOUN[p1]} in your budget.`
-    if (b2) return `The best ${PICK_NOUN[p2]} of the bunch, with the ${PICK_NOUN[p1]} to match.`
+    if (b2) return `The best ${PICK_NOUN[p2]} in your budget, and the top score on your two picks together.`
     return `The best balance of ${PICK_NOUN[p1]} and ${PICK_NOUN[p2]} in your budget.`
   }
 
@@ -259,7 +259,7 @@ export default function OverviewTab({ condition, budget, pref1, pref2, onFilters
   const teaser = valueHeadline
     ? { headline: valueHeadline, dek: COST_PER_MILE_DEK, source: costPerMileSource(), chart: <CostPerMileChart />, label: 'Bar chart of MSRP per mile of rated range for each model.' }
     : usedLine
-      ? { headline: usedLine, dek: USED_DEK, source: usedSource(), chart: <UsedChart />, label: 'Dumbbell chart of cost per mile of range, best used trim against best new trim, for each model.' }
+      ? { headline: usedLine, dek: USED_DEK, source: usedSource(), chart: <UsedChart />, label: 'Dumbbell chart of cost per mile of range, best new trim against best used trim, for each model.' }
       : null
   const moreLinks = [choiceHeadline(), priceHeadline(), rangeHeadline(), valueHeadline ? usedLine : null].filter(
     (h): h is string => !!h,
