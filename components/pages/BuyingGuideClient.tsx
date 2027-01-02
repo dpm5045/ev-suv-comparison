@@ -68,7 +68,7 @@ export default function BuyingGuideClient() {
   const props: StepProps = {
     settings, pool, rows, answers, verdict, done, homeHref, href,
     setCars: (next) => router.replace(url(settings, next, step), { scroll: false }),
-    setSettings: (s) => router.replace(`/buying-guide?${guideQuery(s, { step })}`, { scroll: false }),
+    setSettings: (s, keep = []) => router.replace(url(s, keep, step), { scroll: false }),
   }
   const seen = checksByStep(Math.max(step, reached))
 
