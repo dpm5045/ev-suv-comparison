@@ -3088,6 +3088,14 @@
         "verified_on": "2026-11-16",
         "evidence": "Derived: KBB \"starting at $41,630\" for the Model Y RWD \"including destination and order fees\" minus Electrek's $39,990 \"before the destination fee\" (https://electrek.co/2026/11/13/tesla-kills-41990-model-y-awd-configurator/) = $1,640 ($1,390 destination + $250 order fee).",
         "legacy": "name_keyed"
+      },
+      "width_in": {
+        "source_url": "https://www.tesla.com/ownersmanual/modely/en_ca/GUID-1E76B638-7B12-4D9A-8767-94B7F1E92A0E.html",
+        "verified_on": "2027-01-01",
+        "evidence": "Model Y L (6-Seater), Overall Width: Excluding mirrors 75.6 in, 1920 mm",
+        "method": "observed",
+        "method_version": 1,
+        "value": 75.6
       }
     },
     "cadillac-escalade-iq-2026-sport": {
