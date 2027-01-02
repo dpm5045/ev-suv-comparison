@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { DATA, isWatchlistVehicle, type DetailRow } from '@/lib/data'
 import { dataYear } from '@/lib/data-stories'
 import { SPEED_DATING_DEFAULTS } from '@/lib/speed-dating'
-import { budgetBuckets } from '@/lib/selection'
+import { budgetBuckets, budgetPrice } from '@/lib/selection'
+import { CAR_SEAT_TESTS, carSeatFindings, carSeatTest, relatedTest } from '@/lib/car-seats'
+import { MIRROR_ALLOWANCE_IN, mirrorWidth } from '@/lib/mirror-widths'
 import {
-  DEFAULT_ANSWERS, LOAN_RATES, betterVersion, checklists, flips, guidePool, guidePrice, guideQuery, highlights, judge, leaseKey, leaseQuote,
-  loanPayment, moneyAnswers, parseGuideSettings, parseStep, pickCars, quoteKey, sanitizeAnswers,
+  DEFAULT_ANSWERS, LOAN_RATES, betterVersion, carSeats, checklists, flips, garageFit, guidePool, guidePrice, guideQuery, highlights, judge, leaseKey, leaseQuote,
+  loanPayment, moneyAnswers, parseGuideSettings, parseStep, pickCars, quoteKey, relevantChecks, sanitizeAnswers,
   type Answers, type GuideSettings,
 } from '@/lib/buying-guide'
 
@@ -47,7 +49,7 @@ describe('settings and cars from the URL', () => {
   })
   it('handles no matches and one match', () => {
     const p = pool(USED)
-    expect(pickCars({ matches: [], versions: [] }, 'x')).toEqual([])
+    expect(pickCars({ matches: [], versions: [], pricedOut: [] }, 'x')).toEqual([])
     expect(pickCars({ ...p, matches: p.matches.slice(0, 1) }, null)).toHaveLength(1)
   })
   it('offers only versions sold in the chosen condition', () => {
@@ -73,6 +75,69 @@ describe('fit checks', () => {
     expect([19, 18, 17].map((depth) => one({ length_in: 200 }, { depth }).park.status)).toEqual(['tight', 'tight', 'no'])
     expect(one({ length_in: 260 }, { park: 'out' }).park.status).toBe('ok')
     expect(one({ towing_lbs: 3500 }, { tow: 5000 }).tow.status).toBe('no')
+  })
+})
+
+describe('newer versions above the budget', () => {
+  it('names only newer years that truly cost more than the budget', () => {
+    for (const condition of ['new', 'preowned'] as const) for (const b of budgetBuckets(condition)) {
+      const s = { ...USED, condition, budget: b.id }
+      const p = pool(s)
+      if (b.id === 'all') expect(p.pricedOut).toEqual([])
+      for (const r of p.pricedOut) {
+        const listed = p.versions.filter((v) => v.vehicle === r.vehicle)
+        expect(listed.length).toBeGreaterThan(0)
+        expect(r.year).toBeGreaterThan(Math.max(...listed.map((v) => v.year)))
+        expect(b.filter(budgetPrice(r, condition)!)).toBe(false)
+        expect(budgetPrice(r, condition)!).toBeGreaterThan(Math.max(...listed.map((v) => budgetPrice(v, condition)!)))
+      }
+    }
+  })
+  it('a newer year with no used price, or a cheaper one, is never called too expensive', () => {
+    const row = (year: number, low: number | null, used = 'x') => car({ id: `r${year}`, vehicle: 'Test', year, seats: 7, preowned_low: low, preowned_high: low, preowned_range: low ? `$${low} - $${low}` : used })
+    const out = (rows: DetailRow[], budget: string) => guidePool(rows, { ...USED, budget }, { dataYear }).pricedOut.map((r) => r.year)
+    const rows = [row(2024, 50000), row(2026, 66000), row(2027, null, 'No used market yet')]
+    expect(out(rows, 'under60')).toEqual([2026])
+    expect(out([row(2024, 70000), row(2026, 55000)], '60plus')).toEqual([])
+  })
+})
+
+describe('garage width', () => {
+  const X = { vehicle: 'Tesla Model X', width_in: 78.7 } // 89.4 with mirrors
+  const fit = (p: Partial<DetailRow>, a: Partial<Answers> = {}) => garageFit(car(p), ans(a))
+  it('every mirror figure is sourced, and wider than its body by less than the allowance', () => {
+    const rows = DATA.details.filter((r) => mirrorWidth(r) && r.width_in !== null)
+    expect(new Set(rows.map((r) => r.vehicle)).size).toBeGreaterThan(5)
+    for (const r of rows) {
+      const m = mirrorWidth(r)!
+      expect(m.inches).toBeGreaterThan(r.width_in!)
+      expect(m.inches - r.width_in!).toBeLessThanOrEqual(MIRROR_ALLOWANCE_IN)
+      expect(m.source.url).toMatch(/^https:/)
+      expect(m.source.evidence).toContain(String(m.inches))
+    }
+  })
+  it('uses the figure for the model year: the R1S is listed wider from 2026', () => {
+    expect([2024, 2025, 2026, 2027].map((year) => mirrorWidth({ vehicle: 'Rivian R1S', year })?.inches)).toEqual([87.1, 87.1, 88.4, 88.4])
+  })
+  it('the door is judged with the mirrors out', () => {
+    expect([8, 9, 16].map((door) => fit(X, { door }).door.status)).toEqual(['tight', 'ok', 'ok'])
+    expect(fit(X, { door: 8 }).door.value).toBe('6 in spare')
+  })
+  it('without a mirror figure, a door clears only with the full allowance, and is never a guess', () => {
+    const p = { vehicle: 'Kia EV9', width_in: 77.9 }
+    expect([8, 9].map((door) => fit(p, { door }).door.status)).toEqual(['unk', 'ok'])
+    expect(fit(p, { door: 9 }).door.value).toBe('18+ in spare')
+    expect(fit({ width_in: null }, {}).door.status).toBe('unk')
+  })
+  it('beside the car: 60 inches in all fits, under 36 is a dealbreaker', () => {
+    expect([12, 11, 9].map((bay) => fit(X, { bay }).sides.status)).toEqual(['ok', 'tight', 'no'])
+  })
+  it('parking is one check: the worst of the three, and nothing when parked outside', () => {
+    const check = (a: Partial<Answers>) => one({ ...X, length_in: 198 }, a)
+    expect(check({}).park.status).toBe('ok')
+    expect(check({ bay: 9 }).park).toMatchObject({ status: 'no', why: expect.stringContaining('open its doors') })
+    expect(check({ door: 8, bay: 11 }).park).toMatchObject({ status: 'tight', why: expect.stringContaining('mirrors') })
+    expect(check({ bay: 9, park: 'out' }).park.status).toBe('ok')
   })
 })
 
@@ -173,7 +238,7 @@ describe('the decision', () => {
   it('offers a better version only when one fits', () => {
     const six = car({ seats: 6, vehicle: 'A B' })
     const seven = car({ seats: 7, vehicle: 'A B' })
-    const p = { matches: [], versions: [six, seven] }
+    const p = { matches: [], pricedOut: [], versions: [six, seven] }
     expect(betterVersion(p, six, ans({ people: 7 }), USED)).toEqual({ needed: true, row: seven })
     expect(betterVersion(p, seven, ans({ people: 7 }), USED).needed).toBe(false)
     expect(betterVersion({ ...p, versions: [six] }, six, ans({ people: 7 }), USED)).toEqual({ needed: true, row: null })
@@ -184,7 +249,7 @@ describe('text for every car on offer', () => {
   it('has no holes, and marks maker-estimated ranges', () => {
     for (const s of [USED, { ...USED, budget: 'all' }, NEW]) for (const r of pool(s).versions) {
       const h = highlights(r, s.condition)
-      const text = JSON.stringify([h, checklists(r, ans(), s), judge([r], ans({ people: 7, tow: 5000, who: 'adults' }), s).cars[0].checks])
+      const text = JSON.stringify([h, checklists(r, ans({ rack: true, rear: 2, forward: 1 }), s), judge([r], ans({ people: 7, tow: 5000, who: 'adults', rear: 1, forward: 2 }), s).cars[0].checks])
       expect(text).not.toMatch(/NaN|undefined|null (in|lbs|cu|miles)|Infinity/)
       expect(text).not.toContain('EPA')
       if (r.range_basis === 'manufacturer_estimate') {
@@ -194,10 +259,102 @@ describe('text for every car on offer', () => {
   })
 })
 
+describe('car seats', () => {
+  const r1s = { vehicle: 'Rivian R1S', year: 2024, seats: 7, trim: 'Adventure' }
+  const buzz = { vehicle: 'Volkswagen ID. Buzz', year: 2025, seats: 6, trim: 'Pro S Plus' }
+  const ev9 = { vehicle: 'Kia EV9', year: 2025, seats: 6, trim: 'GT-Line' }
+  const kids = (p: Partial<DetailRow>, a: Partial<Answers>) => one(p, a).kids
+
+  it('every record is sourced, and covers at least one version on the site', () => {
+    for (const t of CAR_SEAT_TESTS) {
+      for (const s of [t.source, ...(t.yearsSource ? [t.yearsSource] : [])]) {
+        expect(s.url).toMatch(/^https:\/\//)
+        expect(s.verified_on).toMatch(/^\d{4}-\d\d-\d\d$/)
+        expect(s.evidence.length).toBeGreaterThan(10)
+      }
+      const [from, to] = t.covers.years
+      const tested = Number(t.tested.slice(0, 4))
+      expect(tested >= from && tested <= to).toBe(true)
+      // Years past the tested one need their own source
+      expect(from === to || !!t.yearsSource).toBe(true)
+      // A grade below A always says what went wrong
+      for (const f of [t.rearFacing, t.forwardFacing, t.thirdRow, t.entry]) expect(!!f.issue).toBe(f.grade !== 'A')
+      expect(DATA.details.some((r) => carSeatTest(r) === t)).toBe(true)
+    }
+  })
+  it('a test speaks only for the layout and years it covers', () => {
+    expect(carSeatTest(ev9)).not.toBeNull()
+    for (const p of [{ seats: 7 }, { year: 2026 }, { trim: 'GT-Line + 2nd Row Relaxation Package' }, { vehicle: 'Tesla Model X' }]) expect(carSeatTest({ ...ev9, ...p })).toBeNull()
+    expect(kids({ ...ev9, seats: 7 }, { rear: 1 }).status).toBe('unk')
+  })
+  it('without car seats there is no check', () => {
+    expect(relevantChecks(ans())).not.toContain('kids')
+    expect(kids({}, {}).status).toBe('ok')
+    expect(relevantChecks(ans({ forward: 1 }))).toContain('kids')
+  })
+  it('one rear-facing seat: an A fits, a B is tight and says why', () => {
+    expect(kids(buzz, { people: 4, rear: 1 }).status).toBe('ok')
+    expect(kids(r1s, { people: 4, rear: 1 })).toMatchObject({ status: 'tight', why: expect.stringContaining('move forward') })
+  })
+  it('a second rear-facing seat goes behind the driver, which no test covers', () => {
+    expect(kids(buzz, { people: 4, rear: 2 }).status).toBe('unk')
+  })
+  it('seats beyond the second row use the third-row result and the way in', () => {
+    const where = (p: typeof r1s, rear: number, forward: number, people: number) => carSeatFindings(p, { rear, forward, people }).map((f) => `${f.where}: ${f.grade}`)
+    expect(where(ev9, 1, 2, 5)).toEqual(['Rear-facing, behind the front passenger: A', 'Forward-facing or booster, second row: A', 'Forward-facing or booster, third row: C', 'Getting to the third row: C'])
+    // Two places untested, plus the EV9’s legroom warning
+    expect(where(ev9, 3, 0, 5).filter((w) => w.endsWith('null'))).toHaveLength(3)
+    // An older child rides behind two chairs, but still beside the seats on a bench
+    expect(where(ev9, 1, 1, 5)).toContain('Getting to the third row: C')
+    expect(where(r1s, 1, 1, 5).join()).not.toContain('Getting')
+    expect(where({ ...ev9, trim: 'Land' }, 1, 2, 5)).toContain('Getting to the third row: null')
+  })
+  it('EV9: warns once someone has to sit behind a rear-facing seat', () => {
+    const warned = (people: number, rear: number, forward = 0) => carSeatFindings(ev9, { people, rear, forward }).some((f) => f.snag)
+    // Two rear-facing seats fill both chairs; or a full third row behind one
+    expect([warned(5, 2, 1), warned(5, 2), warned(6, 2, 2), warned(6, 1)]).toEqual([true, true, true, true])
+    // One third-row rider can sit behind the other chair
+    expect([warned(5, 1), warned(5, 1, 2), warned(4, 2), warned(6, 0, 4)]).toEqual([false, false, false, false])
+    expect(kids(ev9, { people: 6, rear: 1 })).toMatchObject({ status: 'tight', why: expect.stringContaining('practically no legroom') })
+  })
+  it('another year of the same layout is background, never scored', () => {
+    for (const p of [{ ...r1s, year: 2027 }, { ...ev9, year: 2027 }]) {
+      expect(kids(p, { rear: 1 }).status).toBe('unk')
+      expect(relatedTest(p)?.found).toBeTruthy()
+    }
+    expect(relatedTest({ ...ev9, seats: 7 })).toMatchObject({ found: undefined })
+  })
+  it('more car seats than the rows can hold is a dealbreaker, tested or not', () => {
+    expect(kids(ev9, { people: 6, rear: 2, forward: 3 }).status).toBe('no')
+    expect(kids(r1s, { people: 6, rear: 2, forward: 3 })).toMatchObject({ status: 'no', why: expect.stringContaining('third row has 2') })
+    expect(kids({ seats: 6 }, { people: 6, rear: 2, forward: 3 }).status).toBe('no')
+    expect(kids({ seats: 7 }, { people: 6, rear: 2, forward: 3 }).status).toBe('unk')
+  })
+  it('never more car seats than passengers', () => {
+    expect(carSeats({ people: 4, rear: 3, forward: 3 })).toEqual({ rear: 3, forward: 0, people: 4 })
+  })
+})
+
+describe('bike rack', () => {
+  it('never changes the pick or the tally, whatever a car tows', () => {
+    const rows = [car({ towing_lbs: null }), car({ towing_lbs: 9000 })]
+    const v = judge(rows, ans({ rack: true }), USED)
+    expect(v.order[0].row).toBe(rows[0])
+    expect(v.cars.map((c) => [c.checks.tow.status, c.tight])).toEqual([['ask', 0], ['ask', 0]])
+  })
+  it('adds its questions to the checklist', () => {
+    const ids = (a: Partial<Answers>) => checklists(car(), ans(a), USED).flatMap((l) => l.items.map((i) => i.id))
+    expect(ids({ rack: true })).toEqual(expect.arrayContaining(['hitch', 'rack', 'liftgate']))
+    expect(ids({})).not.toContain('hitch')
+    expect(new Set(ids({ rack: true, rear: 2, forward: 1 })).size).toBe(ids({ rack: true, rear: 2, forward: 1 }).length)
+  })
+})
+
 describe('stored answers', () => {
   it('keeps what is valid and drops the rest', () => {
     expect(sanitizeAnswers(null)).toEqual(DEFAULT_ANSWERS)
     expect(sanitizeAnswers({ people: 7, who: 'dogs', miles: 'far', cap: 1e9, apr: 0, cold: 'yes', insurance: { a: '90', b: 4 } }))
       .toEqual({ ...DEFAULT_ANSWERS, people: 7, apr: 0, insurance: { a: '90' } })
+    expect(sanitizeAnswers({ rear: 9, forward: 2, rack: true, tow: 3500, door: 10, bay: 40 })).toEqual({ ...DEFAULT_ANSWERS, forward: 2, tow: 3500 })
   })
 })

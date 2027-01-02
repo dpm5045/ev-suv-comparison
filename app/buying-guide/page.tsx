@@ -5,7 +5,7 @@ import BuyingGuideClient from '@/components/pages/BuyingGuideClient'
 import { SITE_URL } from '@/lib/slugs'
 
 export const metadata: Metadata = {
-  title: 'Buying Guide: Which 3-Row EV Fits Your Life?',
+  title: 'Buyer’s Guide: Which 3-Row EV Fits Your Life?',
   description:
     'Take your shortlist of three-row EVs, new or pre-owned, and check them against your family, garage, charging, longest drive and monthly budget to find the one to buy.',
   alternates: { canonical: `${SITE_URL}/buying-guide` },

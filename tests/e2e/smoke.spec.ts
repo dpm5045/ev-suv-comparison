@@ -17,13 +17,19 @@ test('glossary route renders', async ({ page }) => {
   await expect(page.locator('main.main')).toContainText(/glossary/i)
 })
 
-test('news radar route renders and is the first tab after the brand', async ({ page }) => {
+test('news radar route renders', async ({ page }) => {
   await page.goto('/news-radar')
   await expect(page.locator('main.main')).toContainText(/arrivals/i)
   await expect(page.locator('main.main')).toContainText(/departures/i)
-  const tabs = page.locator('nav.header-nav a.nav-tab')
-  await expect(tabs.nth(0)).toHaveText('3RowEV')
-  await expect(tabs.nth(1)).toHaveText('News Radar')
+})
+
+test('the Buyer’s Guide leads the menu, and News Radar sits by Market Insights', async ({ page }) => {
+  const order = ['Buyer’s Guide', 'Spec & Select', 'Side-by-Side', 'News Radar', 'Market Insights', 'Glossary', 'About']
+  await page.goto('/')
+  await expect(page.locator('nav.header-nav a.nav-tab')).toHaveText(['3RowEV', ...order])
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.locator('.nav-hamburger').click()
+  await expect(page.locator('.nav-drawer.open a.nav-drawer-item')).toHaveText(['Home', ...order])
 })
 
 test('old /explore and /data URLs redirect to market insights', async ({ page }) => {

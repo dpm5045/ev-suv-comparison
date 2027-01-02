@@ -3527,6 +3527,9 @@ html[data-theme="light"] .bg-go { color: #fff; }
 .bg-step[aria-current] { border-color: var(--accent); color: var(--text); font-weight: 700; }
 .bg-step-name { display: none; }
 .bg-tally { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.bg-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; }
+.bg-top-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-left: auto; }
+.bg-top-nav:only-child { flex: 1 1 100%; }
 .bg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; border-top: 1px solid var(--border); padding-top: 20px; }
 
 .bg-status { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--text-muted); }
@@ -3557,7 +3560,7 @@ html[data-theme="light"] .bg-go { color: #fff; }
 
 /* Bars: square at the baseline, rounded at the data end, one color for every car */
 .bg-bars { display: flex; flex-direction: column; }
-.bg-bar { display: grid; grid-template-columns: 84px minmax(0, 1fr) 100px 116px; gap: 14px; align-items: center; min-height: 44px; }
+.bg-bar { display: grid; grid-template-columns: 104px minmax(0, 1fr) 100px 116px; gap: 14px; align-items: center; min-height: 44px; }
 .bg-bar .bg-status { justify-self: end; }
 .bg-bar--limit { min-height: 20px; }
 .bg-bar--limit .bg-limit { grid-column: 2; }
@@ -3580,8 +3583,11 @@ html[data-theme="light"] .bg-go { color: #fff; }
 .bg-garage-floor { position: absolute; inset: 0 auto 0 0; border: 2px solid var(--border-light); border-right-color: var(--text); background: var(--surface2); }
 .bg-garage-car { position: absolute; left: 0; top: 10px; height: 36px; color: var(--bg-mark); }
 .bg-garage-car svg { display: block; width: 100%; height: 100%; }
-.bg-seat-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); }
+.bg-seat-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); }
 .bg-seat-row:first-child { border-top: 0; }
+.bg-kids { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid var(--border); }
+.bg-kids:first-child { border-top: 0; }
+.bg-kids li { padding-left: 0; }
 .bg-seat-fix { grid-column: 1 / -1; }
 
 .bg-trips { display: flex; flex-direction: column; gap: 22px; }
@@ -3638,6 +3644,7 @@ html .bg-table tbody th { font-weight: 500; color: var(--text-muted); }
   .bg-card { padding: 20px 16px; }
   .bg-hero { padding: 24px 18px; }
   .bg-steps { gap: 4px; }
+  .bg-top-nav { flex: 1 1 100%; }
   .bg-step { min-height: 44px; }
   .bg-step span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
   .bg-step-name { display: block; font-size: 14px; font-weight: 600; margin-top: -44px; pointer-events: none; }
@@ -3657,10 +3664,13 @@ html .bg-table tbody th { font-weight: 500; color: var(--text-muted); }
 /* The way in, under the Speed Dating results */
 .sd-next {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
-  border: 1px solid var(--border-light); border-radius: 16px; background: var(--surface); padding: 24px;
+  border: 2px solid var(--accent); border-radius: 16px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); padding: 24px;
   color: var(--text); text-decoration: none;
 }
-.sd-next:hover { border-color: var(--text-muted); }
+.sd-next:hover { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+.sd-next-go { justify-content: center; gap: 10px; min-height: 60px; padding: 0 32px; font-size: 18px; font-weight: 700; }
+.sd-next:hover .sd-next-go { filter: brightness(1.1); }
+@media (max-width: 640px) { .sd-next-go { flex: 1 1 100%; padding: 0 16px; } }
 .sd-next-text { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
 .sd-next-title { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-.sd-next-note { font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+.sd-next-note { font-size: 15px; line-height: 1.5; color: var(--text); }

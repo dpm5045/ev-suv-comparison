@@ -7,8 +7,10 @@
  * An estimate or a missing quote counts neither for nor against a car, and a
  * missing figure is never a fit.
  */
+import { carSeatFindings } from './car-seats'
 import { OTD_FIXED_FEES, OTD_TAX_RATE, type DetailRow } from './data'
-import { MIN_SPEED_DATING_SEATS, budgetBuckets, eligibleRows, type Condition } from './selection'
+import { MIRROR_ALLOWANCE_IN, mirrorWidth } from './mirror-widths'
+import { MIN_SPEED_DATING_SEATS, budgetBuckets, budgetPrice, eligibleRows, type Condition } from './selection'
 import { METRIC_PREFS, SPEED_DATING_DEFAULTS, parseSpeedDatingParams, rankConfigurations, type ScoredConfig } from './speed-dating'
 
 /* ── Outside figures: each with its source and date ── */
@@ -25,6 +27,15 @@ export const CHARGER_SOURCE = { label: 'Qmerit, 2026', url: 'https://qmerit.com/
 export const TAX_CREDIT_SOURCE = {
   label: 'IRS',
   url: 'https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-act-obbb',
+}
+
+/**
+ * The one bike-rack limit we found: Tesla allows 160 lbs on the hitch for an
+ * accessory carrier, the carrier included, and only with its tow package. A
+ * towing rating says nothing about a rack, so it is never used for one.
+ */
+export const RACK_LIMITS: Record<string, { lbs: number; source: { label: string; url: string } }> = {
+  'Tesla Model Y (3-Row)': { lbs: 160, source: { label: 'Tesla, Model Y manual', url: 'https://www.tesla.com/ownersmanual/modely/en_ca/GUID-F5C80FF5-8DE3-4750-8BAF-0DCC0CFA0C5C.html' } },
 }
 
 /* ── Rules of thumb (ours, not sourced; the page says so) ── */
@@ -45,6 +56,11 @@ const THIRD_ROW_SLACK_IN = 2
 const CARGO_TIGHT_SHARE = 0.6
 const GARAGE_OK_IN = 36
 const GARAGE_TIGHT_IN = 12
+/** Through the door with the mirrors out, both sides together */
+const DOOR_OK_IN = 12
+/** Beside the car once parked, both sides together: about 30 inches a side to open a door and lift a child out */
+const SIDES_OK_IN = 60
+const SIDES_TIGHT_IN = 36
 const OVER_BUDGET_TIGHT = 0.1
 const HIGHWAY_SHARE = 0.9
 const COLD_SHARE = 0.75
@@ -104,6 +120,8 @@ export interface GuidePool {
   matches: ScoredConfig[]
   /** Every version within the condition and budget, for the version selector */
   versions: DetailRow[]
+  /** Newer model years of a match that cost more than the budget allows: the cheapest version of each year, oldest first */
+  pricedOut: DetailRow[]
 }
 
 export function guidePool(rows: DetailRow[], s: GuideSettings, opts: { dataYear: number; exclude?: (vehicle: string) => boolean }): GuidePool {
@@ -115,7 +133,21 @@ export function guidePool(rows: DetailRow[], s: GuideSettings, opts: { dataYear:
   const versions = eligibleRows(rows, { ...base, sixSeat: false })
     .filter((r) => models.has(r.vehicle))
     .sort((a, b) => b.year - a.year || a.trim.localeCompare(b.trim) || a.id.localeCompare(b.id))
-  return { matches, versions }
+  const pricedOut: DetailRow[] = []
+  for (const vehicle of models) {
+    const listed = versions.filter((r) => r.vehicle === vehicle)
+    const newest = Math.max(...listed.map((r) => r.year))
+    const top = Math.max(...listed.map((r) => budgetPrice(r, s.condition) ?? 0))
+    const cheapest = new Map<number, { r: DetailRow; price: number }>()
+    for (const r of eligibleRows(rows, { ...base, budget: 'all', sixSeat: false })) {
+      const price = budgetPrice(r, s.condition)
+      // A missing price, or one below the budget's floor, is not "too expensive"
+      if (r.vehicle !== vehicle || r.year <= newest || price === null || price <= top || versions.includes(r)) continue
+      if (price < (cheapest.get(r.year)?.price ?? Infinity)) cheapest.set(r.year, { r, price })
+    }
+    pricedOut.push(...[...cheapest.values()].map((c) => c.r).sort((a, b) => a.year - b.year))
+  }
+  return { matches, versions, pricedOut }
 }
 
 /** The cars named in the URL (by row id, one per model), topped up from the best matches. */
@@ -144,8 +176,17 @@ export interface Answers {
   park: 'garage' | 'out'
   /** Garage depth, feet */
   depth: number
+  /** Garage door opening, feet */
+  door: number
+  /** Garage width this car gets, feet */
+  bay: number
+  /** Car seats: rear-facing, and forward-facing or booster. Read them through carSeats() */
+  rear: number
+  forward: number
   /** Trailer weight, lbs; 0 for none */
   tow: number
+  /** A bike rack on the hitch instead of a trailer */
+  rack: boolean
   home: '240' | '120' | 'none'
   miles: number
   trip: number
@@ -165,19 +206,28 @@ export interface Answers {
 }
 
 export const DEFAULT_ANSWERS: Answers = {
-  people: 5, who: 'kids', stuff: 'groceries', park: 'garage', depth: 20, tow: 0,
+  people: 5, who: 'kids', rear: 0, forward: 0, stuff: 'groceries', park: 'garage', depth: 20, door: 9, bay: 12, tow: 0, rack: false,
   home: '240', miles: 40, trip: 400, cold: false,
   pay: 'loan', down: 10000, term: 60, leaseTerm: 36, apr: null, cap: null, cash: null,
   insurance: {}, lease: {}, due: {},
 }
 
 export const PEOPLE = [4, 5, 6, 7] as const
+export const CAR_SEAT_COUNTS = [0, 1, 2, 3] as const
+/** The common widths for one-car and two-car garage doors */
+export const GARAGE_DOORS = [{ feet: 8, label: '8 ft' }, { feet: 9, label: '9 ft' }, { feet: 16, label: '16 ft, double' }] as const
 export const TOW_NEEDS = [{ lbs: 0, label: 'Nothing' }, { lbs: 3500, label: 'Small trailer' }, { lbs: 5000, label: 'Camper or boat' }] as const
 export const LOAN_TERMS = [48, 60, 72] as const
 export const LEASE_TERMS = [24, 36] as const
 export const LIMITS = {
-  depth: [16, 24, 1], miles: [10, 120, 5], trip: [100, 800, 25], cap: [400, 4000, 25], down: [0, 60000, 1000], cash: [20000, 200000, 1000],
+  depth: [16, 24, 1], bay: [9, 16, 0.5], miles: [10, 120, 5], trip: [100, 800, 25], cap: [400, 4000, 25], down: [0, 60000, 1000], cash: [20000, 200000, 1000],
 } as const
+
+/** Car seats in use: never more than the people who ride, less the driver. */
+export function carSeats(a: Pick<Answers, 'people' | 'rear' | 'forward'>): { rear: number; forward: number; people: number } {
+  const rear = Math.min(a.rear, a.people - 1)
+  return { rear, forward: Math.min(a.forward, a.people - 1 - rear), people: a.people }
+}
 
 /** Starting points for the sliders, roughly the top of each budget, until the shopper sets their own. "Any price" starts as high as the top budget. */
 const START: Record<string, { cap: number; cash: number }> = {
@@ -218,17 +268,23 @@ export function sanitizeAnswers(raw: unknown): Answers {
   const d = DEFAULT_ANSWERS
   const oneOf = <T,>(v: unknown, xs: readonly T[], dflt: T): T => (xs.includes(v as T) ? (v as T) : dflt)
   const within = (v: unknown, [lo, hi]: readonly number[]) => typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi
-  const ranged = (k: 'depth' | 'miles' | 'trip' | 'down') => (within(o[k], LIMITS[k]) ? (o[k] as number) : d[k])
+  const ranged = (k: 'depth' | 'bay' | 'miles' | 'trip' | 'down') => (within(o[k], LIMITS[k]) ? (o[k] as number) : d[k])
   const optional = (v: unknown, range: readonly number[]) => (within(v, range) ? (v as number) : null)
   const strings = (v: unknown): Record<string, string> =>
     v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter((e): e is [string, string] => typeof e[1] === 'string')) : {}
+  const tow = oneOf<number>(o.tow, TOW_NEEDS.map((t) => t.lbs), d.tow)
   return {
     people: oneOf<number>(o.people, PEOPLE, d.people),
     who: oneOf(o.who, Object.keys(THIRD_ROW) as Answers['who'][], d.who),
+    rear: oneOf<number>(o.rear, CAR_SEAT_COUNTS, d.rear),
+    forward: oneOf<number>(o.forward, CAR_SEAT_COUNTS, d.forward),
     stuff: oneOf(o.stuff, Object.keys(CARGO) as Answers['stuff'][], d.stuff),
     park: oneOf(o.park, ['garage', 'out'] as const, d.park),
     depth: ranged('depth'),
-    tow: oneOf<number>(o.tow, TOW_NEEDS.map((t) => t.lbs), d.tow),
+    door: oneOf<number>(o.door, GARAGE_DOORS.map((g) => g.feet), d.door),
+    bay: ranged('bay'),
+    tow,
+    rack: o.rack === true && tow === 0,
     home: oneOf(o.home, ['240', '120', 'none'] as const, d.home),
     miles: ranged('miles'),
     trip: ranged('trip'),
@@ -257,6 +313,8 @@ export interface Check {
   value: string
   /** Sentence fragment for the decision: "it seats 6 and you need 7" */
   why: string
+  /** Replaces the usual word for the status */
+  word?: string
 }
 export interface TripCheck extends Check { stops: { mile: number; minutes: number }[]; minutes: number | null }
 export interface HomeCheck extends Check { amount: number | null }
@@ -275,12 +333,14 @@ export interface CostCheck extends Check {
   electricity: number | null
 }
 export interface Checks {
-  seats: Check; third: Check; cargo: Check; park: Check; tow: Check; home: HomeCheck; trip: TripCheck; cost: CostCheck
+  seats: Check; third: Check; kids: Check; cargo: Check; park: Check; tow: Check; home: HomeCheck; trip: TripCheck; cost: CostCheck
 }
 export type CheckKey = keyof Checks
 export const CHECK_LABEL: Record<CheckKey, string> = {
-  seats: 'Seats', third: 'Third row', cargo: 'Cargo', park: 'Parking', tow: 'Towing', home: 'Daily charging', trip: 'Longest drive', cost: 'Cost',
+  seats: 'Seats', third: 'Third row', kids: 'Car seats', cargo: 'Cargo', park: 'Parking', tow: 'Towing', home: 'Daily charging', trip: 'Longest drive', cost: 'Cost',
 }
+
+export const checkLabel = (key: CheckKey, a: Answers) => (key === 'tow' && a.rack ? 'Bike rack' : CHECK_LABEL[key])
 
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 export const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
@@ -308,13 +368,78 @@ export function loanPayment(principal: number, apr: number, months: number): num
 interface Quoted { lease: boolean; insurance: boolean }
 const unknown = (value: string, why: string): Check => ({ status: 'unk', value, why })
 
-function fitChecks(r: DetailRow, a: Answers): Pick<Checks, 'seats' | 'third' | 'cargo' | 'park' | 'tow'> {
+/** From the published tests in car-seats.ts: an A fits, a B or C is tight, and what wasn't tested is not known. */
+function kidsCheck(r: DetailRow, a: Answers): Check {
+  const found = carSeatFindings(r, carSeats(a))
+  if (!found.length) return { status: 'ok', value: 'None', why: '' }
+  const bad = found.filter((f) => f.blocked || f.grade === 'D' || f.grade === 'F')
+  const untested = found.filter((f) => f.grade === null && !f.blocked && !f.snag)
+  const snags = [...found.filter((f) => f.snag), ...found.filter((f) => f.grade === 'B' || f.grade === 'C')]
+  // Name a known problem before an untested spot
+  const why = [...bad, ...snags, ...untested][0]?.text ?? ''
+  if (bad.length) return { status: 'no', value: 'Poor fit', why }
+  if (untested.length) return { status: 'unk', value: untested.length === found.length ? 'No test' : 'Partly tested', why }
+  return snags.length ? { status: 'tight', value: 'A snag', why } : { status: 'ok', value: 'Tested', why: '' }
+}
+
+/** A rack never counts for or against a car: almost no maker publishes a limit for one. */
+function rackCheck(r: DetailRow): Check {
+  const limit = RACK_LIMITS[r.vehicle]
+  return { status: 'ask', word: 'Ask dealer', value: limit ? `${limit.lbs} lbs max` : 'No limit found', why: '' }
+}
+
+const RANK: Record<Status, number> = { no: 3, tight: 2, unk: 2, est: 0, ask: 0, ok: 0 }
+const worstOf = (checks: Check[]) => checks.reduce((w, c) => (RANK[c.status] > RANK[w.status] ? c : w))
+
+/** Three ways a garage can be too small: its depth, its door and the room beside the car. Parking is the worst of them. */
+export function garageFit(r: DetailRow, a: Pick<Answers, 'depth' | 'door' | 'bay'>): { depth: Check; door: Check; sides: Check } {
+  const len = num(r.length_in)
+  const width = num(r.width_in)
+  const mirrors = mirrorWidth(r)?.inches ?? null
+  const grade = (spare: number, ok: number, tight: number): Status => (spare >= ok ? 'ok' : spare >= tight ? 'tight' : 'no')
+
+  let depth = unknown('No figure', 'we have no length for it')
+  if (len !== null) {
+    const spare = a.depth * 12 - len
+    depth = {
+      status: grade(spare, GARAGE_OK_IN, GARAGE_TIGHT_IN),
+      value: spare < 0 ? `${Math.round(-spare)} in over` : `${Math.round(spare)} in spare`,
+      why: spare < 0 ? 'it is longer than your garage' : `it leaves ${Math.round(spare)} inches of garage to walk around`,
+    }
+  }
+
+  let door = unknown('No figure', 'we have no width for it with the mirrors out')
+  if (mirrors !== null) {
+    const spare = a.door * 12 - mirrors
+    door = {
+      status: grade(spare, DOOR_OK_IN, 0),
+      value: spare < 0 ? `${Math.ceil(-spare)} in over` : `${Math.floor(spare)} in spare`,
+      why: spare < 0 ? 'it is wider than your garage door with its mirrors out' : `your garage door leaves ${Math.floor(spare)} inches in all beside its mirrors`,
+    }
+  } else if (width !== null) {
+    // Nobody publishes the figure: clear it only if it fits with more mirror than any other car has
+    const spare = a.door * 12 - width - MIRROR_ALLOWANCE_IN
+    if (spare >= DOOR_OK_IN) door = { status: 'ok', value: `${Math.floor(spare)}+ in spare`, why: '' }
+  }
+
+  let sides = unknown('No figure', 'we have no width for it')
+  if (width !== null) {
+    const spare = a.bay * 12 - width
+    sides = {
+      status: grade(spare, SIDES_OK_IN, SIDES_TIGHT_IN),
+      value: `${Math.max(0, Math.floor(spare))} in beside`,
+      why: `your garage leaves ${Math.max(0, Math.floor(spare))} inches, both sides together, to open its doors`,
+    }
+  }
+  return { depth, door, sides }
+}
+
+function fitChecks(r: DetailRow, a: Answers): Pick<Checks, 'seats' | 'third' | 'kids' | 'cargo' | 'park' | 'tow'> {
   const w = THIRD_ROW[a.who]
   const g = CARGO[a.stuff]
   const leg = num(r.third_row_legroom_in)
   const head = num(r.third_row_headroom_in)
   const cargo = num(r.cargo_behind_3rd_cu_ft)
-  const len = num(r.length_in)
   const tow = num(r.towing_lbs)
 
   let third = unknown('No figure', 'we have no third-row measurements for it')
@@ -323,18 +448,7 @@ function fitChecks(r: DetailRow, a: Answers): Pick<Checks, 'seats' | 'third' | '
     const limiting = leg < w.leg ? `${leg} inches of legroom` : `${head} inches of headroom`
     third = { status: short >= 0 ? 'ok' : short >= -THIRD_ROW_SLACK_IN ? 'tight' : 'no', value: `${leg} in`, why: `the third row is snug for ${w.text} (${limiting})` }
   }
-  let park: Check = { status: 'ok', value: 'Outside', why: '' }
-  if (a.park === 'garage') {
-    if (len === null) park = unknown('No figure', 'we have no length for it')
-    else {
-      const spare = a.depth * 12 - len
-      park = {
-        status: spare >= GARAGE_OK_IN ? 'ok' : spare >= GARAGE_TIGHT_IN ? 'tight' : 'no',
-        value: spare < 0 ? `${Math.round(-spare)} in over` : `${Math.round(spare)} in spare`,
-        why: spare < 0 ? 'it is longer than your garage' : `it leaves ${Math.round(spare)} inches of garage to walk around`,
-      }
-    }
-  }
+  const park: Check = a.park === 'garage' ? worstOf(Object.values(garageFit(r, a))) : { status: 'ok', value: 'Outside', why: '' }
   return {
     seats: {
       status: a.people > r.seats ? 'no' : a.people === r.seats ? 'tight' : 'ok',
@@ -342,11 +456,12 @@ function fitChecks(r: DetailRow, a: Answers): Pick<Checks, 'seats' | 'third' | '
       why: a.people > r.seats ? `it seats ${r.seats} and you need ${a.people}` : 'every seat is taken',
     },
     third,
+    kids: kidsCheck(r, a),
     cargo: cargo === null
       ? unknown('No figure', 'we have no cargo figure for this version')
       : { status: cargo >= g.need ? 'ok' : cargo >= g.need * CARGO_TIGHT_SHARE ? 'tight' : 'no', value: `${cargo} cu ft`, why: `${cargo} cu ft behind the third row is short for ${g.text}` },
     park,
-    tow: tow === null
+    tow: a.rack ? rackCheck(r) : tow === null
       ? a.tow ? unknown('No figure', 'we have no tow rating for it') : { status: 'ok', value: 'No figure', why: '' }
       : { status: tow >= a.tow ? 'ok' : 'no', value: `${fmt(tow)} lbs`, why: `it tows ${fmt(tow)} lbs and you need ${fmt(a.tow)}` },
   }
@@ -485,13 +600,13 @@ export function judge(rows: DetailRow[], a: Answers, s: GuideSettings): Verdict 
 
 /** Checks that matter for these answers, in reading order. */
 export function relevantChecks(a: Answers): CheckKey[] {
-  return (Object.keys(CHECK_LABEL) as CheckKey[]).filter((k) => !(k === 'tow' && !a.tow) && !(k === 'park' && a.park !== 'garage'))
+  return (Object.keys(CHECK_LABEL) as CheckKey[]).filter((k) => !(k === 'tow' && !a.tow && !a.rack) && !(k === 'kids' && !(a.rear + a.forward)) && !(k === 'park' && a.park !== 'garage'))
 }
 
 /** Checks the shopper has answered by a given step. */
 export function checksByStep(step: number): CheckKey[] {
   const keys: CheckKey[] = []
-  if (step >= 2) keys.push('seats', 'third', 'cargo', 'park', 'tow')
+  if (step >= 2) keys.push('seats', 'third', 'kids', 'cargo', 'park', 'tow')
   if (step >= 3) keys.push('home', 'trip')
   if (step >= 4) keys.push('cost')
   return keys
@@ -507,7 +622,7 @@ export function concerns(c: Checks): string[] {
 export function betterVersion(pool: GuidePool, row: DetailRow, a: Answers, s: GuideSettings): { needed: boolean; row: DetailRow | null } {
   const fits = (r: DetailRow) => {
     const c = fitChecks(r, a)
-    return c.seats.status !== 'no' && (c.tow.status === 'ok')
+    return c.seats.status !== 'no' && (c.tow.status === 'ok' || c.tow.status === 'ask')
   }
   if (fits(row)) return { needed: false, row: null }
   const options = pool.versions.filter((r) => r.vehicle === row.vehicle && fits(r)).map((r) => judge([r], { ...a, insurance: {}, lease: {}, due: {} }, s).cars[0])
@@ -525,9 +640,10 @@ export function flips(rows: DetailRow[], a: Answers, s: GuideSettings): Flip[] {
   const m = moneyAnswers(a, s)
   const tries: { label: string; change: Partial<Answers> }[] = [
     ...PEOPLE.filter((n) => n > Math.max(5, a.people)).map((n) => ({ label: `You regularly carry ${n} people`, change: { people: n } })),
-    ...TOW_NEEDS.filter((t) => t.lbs > a.tow).map((t) => ({ label: `You need to tow ${fmt(t.lbs)} lbs`, change: { tow: t.lbs } })),
+    ...TOW_NEEDS.filter((t) => t.lbs > a.tow).map((t) => ({ label: `You need to tow ${fmt(t.lbs)} lbs`, change: { tow: t.lbs, rack: false } })),
     ...(a.tow ? [{ label: 'You skip the towing', change: { tow: 0 } }] : []),
     ...(a.who !== 'adults' ? [{ label: 'Adults ride in the third row', change: { who: 'adults' as const } }] : []),
+    ...(!a.rear ? [{ label: 'You add an infant seat', change: { rear: 1 } }] : []),
     ...(a.stuff !== 'stroller' ? [{ label: 'The stroller comes along every day', change: { stuff: 'stroller' as const } }] : []),
     ...(m.pay === 'cash'
       ? [10000, 20000].map((n) => m.cash + n).filter((v) => v <= LIMITS.cash[1]).map((v) => ({ label: `You have ${usd(v)} in cash`, change: { cash: v } }))
@@ -568,6 +684,7 @@ export function highlights(r: DetailRow, c: Condition): { up: string[]; down: st
   const mi = num(r.range_mi)
   const leg = num(r.third_row_legroom_in)
   const wid = num(r.width_in)
+  const wide = mirrorWidth(r)?.inches
   const est = r.range_basis === 'manufacturer_estimate' ? ' (maker est.)' : ''
   if (tow !== null && tow >= 5000) up.push(`Tows ${fmt(tow)} lbs`)
   if (dc !== null && dc <= 26) up.push(`Fast charges 10–80% in ${dc} min`)
@@ -584,7 +701,7 @@ export function highlights(r: DetailRow, c: Condition): { up: string[]; down: st
   if (cargo === null) down.push('No cargo figure for this version')
   if (mi !== null && mi < 250) down.push(`${mi} miles of rated range${est}`)
   if (!isNacs(r)) down.push('Needs an adapter at Superchargers')
-  if (wid !== null && wid > 80) down.push(`${wid} inches wide before mirrors`)
+  if (wid !== null && wid > 80) down.push(`${wide ?? wid} inches wide${wide === undefined ? '' : ' with mirrors'}`)
   if (r.drivetrain === 'RWD') down.push('Rear-wheel drive only')
   return { up: up.slice(0, 2), down: down.slice(0, 2) }
 }
@@ -601,17 +718,26 @@ export function checklists(r: DetailRow, a: Answers, s: GuideSettings): Checklis
   const leg = num(r.third_row_legroom_in)
   const cargo = num(r.cargo_behind_3rd_cu_ft)
   const len = num(r.length_in)
+  const { rear, forward } = carSeats(a)
+  const rack = RACK_LIMITS[r.vehicle]
+  const wide = mirrorWidth(r)?.inches
   const ours = !price ? '' : isNew ? ` Ours is ${usd(price.mid)} at full sticker.` : ` Ours lands between ${usd(price.low)} and ${usd(price.high)}.`
   return [
     {
       title: 'Test drive', intro: 'Try the things a spec sheet can’t settle.',
       items: [
         { id: 'legroom', text: `Put your tallest third-row rider back there for ten minutes.${leg === null ? '' : ` Legroom is ${leg} inches.`}` },
-        { id: 'seats', text: 'Install your own car seats. Our data doesn’t cover anchors, so this is the only way to know.' },
+        { id: 'seats', text: rear
+          ? `Install your own rear-facing seat behind the front passenger, slide the front seat to where you need it, and sit there.${rear > 1 ? ' Then do the same behind the driver.' : ''}`
+          : 'Install your own car seats, if you use them. Seats differ, so no published test settles it.' },
+        ...(rear + forward ? [{ id: 'seats-entry', text: 'With the car seats in, have a child climb into the third row and buckle up.' }] : []),
+        ...(rear + forward > 2 ? [{ id: 'seats-across', text: 'If the second row is a bench, try three car seats across.' }] : []),
         { id: 'cargo', text: `With every seat up, load ${CARGO[a.stuff].text} behind the third row${cargo === null ? '. We have no figure for this version.' : ` (${cargo} cu ft).`}` },
         a.park === 'garage'
-          ? { id: 'garage', text: `Measure your garage to the nearest thing on the floor.${len === null ? '' : ` This car is ${len} inches long.`}` }
+          ? { id: 'garage', text: `Measure your garage: its depth to the nearest thing on the floor, its door, and the room beside the car.${len === null ? '' : ` This car is ${len} inches long${wide === undefined ? '' : ` and ${wide} wide with its mirrors out`}.`}` }
           : { id: 'parking', text: 'Park it where it will live and check the charging cable reaches.' },
+        ...(a.park === 'garage' ? [{ id: 'garage-doors', text: `Open a back door as far as your garage would let it${rear + forward ? ', then lift a car seat in and out' : ''}.` }] : []),
+        ...(a.rack ? [{ id: 'liftgate', text: 'Bring your rack, if you own one, and check that the liftgate opens with it on.' }] : []),
         { id: 'highway', text: 'Drive it on the highway and watch the range estimate, not only the speed.' },
       ],
     },
@@ -623,6 +749,11 @@ export function checklists(r: DetailRow, a: Answers, s: GuideSettings): Checklis
         isNew
           ? { id: 'rebates', text: 'Ask which rebates and special rates apply this month, and what you give up if you take one.' }
           : { id: 'battery', text: 'Ask for a battery health report and how much battery warranty is left.' },
+        ...(a.rack ? [
+          { id: 'hitch', text: 'Ask whether this exact car has a hitch receiver, and what adding one costs if not.' },
+          { id: 'rack', text: `Ask for the weight limit for a bike rack, not a trailer, and compare it with your rack plus bikes.${rack ? ` Tesla’s Model Y manual says ${rack.lbs} lbs, rack included, and requires its tow package.` : ''}` },
+        ] : []),
+        { id: 'recall', text: `Look up the VIN at nhtsa.gov/recalls and have open recalls fixed first.${r.vehicle === 'Cadillac VISTIQ' ? ' Cadillac recalled every VISTIQ in 2026 because the power-folding third row could trap a small passenger. Ask for proof of the repair.' : ''}` },
         { id: 'adapter', text: isNacs(r) ? 'Ask which charging adapters come with it.' : 'This one has a CCS port. Ask for the Supercharger adapter to be included.' },
         pay === 'lease'
           ? { id: 'lease', text: 'Get the lease in writing: selling price, money factor (the interest charge), residual (the car’s set value at the end), miles a year and cash due at signing.' }

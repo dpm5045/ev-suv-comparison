@@ -68,9 +68,15 @@ export default function BuyingGuideClient() {
   const props: StepProps = {
     settings, pool, rows, answers, verdict, done, homeHref, href,
     setCars: (next) => router.replace(url(settings, next, step), { scroll: false }),
-    setSettings: (s) => router.replace(`/buying-guide?${guideQuery(s, { step })}`, { scroll: false }),
+    setSettings: (s, keep = []) => router.replace(url(s, keep, step), { scroll: false }),
   }
   const seen = checksByStep(Math.max(step, reached))
+
+  // Shown above and below each step, so moving on never takes a scroll
+  const back = step > 1
+    ? <Link href={href(step - 1)} scroll={false} className="bg-link">Back</Link>
+    : <Link href={homeHref} className="bg-link">Back to Speed Dating</Link>
+  const next = step < LAST_STEP && <Link href={href(step + 1)} scroll={false} className="bg-go">{NEXT[step - 1]}</Link>
 
   return (
     <>
@@ -85,25 +91,28 @@ export default function BuyingGuideClient() {
           ))}
         </nav>
         <p className="bg-step-name" aria-hidden="true">Step {step} of {LAST_STEP}: {GUIDE_STEPS[step - 1]}</p>
-        {step > 1 && (
-          <div className="bg-tally" role="group" aria-label="Your cars so far">
-            {verdict.cars.map((c) => (
-              <span key={c.row.id} className="bg-pair"><ShortBadge vehicle={c.row.vehicle} /><TallyTag tally={tally(c.checks, seen)} open={verdict.open && seen.includes('cost')} /></span>
-            ))}
-          </div>
-        )}
+        <div className="bg-top">
+          {step > 1 && (
+            <div className="bg-tally" role="group" aria-label="Your cars so far">
+              {verdict.cars.map((c) => (
+                <span key={c.row.id} className="bg-pair"><ShortBadge vehicle={c.row.vehicle} /><TallyTag tally={tally(c.checks, seen)} open={verdict.open && seen.includes('cost')} /></span>
+              ))}
+            </div>
+          )}
+          <div className="bg-top-nav">{back}{next}</div>
+        </div>
 
         <div ref={body} className="bg-body"><Step {...props} /></div>
 
         <div className="bg-foot">
-          {step > 1 ? <Link href={href(step - 1)} scroll={false} className="bg-link">Back</Link> : <Link href={homeHref} className="bg-link">Back to Speed Dating</Link>}
+          {back}
           <div className="bg-row">
             <button type="button" className="bg-link" onClick={() => {
               resetGuide()
               router.push(`/buying-guide?${guideQuery(settings)}`, { scroll: false })
               if (step === 1) focusStep()
             }}>Start over</button>
-            {step < LAST_STEP && <Link href={href(step + 1)} scroll={false} className="bg-go">{NEXT[step - 1]}</Link>}
+            {next}
           </div>
         </div>
         <p className="bg-fine">

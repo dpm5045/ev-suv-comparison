@@ -120,6 +120,7 @@ describe('buying guide', () => {
   it('ships its heading and intro without JavaScript, and a canonical URL', () => {
     expect(html).toContain('Three go in. One comes home.')
     expect(html).toContain('new or pre-owned')
+    expect(html).toContain('<title>Buyer’s Guide:')
     expect(html).toMatch(/<link rel="canonical" href="[^"]*\/buying-guide"/)
   })
 })

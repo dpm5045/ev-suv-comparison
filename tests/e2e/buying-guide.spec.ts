@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { test, expect, type Page } from '@playwright/test'
 
 const ready = async (page: Page, url: string) => {
@@ -38,6 +39,21 @@ for (const [device, size] of [['desktop', { width: 1280, height: 900 }], ['phone
   }
 }
 
+for (const [width, height] of [[1280, 720], [375, 667]]) {
+  test(`Next is in view on arrival at every step (${width}x${height})`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await ready(page, '/buying-guide')
+    for (const [name, step] of [['Next: your life', 2], ['Next: charging', 3], ['Next: real cost', 4], ['See the one', 5], ['Go get it', 6]] as const) {
+      const next = page.locator('.bg-top').getByRole('link', { name })
+      await expect(next).toBeInViewport({ ratio: 1 })
+      await next.click()
+      await expect(page).toHaveURL(new RegExp(`step=${step}`))
+      await expect(page.locator('h1')).toBeFocused()
+    }
+    await expect(page.locator('.bg-top').getByRole('link')).toHaveText(['Back'])
+  })
+}
+
 test('answers change the verdict and survive a reload', async ({ page }) => {
   await ready(page, '/buying-guide?step=2')
   await page.getByRole('group', { name: 'How many people, most days?' }).getByRole('button', { name: '7' }).click()
@@ -45,6 +61,29 @@ test('answers change the verdict and survive a reload', async ({ page }) => {
   await page.reload()
   await expect(page.getByRole('button', { name: '7', exact: true })).toHaveAttribute('aria-pressed', 'true')
 })
+
+for (const width of [1280, 320]) {
+  test(`car seats and a bike rack carry through to the checklist (${width}px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await ready(page, '/buying-guide?condition=new&budget=all&step=2')
+    await expect(page.getByRole('heading', { name: 'Car seats, tested' })).toHaveCount(0)
+    await page.getByRole('group', { name: /^Rear-facing car seats/ }).getByRole('button', { name: '1' }).press('Enter')
+    await page.getByRole('group', { name: /^Forward-facing seats/ }).getByRole('button', { name: '2' }).click()
+    await expect(page.locator('.bg-kids')).toHaveCount(3)
+    await page.getByRole('button', { name: 'Bike rack' }).click()
+    await expect(page.locator('.bg-seat-row').filter({ hasText: 'Ask dealer' })).toHaveCount(3)
+    await noOverflow(page)
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+    expect(axe.violations).toEqual([])
+    await ready(page, '/buying-guide?condition=new&budget=all&step=5')
+    await expect(page.getByRole('row', { name: /^Car seats/ })).toBeVisible()
+    await expect(page.getByRole('row', { name: /^Bike rack/ })).toBeVisible()
+    await noOverflow(page)
+    await ready(page, '/buying-guide?condition=new&budget=all&step=6')
+    await expect(page.getByText(/rear-facing seat behind the front passenger/)).toBeVisible()
+    await expect(page.getByText(/weight limit for a bike rack/)).toBeVisible()
+  })
+}
 
 test('lease: only new cars, and only the shopper’s own quotes settle it', async ({ page }) => {
   await ready(page, '/buying-guide?condition=new&budget=all&step=4')
@@ -58,6 +97,30 @@ test('lease: only new cars, and only the shopper’s own quotes settle it', asyn
   await expect(page.locator('.bg-cost').filter({ hasText: 'Fits' })).toHaveCount(3)
   await ready(page, '/buying-guide?condition=preowned&step=4')
   await expect(page.getByRole('button', { name: 'Lease' })).toHaveCount(0)
+})
+
+test('garage width follows the door and the room beside the car', async ({ page }) => {
+  await ready(page, '/buying-guide?condition=new&budget=all&step=2')
+  const panel = page.locator('section.bg-card', { has: page.getByRole('heading', { name: 'Garage width' }) })
+  await expect(panel.locator('.bg-seat-row')).toHaveCount(3)
+  await page.getByRole('group', { name: 'Garage door width' }).getByRole('button', { name: '16 ft' }).click()
+  await expect(panel.locator('.bg-status--ok').first()).toBeVisible()
+  await expect(panel.locator('.bg-status--no')).toHaveCount(0)
+  await page.getByLabel('Garage width for this car').fill('9')
+  await expect(panel.locator('.bg-status--no')).toHaveCount(3)
+  await page.getByRole('button', { name: 'Driveway or street' }).click()
+  await expect(panel).toHaveCount(0)
+})
+
+test('newer versions above the budget are named, with a way to see them', async ({ page }) => {
+  const id = 'rivian-r1s-2024-adventure-dual-motor-standard'
+  await ready(page, `/buying-guide?condition=preowned&budget=under60&cars=${id}`)
+  const card = page.locator('article.bg-card', { has: page.locator('.vehicle-badge', { hasText: 'Rivian R1S' }) })
+  await expect(card.getByText('Newer versions are above your price range')).toBeVisible()
+  await card.getByRole('button', { name: 'Show any price' }).click()
+  await expect(page).toHaveURL(/budget=all/)
+  await expect(card.getByLabel('Version')).toHaveValue(id)
+  await expect(page.getByText('Newer versions are above your price range')).toHaveCount(0)
 })
 
 test('swapping a car and a broken link', async ({ page }) => {

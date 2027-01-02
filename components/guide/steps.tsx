@@ -3,13 +3,15 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import {
-  CARGO, CHARGER_SOURCE, CHECK_LABEL, COMPARISON_MPG, ENERGY_SOURCE, LEASE_TERMS, LIMITS, LOAN_RATE_SOURCE, LOAN_TERMS, OVERNIGHT_HOURS, PEOPLE,
-  TAX_CREDIT_SOURCE, THIRD_ROW, TOW_NEEDS, betterVersion, checklists, concerns, flips, gasPerMonth, highlights, leaseKey, moneyAnswers,
+  CARGO, CAR_SEAT_COUNTS, CHARGER_SOURCE, COMPARISON_MPG, ENERGY_SOURCE, GARAGE_DOORS, LEASE_TERMS, LIMITS, LOAN_RATE_SOURCE, LOAN_TERMS, OVERNIGHT_HOURS, PEOPLE, RACK_LIMITS,
+  TAX_CREDIT_SOURCE, THIRD_ROW, TOW_NEEDS, betterVersion, carSeats, checkLabel, checklists, concerns, flips, garageFit, gasPerMonth, highlights, leaseKey, moneyAnswers,
   plugText, quoteKey, relevantChecks, shortName, tooSlowAtHome, typedAmount, usd,
   type Answers, type CostCheck, type GuidePool, type GuideSettings, type Judged, type Verdict,
 } from '@/lib/buying-guide'
+import { carSeatFindings, carSeatTest, relatedTest } from '@/lib/car-seats'
+import { MIRROR_ALLOWANCE_IN, mirrorWidth } from '@/lib/mirror-widths'
 import type { DetailRow } from '@/lib/data'
-import { budgetBuckets } from '@/lib/selection'
+import { budgetBuckets, budgetPrice } from '@/lib/selection'
 import { PREFERENCE_OPTIONS } from '@/lib/speed-dating'
 import { chartColor } from '@/lib/vehicle-theme'
 import { toSlug } from '@/lib/slugs'
@@ -26,7 +28,8 @@ export interface StepProps {
   verdict: Verdict
   done: Record<string, boolean>
   setCars: (rows: DetailRow[]) => void
-  setSettings: (s: GuideSettings) => void
+  /** A new search picks three new cars, unless given the ones to keep */
+  setSettings: (s: GuideSettings, keep?: DetailRow[]) => void
   homeHref: string
   href: (step: number) => string
 }
@@ -76,6 +79,7 @@ export function YourThree({ settings, pool, rows, setCars, setSettings, homeHref
           const rank = pool.matches.find((m) => m.vehicle === r.vehicle)
           const { up, down } = highlights(r, settings.condition)
           const versions = pool.versions.filter((v) => v.vehicle === r.vehicle)
+          const pricedOut = pool.pricedOut.filter((v) => v.vehicle === r.vehicle)
           return (
             <article key={r.vehicle} className="bg-card">
               <div className="bg-row bg-row--between">
@@ -95,6 +99,12 @@ export function YourThree({ settings, pool, rows, setCars, setSettings, homeHref
                     {versions.map((v) => <option key={v.id} value={v.id}>{configText(v)} · {priceText(v, settings)}</option>)}
                   </select>
                 </label>
+                {pricedOut.length > 0 && (
+                  <p className="bg-note">
+                    Newer versions are above your price range: {pricedOut.map((v) => `${v.year} from ${(isNew ? usd : k)(budgetPrice(v, settings.condition)!)}`).join(', ')}.{' '}
+                    <button type="button" className="bg-link" onClick={() => setSettings({ ...settings, budget: 'all' }, rows)}>Show any price</button>
+                  </p>
+                )}
                 {pool.matches.length > 1 && (
                   <label>Swap for another match
                     <select className="bg-input" value={r.vehicle} onChange={(e) => replace(slot, pool.matches.find((m) => m.vehicle === e.target.value)?.row)}>
@@ -127,6 +137,7 @@ export function YourLife({ settings, pool, rows, answers: a, verdict, setCars }:
   const w = THIRD_ROW[a.who]
   const g = CARGO[a.stuff]
   const garage = a.depth * 12
+  const kids = carSeats(a)
   const scale = Math.max(LIMITS.depth[1] * 12, ...rows.map((r) => r.length_in ?? 0))
   const bar = (key: 'third' | 'cargo', amount: (r: DetailRow) => unknown) => verdict.cars.map(({ row, checks }) => {
     const n = amount(row)
@@ -140,38 +151,103 @@ export function YourLife({ settings, pool, rows, answers: a, verdict, setCars }:
           <Pills label="How many people, most days?" value={a.people} onPick={(people) => setAnswers({ people })} options={PEOPLE.map((n) => ({ value: n as number, label: String(n) }))} />
           <Pills label="Who gets the third row?" value={a.who} onPick={(who) => setAnswers({ who })}
             options={(Object.keys(THIRD_ROW) as Answers['who'][]).map((v) => ({ value: v, label: THIRD_ROW[v].label }))} />
+          <Pills label="Rear-facing car seats, infant or toddler" value={kids.rear} onPick={(rear) => setAnswers({ rear, forward: kids.forward })}
+            options={CAR_SEAT_COUNTS.filter((n) => n < a.people).map((n) => ({ value: n as number, label: n ? String(n) : 'None' }))} />
+          <Pills label="Forward-facing seats and boosters" value={kids.forward} onPick={(forward) => setAnswers({ forward, rear: kids.rear })}
+            options={CAR_SEAT_COUNTS.filter((n) => n < a.people - kids.rear).map((n) => ({ value: n as number, label: n ? String(n) : 'None' }))} />
           <Pills label="What has to fit behind it?" value={a.stuff} onPick={(stuff) => setAnswers({ stuff })}
             options={(Object.keys(CARGO) as Answers['stuff'][]).map((v) => ({ value: v, label: CARGO[v].label }))} />
           <Pills label="Where does it sleep?" value={a.park} onPick={(park) => setAnswers({ park })}
             options={[{ value: 'garage', label: 'Garage' }, { value: 'out', label: 'Driveway or street' }]} />
-          {a.park === 'garage' && <Slider label="Garage depth" value={a.depth} text={`${a.depth} ft deep`} range={LIMITS.depth} onSet={(depth) => setAnswers({ depth })} />}
-          <Pills label="What will you tow?" value={a.tow} onPick={(tow) => setAnswers({ tow })} options={TOW_NEEDS.map((t) => ({ value: t.lbs as number, label: t.label }))} />
+          {a.park === 'garage' && (
+            <>
+              <Slider label="Garage depth" value={a.depth} text={`${a.depth} ft deep`} range={LIMITS.depth} onSet={(depth) => setAnswers({ depth })} />
+              <Pills label="Garage door width" value={a.door} onPick={(door) => setAnswers({ door })} options={GARAGE_DOORS.map((g) => ({ value: g.feet as number, label: g.label }))} />
+              <Slider label="Garage width for this car" value={a.bay} text={`${a.bay} ft wide`} range={LIMITS.bay} onSet={(bay) => setAnswers({ bay })} />
+            </>
+          )}
+          <Pills label="What goes on the hitch?" value={a.rack ? 'rack' : a.tow} onPick={(v) => setAnswers(typeof v === 'number' ? { tow: v, rack: false } : { tow: 0, rack: true })}
+            options={TOW_NEEDS.flatMap((t): { value: number | string; label: string }[] => (t.lbs ? [{ value: t.lbs, label: t.label }] : [{ value: 0, label: t.label }, { value: 'rack', label: 'Bike rack' }]))} />
         </div>
         <div className="bg-stack">
           <Panel title={`Legroom for ${w.text}`} note={`Our rule of thumb for ${w.text} is ${w.leg} inches. Headroom counts too.`}>
             <LimitBars max={46} limit={{ at: w.leg, label: `Need ${w.leg} in` }} rows={bar('third', (r) => r.third_row_legroom_in)} />
           </Panel>
+          {kids.rear + kids.forward > 0 && (
+            <Panel title="Car seats, tested" note="From hands-on tests by Cars.com, one tester’s seats and heights. We put two seats in the second row, rear-facing first, and the rest in the third.">
+              <div>
+                {verdict.cars.map(({ row, checks }) => {
+                  const test = carSeatTest(row)
+                  const related = relatedTest(row)
+                  const found = carSeatFindings(row, kids)
+                  const blocked = found.some((f) => f.blocked)
+                  return (
+                    <div key={row.id} className="bg-kids">
+                      <div className="bg-row bg-row--between"><ShortBadge vehicle={row.vehicle} /><StatusTag status={checks.kids.status} /></div>
+                      {test || blocked ? (
+                        <>
+                          <ul className="bg-list">
+                            {found.map((f) => <li key={f.where}><strong>{f.where}{f.grade && ` (grade ${f.grade})`}:</strong> {f.text}.</li>)}
+                          </ul>
+                          {test && <p className="bg-note">{kids.rear + kids.forward > 2 && `${test.threeAcross} `}{test.anchors} Tested: {test.tested}. <Source source={test.source} />
+                            {test.yearsSource && row.year !== Number(test.tested.slice(0, 4)) && <> Little changed for {row.year}: <Source source={test.yearsSource} /></>}</p>}
+                        </>
+                      ) : (
+                        <p className="bg-note">We found no car-seat test of this version, so bring your own seats to the test drive.
+                          {related && <> For background, a test of a different version: <Source source={related} />.</>}
+                          {related?.found && kids.rear > 0 && <> Same seating layout, and its result for a rear-facing seat was: {related.found}. We don’t count that here, because the car may have changed.</>}</p>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+            </Panel>
+          )}
           <Panel title={`Room for ${g.text}`} note="Behind the third row, with every seat in use.">
             <LimitBars max={26} limit={{ at: g.need, label: `Need ${g.need} cu ft` }} rows={bar('cargo', (r) => r.cargo_behind_3rd_cu_ft)} />
           </Panel>
           {a.park === 'garage' && (
-            <Panel title="In your garage" note="Cars and garage drawn to the same length scale. You want about 3 feet spare to walk around.">
+            <Panel title="Garage depth" note="Cars and garage drawn to the same length scale. You want about 3 feet spare to walk around.">
               <div className="bg-bars">
-                {verdict.cars.map(({ row, checks }) => (
+                {verdict.cars.map(({ row }) => ({ row, depth: garageFit(row, a).depth })).map(({ row, depth }) => (
                   <div key={row.id} className="bg-bar bg-bar--garage">
                     <span className="bg-garage-id"><ShortBadge vehicle={row.vehicle} />{row.length_in !== null && <span className="bg-note bg-mono">{row.length_in} in</span>}</span>
                     <div className="bg-garage" aria-hidden="true">
                       <div className="bg-garage-floor" style={{ width: `${(garage / scale) * 100}%` }} />
                       {row.length_in !== null && <div className="bg-garage-car" style={{ width: `${(row.length_in / scale) * 100}%` }}><CarTopView /></div>}
                     </div>
-                    <span className="bg-bar-value">{checks.park.value}</span>
-                    <StatusTag status={checks.park.status} />
+                    <span className="bg-bar-value">{depth.value}</span>
+                    <StatusTag status={depth.status} />
                   </div>
                 ))}
               </div>
             </Panel>
           )}
-          <Panel title="Seats and towing" note="For the exact version you picked. Other versions of the same car can differ.">
+          {a.park === 'garage' && (
+            <Panel title="Garage width" note="The door is measured with the mirrors out. Beside the car, we look for 30 inches a side to open a door and lift a child out. Both numbers add the two sides together.">
+              <div>
+                {verdict.cars.map(({ row }) => {
+                  const { door, sides } = garageFit(row, a)
+                  const mirrors = mirrorWidth(row)
+                  return (
+                    <div key={row.id} className="bg-seat-row">
+                      <span className="bg-seat-id"><ShortBadge vehicle={row.vehicle} /></span>
+                      <span className="bg-pair"><span className="bg-note">At the door</span><span className="bg-mono">{door.value}</span><StatusTag status={door.status} /></span>
+                      <span className="bg-pair"><span className="bg-note">Parked</span><span className="bg-mono">{sides.value}</span><StatusTag status={sides.status} /></span>
+                      <p className="bg-note bg-seat-fix">{mirrors
+                        ? <>{mirrors.inches} inches wide with mirrors. <Source source={mirrors.source} /></>
+                        : door.status === 'ok'
+                          ? `We found no width with mirrors, so this allows ${MIRROR_ALLOWANCE_IN} inches for them, more than any other car we list needs.`
+                          : 'We found no width with mirrors. Measure one with its mirrors out before you count on this door.'}</p>
+                    </div>
+                  )
+                })}
+              </div>
+            </Panel>
+          )}
+          <Panel title={a.rack ? 'Seats and bike rack' : 'Seats and towing'} note={a.rack
+            ? 'A towing rating doesn’t tell you what a rack can weigh, and most makers don’t publish a rack limit. So this never counts for or against a car.'
+            : 'For the exact version you picked. Other versions of the same car can differ.'}>
             <div>
               {verdict.cars.map(({ row, checks }, slot) => {
                 const better = betterVersion(pool, row, a, settings)
@@ -181,13 +257,14 @@ export function YourLife({ settings, pool, rows, answers: a, verdict, setCars }:
                     <span className="bg-pair"><span className="bg-mono">{checks.seats.value}</span>
                       <StatusTag status={checks.seats.status}>{checks.seats.status === 'no' ? 'Too few' : checks.seats.status === 'tight' ? 'Full' : 'Fits'}</StatusTag></span>
                     <span className="bg-pair"><span className="bg-mono">{checks.tow.value}</span>
-                      {a.tow ? <StatusTag status={checks.tow.status} /> : <span className="bg-note">Not needed</span>}</span>
+                      {a.tow || a.rack ? <StatusTag status={checks.tow.status}>{checks.tow.word}</StatusTag> : <span className="bg-note">Not needed</span>}</span>
+                    {a.rack && RACK_LIMITS[row.vehicle] && <p className="bg-note bg-seat-fix">Rack included, with the factory tow package. <Source source={RACK_LIMITS[row.vehicle].source} /></p>}
                     {better.row && (
                       <button type="button" className="bg-link bg-seat-fix" onClick={() => setCars(rows.map((x, i) => (i === slot ? better.row! : x)))}>
-                        Switch to the {better.row.year} {better.row.trim}: {better.row.seats} seats, tows {fmt(better.row.towing_lbs ?? 0)} lbs, {priceText(better.row, settings)}
+                        Switch to the {better.row.year} {better.row.trim}: {better.row.seats} seats, {a.tow > 0 && `tows ${fmt(better.row.towing_lbs ?? 0)} lbs, `}{priceText(better.row, settings)}
                       </button>
                     )}
-                    {better.needed && !better.row && <p className="bg-note bg-seat-fix">No {shortName(row.vehicle)} at this budget does both. Swap it in step 1, or raise the budget.</p>}
+                    {better.needed && !better.row && <p className="bg-note bg-seat-fix">No {shortName(row.vehicle)} at this budget does what you need. Swap it in step 1, or raise the budget.</p>}
                   </div>
                 )
               })}
@@ -447,8 +524,8 @@ export function TheOne({ settings, pool, rows, answers: a, verdict, href }: Step
             <tbody>
               {relevantChecks(a).map((key) => (
                 <tr key={key}>
-                  <th scope="row">{CHECK_LABEL[key]}</th>
-                  {verdict.cars.map((c) => <td key={c.row.id}><StatusTag status={c.checks[key].status} /> <span className="bg-cell-value">{c.checks[key].value}</span></td>)}
+                  <th scope="row">{checkLabel(key, a)}</th>
+                  {verdict.cars.map((c) => <td key={c.row.id}><StatusTag status={c.checks[key].status}>{c.checks[key].word}</StatusTag> <span className="bg-cell-value">{c.checks[key].value}</span></td>)}
                 </tr>
               ))}
             </tbody>
@@ -457,7 +534,7 @@ export function TheOne({ settings, pool, rows, answers: a, verdict, href }: Step
         {multiple && (
           <Panel title="What would change the answer" note={change.length ? 'Each of these flips the pick on its own. Tap one to try it.' : undefined}>
             {change.length === 0
-              ? <p>Nothing we tried changes it. We tested more people, towing, adults in the back, winter trips, a stroller, no home charging and a different budget, one at a time.</p>
+              ? <p>Nothing we tried changes it. We tested more people, towing, an infant seat, adults in the back, winter trips, a stroller, no home charging and a different budget, one at a time.</p>
               : (
                 <div>
                   {change.slice(0, 4).map((f) => (

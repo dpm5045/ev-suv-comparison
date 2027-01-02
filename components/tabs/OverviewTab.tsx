@@ -421,7 +421,7 @@ export default function OverviewTab({ condition, budget, pref1, pref2, onFilters
                     {runnersUp.length > 0 ? `Put your top ${runnersUp.length === 2 ? 'three' : 'two'}` : 'Put your match'} through your real life: your family, your garage, your charging and your monthly budget.
                   </span>
                 </span>
-                <span className="bg-go">{runnersUp.length > 0 ? 'Find the one' : 'Is it the one?'}</span>
+                <span className="bg-go sd-next-go">Enter our Buyer’s Guide <span aria-hidden="true">→</span></span>
               </Link>
 
               {rest.length > 0 && (
